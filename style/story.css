@@ -330,10 +330,10 @@ main { display: block; position: relative; }
 .to-top {
   position: fixed;
   right: max(1rem, env(safe-area-inset-right));
-  bottom: max(1rem, env(safe-area-inset-bottom));
+  bottom: max(var(--bar-bottom, .95rem), env(safe-area-inset-bottom));
   z-index: 30;
-  width: 52px;
-  height: 52px;
+  width: 46px;
+  height: 46px;
   display: grid;
   place-items: center;
   padding: 0;
@@ -350,6 +350,11 @@ main { display: block; position: relative; }
 }
 .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
 .to-top svg { width: 20px; height: 20px; }
+@media (max-width: 52rem) {
+  .to-top {
+    bottom: calc(var(--bar-h, 46px) + var(--bar-bottom, .95rem) + .75rem + env(safe-area-inset-bottom));
+  }
+}
 
 /* ================= FOOTER ================= */
 .foot-letter {

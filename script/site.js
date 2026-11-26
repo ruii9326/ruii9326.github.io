@@ -145,6 +145,7 @@
   (function () {
     var menu = document.getElementById('settingsMenu');
     var toggle = document.getElementById('settingsMenuToggle');
+    var popover = document.getElementById('settingsPopover');
     if (!menu || !toggle) return;
 
     function closeMenu() {
@@ -163,7 +164,8 @@
     });
 
     document.addEventListener('click', function (e) {
-      if (menu.classList.contains('open') && !menu.contains(e.target)) closeMenu();
+      if (!menu.classList.contains('open')) return;
+      if (!toggle.contains(e.target) && (!popover || !popover.contains(e.target))) closeMenu();
     });
 
     document.addEventListener('keydown', function (e) {
@@ -429,9 +431,9 @@
   (function () {
     if (!root.classList.contains('lg-can')) return;
 
-    var SEL = '.mast-pill, .menu-toggle, .back-link-icon, .settings-popover, .now-card, .split-row, .emblem, .to-top, .toc-card, .about__text, .about__quote, .btn-primary, .btn-link, .glass-focus';
+    var SEL = '.mast-pill, .back-link-icon, .settings-popover, .now-card, .split-row, .emblem, .to-top, .toc-card, .about__text, .about__quote, .btn-primary, .btn-link, .glass-focus';
     var BIG = '.mast-pill, .emblem, .settings-popover';   // nhóm này dùng --glass-blur, còn lại --glass-blur-sm
-    var DISP = '.mast-pill, .menu-toggle, .settings-popover, .btn-primary';
+    var DISP = '.mast-pill, .settings-popover, .btn-primary';
     var FOCUS = '.glass-focus';                           // khối nội dung quan trọng: khúc xạ sâu hơn, mép vát dày hơn, tán sắc nhẹ
     var DISP_AMOUNT = 0.1;                                // tán sắc cho nút/thanh nổi nhỏ
     var FOCUS_DISP = 0.06;                                // tán sắc tinh tế cho khối nội dung quan trọng
