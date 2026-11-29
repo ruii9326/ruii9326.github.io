@@ -110,6 +110,13 @@ h1 {
   box-shadow: var(--glass-shadow), var(--glass-inner);
   --rim-o: 0.9;
 }
+.card-grid .now-card.glass-focus:hover,
+.card-grid .now-card.glass-focus.is-pressed {
+  transform: none;
+  background-color: var(--glass-fill);
+  box-shadow: var(--focus-shadow), var(--focus-inner);
+  --rim-o: 1;
+}
 .now-card--full { grid-column: 1 / -1; }
 @media (min-width: 64rem) { .now-card--span2 { grid-column: span 2; } }
 .card-kicker { font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; color: var(--color-accent); margin: 0 0 var(--space-xs); }
@@ -235,6 +242,10 @@ h1 {
 .tl-when { font-size: var(--text-sm); font-weight: 700; letter-spacing: 0.06em; color: var(--color-accent); margin: 0 0 var(--space-3xs); }
 .tl-title { font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); line-height: 1.2; margin: 0 0 var(--space-2xs); }
 .tl-text { font-size: var(--text-base); line-height: 1.62; color: var(--color-ink-soft); margin: 0; }
+.timeline li.tl-now::before {
+  background: var(--color-accent);
+  box-shadow: 0 0 0 6px oklch(71.4% 0.121 81 / 0.36), 0 0 18px oklch(71.4% 0.121 81 / 0.55), inset 0 1px 0 oklch(100% 0 0 / 0.75);
+}
 
 /* ================= FOOTER ================= */
 .foot-letter { padding: var(--space-2xl) var(--page-gutter) var(--space-xl); max-width: 1180px; margin: 0 auto; display: grid; gap: var(--space-lg); text-align: center; }
@@ -305,7 +316,7 @@ h1 {
     </div>
   </div>
 
-  <button class="to-top" id="toTop" type="button" aria-label="Về mục lục" data-aria-vi="Về mục lục" data-aria-en="Back to contents">
+  <button class="to-top glass-focus" id="toTop" type="button" aria-label="Về mục lục" data-aria-vi="Về mục lục" data-aria-en="Back to contents">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
   </button>
 
@@ -335,7 +346,7 @@ h1 {
   </section>
 
   <nav class="toc" id="toc" aria-label="Mục lục" data-aria-vi="Mục lục" data-aria-en="Contents">
-    <div class="toc-card">
+    <div class="toc-card glass-focus">
       <span class="toc-rule" aria-hidden="true"></span>
       <div class="toc-head">
         <h2 class="toc-title" data-i18n data-vi="Mục lục" data-en="Contents">Mục lục</h2>
@@ -541,7 +552,7 @@ h1 {
         <h3 class="card-title">Vocaria</h3>
         <p class="card-text" data-i18n data-vi="Triệu hồi vạn vật xuyên qua không gian bằng ngôn ngữ ma pháp và sự hình dung chuẩn xác trên ma pháp trận, hoặc gọi thẳng sinh vật đã lập khế ước mà không cần ma pháp trận. Tuy nhiên, triệu hồi một sinh vật vượt quá thực lực luôn đi kèm nguy cơ bị chính nó phản phệ." data-en="Summons objects or beings across space through the language of magic and precise visualization upon a magic circle, or calls contracted creatures directly without a magic circle. Yet summoning a beast beyond one's rank carries the deadly risk of betrayal.">Triệu hồi vạn vật xuyên qua không gian bằng ngôn ngữ ma pháp và sự hình dung chuẩn xác trên ma pháp trận, hoặc gọi thẳng sinh vật đã lập khế ước mà không cần ma pháp trận. Tuy nhiên, triệu hồi một sinh vật vượt quá thực lực luôn đi kèm nguy cơ bị chính nó phản phệ.</p>
       </article>
-      <article class="now-card now-card--span2">
+      <article class="now-card now-card--span2 glass-focus">
         <p class="card-kicker" data-i18n data-vi="Trường phái" data-en="School">Trường phái</p>
         <h3 class="card-title">Redivia</h3>
         <p class="card-text" data-i18n data-vi="Trường phái hiếm hoi và trân quý nhất thế giới: không tấn công cũng chẳng phòng ngự, mà tác động trực tiếp lên thiên nhiên để mở rộng phạm vi dẫn truyền và thúc đẩy quá trình cô đặc mana Tán trở lại thành mana Tụ. Muốn bước chân vào Redivia chỉ có hai con đường: mang huyết mạch bẩm sinh, hoặc miệt mài tu luyện suốt năm mươi năm ròng rã. Dù chỉ dừng lại ở trần cấp Đế, mỗi người theo Redivia đều là quốc bảo được các vương quốc và Giáo hội trọng vọng." data-en="The rarest and most revered school in the world: neither blade nor shield, Redivia acts upon nature itself to widen absorption reach and accelerate the condensation of Dispersed Mana back into Condensed Mana. Only two paths lead to it: innate bloodline, or fifty years of unbroken study. Though capped at Emperor rank, every Redivia practitioner is treasured by kingdoms and Church alike.">Trường phái hiếm hoi và trân quý nhất thế giới: không tấn công cũng chẳng phòng ngự, mà tác động trực tiếp lên thiên nhiên để mở rộng phạm vi dẫn truyền và thúc đẩy quá trình cô đặc mana Tán trở lại thành mana Tụ. Muốn bước chân vào Redivia chỉ có hai con đường: mang huyết mạch bẩm sinh, hoặc miệt mài tu luyện suốt năm mươi năm ròng rã. Dù chỉ dừng lại ở trần cấp Đế, mỗi người theo Redivia đều là quốc bảo được các vương quốc và Giáo hội trọng vọng.</p>
@@ -604,7 +615,7 @@ h1 {
       <p data-i18n data-vi="Khắp bảy đại lục, mọi chủng tộc đều hướng lòng thành về một vị thần duy nhất - Đấng Sáng Thế. Thế nhưng từ cùng một đức tin, mỗi vùng đất lại diễn giải ý chí của Ngài theo một cách khác nhau. Bởi vậy, những cuộc chiến đẫm máu trên thế giới này chưa bao giờ là cuộc đối đầu đơn giản giữa cái thiện và cái ác, mà là bi kịch của những giáo lý va chạm nhau giữa cơn khát tài nguyên mana." data-en="Across all seven continents, every race reveres a single deity - the Creator. Yet from one shared faith spring vastly different interpretations of divine will. Wars in this world are never simple clashes of good against evil, but tragedies born of conflicting doctrines and the struggle for mana.">Khắp bảy đại lục, mọi chủng tộc đều hướng lòng thành về một vị thần duy nhất - Đấng Sáng Thế. Thế nhưng từ cùng một đức tin, mỗi vùng đất lại diễn giải ý chí của Ngài theo một cách khác nhau. Bởi vậy, những cuộc chiến đẫm máu trên thế giới này chưa bao giờ là cuộc đối đầu đơn giản giữa cái thiện và cái ác, mà là bi kịch của những giáo lý va chạm nhau giữa cơn khát tài nguyên mana.</p>
     </div>
     <div class="card-grid">
-      <article class="now-card now-card--full">
+      <article class="now-card now-card--full glass-focus">
         <p class="card-kicker" data-i18n data-vi="Tôn giáo lớn nhất" data-en="The largest religion">Tôn giáo lớn nhất</p>
         <h3 class="card-title" data-i18n data-vi="Sáng Thế Giáo" data-en="The Church of Genesis">Sáng Thế Giáo</h3>
         <p class="card-text" data-i18n data-vi="Đặt tòa thánh tại thủ đô Aracaelum trên đại lục Sanctaria, Sáng Thế Giáo do Giáo Hoàng đứng đầu - một vị được hội đồng cha sứ bầu chọn từ năm gia tộc Caelari chứ không truyền ngôi theo huyết thống. Trong mắt tín đồ, người Caelari không phải là thần linh để thờ phụng, mà là những người giữ đạo và phụng sự ý chí của Đấng Sáng Thế." data-en="Centered at the holy see of Aracaelum on Sanctaria, the Church of Genesis is led by a Pope elected by a council of priests from the five Caelari houses rather than by blood succession. The Caelari are not worshipped as gods, but revered as stewards and shepherds of the Creator's law.">Đặt tòa thánh tại thủ đô Aracaelum trên đại lục Sanctaria, Sáng Thế Giáo do Giáo Hoàng đứng đầu - một vị được hội đồng cha sứ bầu chọn từ năm gia tộc Caelari chứ không truyền ngôi theo huyết thống. Trong mắt tín đồ, người Caelari không phải là thần linh để thờ phụng, mà là những người giữ đạo và phụng sự ý chí của Đấng Sáng Thế.</p>
@@ -670,7 +681,7 @@ h1 {
         <h3 class="tl-title" data-i18n data-vi="Biến Cố Wadi Najma &amp; Lời Đồn Bỏ Quên" data-en="The Wadi Najma Catastrophe &amp; The Whisper of Forsaking">Biến Cố Wadi Najma &amp; Lời Đồn Bỏ Quên</h3>
         <p class="tl-text" data-i18n data-vi="Một đợt xả mana hủy diệt trong cuộc chiến tại khe cạn Wadi Najma làm đứt gãy mạch ngầm, khiến hàng vạn sinh linh chết khô trong cơn sốt cạn mana. Từ đống tro tàn ấy, lời đồn rằng &quot;Đấng Sáng Thế đã bỏ quên thế giới&quot; lan đi khắp các đại lục, sản sinh ra Phái Vô Chủ - những kẻ muốn tự cứu lấy mình bằng cách nghiên cứu ma pháp chạm vào không gian và thời gian. Công đồng Aracaelum năm 1.303 quyết định không đàn áp mà xem đó là thử thách đức tin của nhân thế." data-en="A catastrophic mana discharge during battle at Wadi Najma severed local veins, leaving tens of thousands to perish from mana-depletion fever. From those ashes spread the rumor that &quot;the Creator has forsaken the world,&quot; giving rise to the Masterless Sect - dissidents seeking salvation through magic that touches space and time. In SC 1,303, the Council of Aracaelum chose not to purge them, declaring the rumor a trial of mortal faith.">Một đợt xả mana hủy diệt trong cuộc chiến tại khe cạn Wadi Najma làm đứt gãy mạch ngầm, khiến hàng vạn sinh linh chết khô trong cơn sốt cạn mana. Từ đống tro tàn ấy, lời đồn rằng "Đấng Sáng Thế đã bỏ quên thế giới" lan đi khắp các đại lục, sản sinh ra Phái Vô Chủ - những kẻ muốn tự cứu lấy mình bằng cách nghiên cứu ma pháp chạm vào không gian và thời gian. Công đồng Aracaelum năm 1.303 quyết định không đàn áp mà xem đó là thử thách đức tin của nhân thế.</p>
       </li>
-      <li>
+      <li class="tl-now">
         <p class="tl-when" data-i18n data-vi="TL 1.380 đến 1.412" data-en="SC 1,380 to 1,412">TL 1.380 đến 1.412</p>
         <h3 class="tl-title" data-i18n data-vi="Cơn Khát Của Những Tụ Mạch Trụ (Hiện Tại)" data-en="The Thirst of the Convergence Spires (Present Era)">Cơn Khát Của Những Tụ Mạch Trụ (Hiện Tại)</h3>
         <p class="tl-text" data-i18n data-vi="Năm 1.380, Tashkara dựng cây Tụ Mạch Trụ đầu tiên tại Karatash, cưỡng bức gom mana cả một vùng rộng lớn để thi triển những ma pháp lớn giữa lòng sa mạc. Bốn nước Sahraqand lập tức lao vào cuộc chạy đua dựng trụ; đến năm 1.412 TL, các khe cạn và ốc đảo đang trơ đáy từng ngày, những cuộc săn lùng Thủ Mạch và Nạp Sư nổ ra ngầm khắp các đại lục - cũng là lúc bánh xe số phận của câu chuyện bắt đầu chuyển dịch." data-en="In SC 1,380, Tashkara erected the first Convergence Spire at Karatash, forcibly drawing mana across a vast radius to cast grand magic in the desert. All four kingdoms of Sahraqand rushed to build their own; by SC 1,412, oases and wadis are drying at an alarming rate, covert hunts for Vein Wardens and Core Infusers are spreading across the continents - and the wheels of our story begin to turn.">Năm 1.380, Tashkara dựng cây Tụ Mạch Trụ đầu tiên tại Karatash, cưỡng bức gom mana cả một vùng rộng lớn để thi triển những ma pháp lớn giữa lòng sa mạc. Bốn nước Sahraqand lập tức lao vào cuộc chạy đua dựng trụ; đến năm 1.412 TL, các khe cạn và ốc đảo đang trơ đáy từng ngày, những cuộc săn lùng Thủ Mạch và Nạp Sư nổ ra ngầm khắp các đại lục - cũng là lúc bánh xe số phận của câu chuyện bắt đầu chuyển dịch.</p>
@@ -679,9 +690,9 @@ h1 {
   </section>
 
   <footer class="foot-letter">
-    <p class="foot-letter__close" data-i18n data-vi="Cảm ơn bạn đã ghé thăm thế giới của chín đại lục." data-en="Thank you for visiting the World of Nine Continents.">
-      Cảm ơn bạn đã ghé thăm thế giới của chín đại lục.<br>
-      <span class="foot-letter__sign" data-i18n data-vi="- ruii9326" data-en="- ruii9326">- ruii9326</span>
+    <p class="foot-letter__close">
+      <span data-i18n data-vi="Cảm ơn bạn đã ghé thăm thế giới của chín đại lục." data-en="Thank you for visiting the World of Nine Continents.">Cảm ơn bạn đã ghé thăm thế giới của chín đại lục.</span><br>
+      <span class="foot-letter__sign">- ruii9326</span>
     </p>
 
     <div class="foot-letter__row">
@@ -714,31 +725,5 @@ h1 {
   };
 </script>
 <script src="../script/site.js"></script>
-<script>
-/* Nút giọt kính góc phải dưới: chỉ hiện khi đã cuộn qua mục lục, bấm thì trượt về mục lục.
-   Cuộn mượt dùng chung với mọi liên kết neo (script/site.js). */
-(function () {
-  var toTop = document.getElementById('toTop');
-  var tocEl = document.getElementById('toc');
-  if (!toTop || !tocEl) return;
-  var ticking = false;
-  function update() {
-    ticking = false;
-    toTop.classList.toggle('show', tocEl.getBoundingClientRect().bottom < 0);
-  }
-  window.addEventListener('scroll', function () {
-    if (!ticking) { ticking = true; requestAnimationFrame(update); }
-  }, { passive: true });
-  window.addEventListener('resize', update);
-  update();
-  toTop.addEventListener('click', function () {
-    var R = window.RUII9326;
-    var offset = parseFloat(getComputedStyle(tocEl).scrollMarginTop) || 0;
-    var y = tocEl.getBoundingClientRect().top + window.pageYOffset - offset;
-    if (R && R.scrollToY) R.scrollToY(y, function () { R.setHash('#toc'); });
-    else window.scrollTo(0, y);
-  });
-})();
-</script>
 </body>
   </html>
