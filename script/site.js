@@ -429,11 +429,14 @@
   (function () {
     if (!root.classList.contains('lg-can')) return;
 
-    var SEL = '.mast-pill, .menu-toggle, .back-link-icon, .settings-popover, .now-card, .split-row, .emblem, .to-top, .toc-card, .about__text, .about__quote, .btn-primary, .btn-link';
+    var SEL = '.mast-pill, .menu-toggle, .back-link-icon, .settings-popover, .now-card, .split-row, .emblem, .to-top, .toc-card, .about__text, .about__quote, .btn-primary, .btn-link, .glass-focus';
     var BIG = '.mast-pill, .emblem, .settings-popover';   // nhóm này dùng --glass-blur, còn lại --glass-blur-sm
     var DISP = '.mast-pill, .menu-toggle, .settings-popover, .btn-primary';
-    var DISP_AMOUNT = 0.1;                                  // 0 = tắt tán sắc (hết vệt cầu vồng); thử 0.02–0.06 để bật lại
-    var REFRACT = 40;                                    // độ khúc xạ (px) — chỉnh số này để tăng/giảm
+    var FOCUS = '.glass-focus';                           // khối nội dung quan trọng: khúc xạ sâu hơn, mép vát dày hơn, tán sắc nhẹ
+    var DISP_AMOUNT = 0.1;                                // tán sắc cho nút/thanh nổi nhỏ
+    var FOCUS_DISP = 0.06;                                // tán sắc tinh tế cho khối nội dung quan trọng
+    var REFRACT = 40;                                     // độ khúc xạ tiêu chuẩn (px)
+    var FOCUS_REFRACT = 56;                               // độ khúc xạ nổi bật cho khối quan trọng (px)
     var MAX_AREA = 3000000;                               // hỗ trợ cả các khối chương truyện dài
     var MAP_PX = 300000;                                  // ngân sách điểm ảnh tối đa của bản đồ dịch
     var AA_BLUR = 0.5;                                    // khử răng cưa cho nền sau khi bẻ cong (px CSS)
@@ -488,7 +491,7 @@
 
     // phần tử cùng kích thước / thông số dùng chung một bộ lọc
     function filterFor(w, h, r, bezel, S, disp) {
-      var key = [w, h, Math.round(r), Math.round(bezel), Math.round(S), disp, dprNow()].join('|');
+      var key = [w, h, Math.round(r), Math.round(bezel), Math.round(S), Math.round(disp * 1000), dprNow()].join('|');
       if (cache[key]) return cache[key].id;
       if (count > 60) prune();
       var id = 'lg-' + (++uid), f = document.createElementNS(NS, 'filter');
@@ -514,7 +517,7 @@
     }
     function prune() {                                   // bỏ bộ lọc không còn phần tử nào dùng
       var used = {};
-      active.forEach(function (el) { if (el.__lgId) used[el.__lgId] = 1; });
+      active.forEach(function (el) { if (el.__lgId) used[el.__lgId.split('|')[0]] = 1; });
       Object.keys(cache).forEach(function (k) {
         if (!used[cache[k].id]) { cache[k].node.remove(); delete cache[k]; count--; }
       });
@@ -524,15 +527,20 @@
       if (!isOn()) return;
       var w = el.offsetWidth, h = el.offsetHeight;       // không bị ảnh hưởng bởi animation scale
       if (w < 8 || h < 8 || w * h > MAX_AREA) return;
+      var isFocus = el.matches(FOCUS);
       var rs = getComputedStyle(el).borderTopLeftRadius;
       var r = /%/.test(rs) ? parseFloat(rs) / 100 * Math.min(w, h) : (parseFloat(rs) || h / 2);
-      var bezel = Math.max(3, Math.min(Math.min(w, h) * 0.18, 18));
-      var S = Math.min(parseFloat(el.getAttribute('data-refraction')) || REFRACT, Math.min(w, h) * 0.9);
-      var disp = el.matches(DISP) ? DISP_AMOUNT : 0;
+      var bezel = Math.max(3, Math.min(Math.min(w, h) * (isFocus ? 0.22 : 0.18), isFocus ? 24 : 18));
+      var baseS = isFocus ? FOCUS_REFRACT : REFRACT;
+      var S = Math.min(parseFloat(el.getAttribute('data-refraction')) || baseS, Math.min(w, h) * 0.9);
+      var dispAttr = el.getAttribute('data-dispersion');
+      var disp = dispAttr !== null ? parseFloat(dispAttr) : (el.matches(DISP) ? DISP_AMOUNT : (isFocus ? FOCUS_DISP : 0));
+      if (isNaN(disp)) disp = 0;
       var id = filterFor(w, h, r, bezel, S, disp);
-      if (el.__lgId === id) return;
-      el.__lgId = id;
-      var v = 'url(#' + id + ') blur(' + (el.matches(BIG) ? 'var(--glass-blur)' : 'var(--glass-blur-sm)') + ') saturate(var(--glass-sat))';
+      var tag = id + (isFocus ? '|f' : '');
+      if (el.__lgId === tag) return;
+      el.__lgId = tag;
+      var v = 'url(#' + id + ') blur(' + (el.matches(BIG) ? 'var(--glass-blur)' : 'var(--glass-blur-sm)') + ') saturate(var(--glass-sat))' + (isFocus ? ' brightness(var(--focus-bright, 1.03))' : '');
       el.style.setProperty('backdrop-filter', v);
       el.style.setProperty('-webkit-backdrop-filter', v);
     }
@@ -669,6 +677,15 @@
       sync(open);
       if (open && glassEngine) {
         setTimeout(function () { glassEngine.refresh(); }, 480);
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href="#truyenngan"]');
+      if (!a) return;
+      if (btn.getAttribute('aria-expanded') !== 'true') {
+        sync(true);
+        if (glassEngine) setTimeout(function () { glassEngine.refresh(); }, 480);
       }
     });
   })();
