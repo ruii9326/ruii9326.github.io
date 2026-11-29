@@ -519,16 +519,24 @@ footer { position: relative; z-index: 1; }
 
 /* ---- nhỏ gọn trên điện thoại ---- */
 @media (max-width: 40rem) {
+  .mast {
+    padding-inline: .8rem calc(40px + 1.35rem);
+  }
+  body:has(.back-link-icon:not([style*="display: none"])) .mast {
+    padding-inline: calc(40px + 1.35rem);
+  }
   .mast-name { display: none; }
-  .mast-pill { padding-left: .35rem; }
+  .mast-pill { max-width: 100%; padding-left: .35rem; }
   .mast-nav { border-left: 0; padding-left: 0; }
-  .mast-nav a { padding: .6rem .8rem; }
+  .mast-nav a { padding: .56rem clamp(.45rem, 1.8vw, .75rem); font-size: clamp(.72rem, 3.1vw, .8rem); }
   .settings-menu { right: .8rem; }
   .back-link-icon { left: .8rem; }
   .settings-popover { width: 188px; }
 }
 @media (max-width: 30rem) {
-  .mast-nav a { padding: .6rem .65rem; font-size: .78rem; }
+  .mast-pill { padding: .26rem .28rem; }
+  .mast-nav { gap: 1px; }
+  .mast-nav a { padding: .52rem clamp(.36rem, 1.5vw, .56rem); font-size: clamp(.7rem, 3vw, .76rem); }
 }
 
 /* ---- giảm chuyển động: bỏ phần tự chạy, giữ phản hồi khi rê/nhấn ---- */
