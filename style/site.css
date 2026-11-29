@@ -106,6 +106,57 @@ body::after {
   transition: opacity var(--dur-short) ease;
 }
 
+
+/* ---- Kính nổi bật (.glass-focus): nâng nhẹ chiều sâu, viền vàng kim và ánh bóng cho nội dung trọng tâm ---- */
+:root {
+  --focus-rim-hi: oklch(100% 0 0 / .96);
+  --focus-rim-accent: oklch(76% 0.12 76 / .62);
+  --focus-rim-lo: oklch(58% 0.11 50 / .36);
+  --focus-sheen-a: oklch(100% 0 0 / .42);
+  --focus-sheen-b: oklch(82% 0.10 78 / .14);
+  --focus-sheen-bounce: oklch(74% 0.11 62 / .12);
+  --focus-shadow: 0 22px 48px -22px oklch(38% 0.10 50 / .34), 0 0 0 1px oklch(74% 0.11 76 / .18);
+  --focus-shadow-hover: 0 28px 58px -20px oklch(42% 0.12 48 / .44), 0 0 0 1px oklch(74% 0.12 76 / .30);
+  --focus-inner: inset 0 1.5px 0 oklch(100% 0 0 / .82), inset 0 -1px 0 oklch(71.4% 0.121 81 / .30), inset 0 0 28px oklch(100% 0 0 / .16);
+  --focus-bright: 1.03;
+}
+html[data-theme="dark"] {
+  --focus-rim-hi: oklch(98% 0.03 82 / .64);
+  --focus-rim-accent: oklch(78% 0.12 78 / .48);
+  --focus-rim-lo: oklch(68% 0.10 60 / .24);
+  --focus-sheen-a: oklch(98% 0.03 82 / .20);
+  --focus-sheen-b: oklch(78% 0.11 78 / .12);
+  --focus-sheen-bounce: oklch(72% 0.11 65 / .10);
+  --focus-shadow: 0 24px 54px -22px oklch(0% 0 0 / .68), 0 0 30px -12px oklch(74% 0.12 76 / .24), 0 0 0 1px oklch(78% 0.11 78 / .20);
+  --focus-shadow-hover: 0 30px 64px -20px oklch(0% 0 0 / .76), 0 0 38px -10px oklch(74% 0.12 76 / .34), 0 0 0 1px oklch(78% 0.12 78 / .32);
+  --focus-inner: inset 0 1.5px 0 oklch(98% 0.04 82 / .48), inset 0 -1px 0 oklch(75% 0.11 76 / .22), inset 0 0 26px oklch(85% 0.08 80 / .09);
+  --focus-bright: 1.06;
+}
+html[data-glass-mode="classic"] {
+  --focus-shadow: 0 20px 42px -20px oklch(38% 0.09 50 / .28), 0 0 0 1px oklch(72% 0.10 74 / .20);
+  --focus-shadow-hover: 0 26px 52px -18px oklch(42% 0.11 48 / .38), 0 0 0 1px oklch(72% 0.12 74 / .32);
+  --focus-inner: inset 0 1.5px 0 oklch(100% 0 0 / .88), inset 0 -1px 0 oklch(71.4% 0.121 81 / .24), inset 0 0 22px oklch(100% 0 0 / .14);
+}
+html[data-glass-mode="classic"][data-theme="dark"] {
+  --focus-shadow: 0 22px 48px -20px oklch(0% 0 0 / .64), 0 0 26px -12px oklch(74% 0.12 76 / .20), 0 0 0 1px oklch(78% 0.11 78 / .22);
+  --focus-shadow-hover: 0 28px 58px -18px oklch(0% 0 0 / .74), 0 0 34px -10px oklch(74% 0.12 76 / .30), 0 0 0 1px oklch(78% 0.12 78 / .34);
+  --focus-inner: inset 0 1.5px 0 oklch(98% 0.04 82 / .42), inset 0 -1px 0 oklch(75% 0.11 76 / .20), inset 0 0 22px oklch(85% 0.08 80 / .08);
+}
+
+.glass-focus {
+  --rim-o: 1;
+  box-shadow: var(--focus-shadow), var(--focus-inner);
+}
+.glass-focus::before {
+  background:
+    linear-gradient(155deg, var(--focus-sheen-a) 0%, var(--focus-sheen-b) 24%, transparent 52%),
+    radial-gradient(62% 52% at 94% 96%, var(--focus-sheen-bounce), transparent 72%);
+}
+.glass-focus::after {
+  padding: 1.75px;
+  background: linear-gradient(135deg, var(--focus-rim-hi) 0%, var(--focus-rim-accent) 26%, var(--glass-rim-mid) 52%, var(--focus-rim-lo) 78%, var(--focus-rim-hi) 100%);
+}
+
 /* trình duyệt không có backdrop-filter: tăng độ đặc để chữ vẫn đọc được */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :root { --glass-fill: oklch(97.5% 0.014 85 / .86); --glass-fill-strong: oklch(97.5% 0.014 85 / .92); }
@@ -130,6 +181,11 @@ body::after {
   .btn-link:hover { background-color: var(--glass-fill-hover); }
   .haunt:hover { transform: translateX(5px) scale(1.01); background-color: var(--glass-fill-hover); }
   .emblem:hover { transform: scale(1.035); --rim-o: 1; }
+  .now-card.glass-focus:hover, .split-row--solo.glass-focus:hover,
+  .to-top.glass-focus.show:hover, .emblem.glass-focus:hover {
+    box-shadow: var(--focus-shadow-hover), var(--focus-inner);
+    --rim-o: 1;
+  }
 }
 .now-card.is-pressed, .split-row--solo.is-pressed { transform: scale(var(--press-card)); --rim-o: 1; }
 .menu-toggle.is-pressed, .back-link-icon.is-pressed, .to-top.is-pressed { transform: scale(var(--press-small)); --rim-o: 1; background-color: var(--glass-fill-hover); }
