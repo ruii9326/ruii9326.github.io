@@ -21,7 +21,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ruii9326 - Tác giả của The World of Nine Continents</title>
-<meta name="description" content="ruii9326 (Nguyễn Duy Anh) - người chấp bút và kiến tạo vũ trụ giả tưởng The World of Nine Continents. Tiểu thuyết đang kiến tạo, dự án game đang ấp ủ và thông tin liên hệ.">
+<meta name="description" content="ruii9326 (Nguyễn Duy Anh) - người chấp bút và kiến tạo vũ trụ giả tưởng The World of Nine Continents. Tiểu thuyết đang kiến tạo, truyện ngắn đọc ngay, dự án game đang ấp ủ và thông tin liên hệ.">
 <link rel="canonical" href="https://ruii9326.github.io/">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -30,7 +30,7 @@
 <meta property="og:site_name" content="ruii9326">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:title" content="ruii9326 - Tác giả của The World of Nine Continents">
-<meta property="og:description" content="ruii9326 (Nguyễn Duy Anh) - người chấp bút và kiến tạo vũ trụ giả tưởng The World of Nine Continents. Tiểu thuyết đang kiến tạo, dự án game đang ấp ủ và thông tin liên hệ.">
+<meta property="og:description" content="ruii9326 (Nguyễn Duy Anh) - người chấp bút và kiến tạo vũ trụ giả tưởng The World of Nine Continents. Tiểu thuyết đang kiến tạo, truyện ngắn đọc ngay, dự án game đang ấp ủ và thông tin liên hệ.">
 <meta property="og:url" content="https://ruii9326.github.io/">
 <meta property="og:image" content="https://ruii9326.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -40,12 +40,34 @@
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="style/site.css">
 <style>
-/* Trang chủ = trang tác giả. Thanh viên thuốc kính → hero (lời chào + quả cầu kính chứa biểu tượng)
- * → tác phẩm → người chấp bút → nhật ký & liên hệ → lời chào cuối thư. */
+/* Trang chủ tác giả — Bố cục theo thứ bậc ưu tiên:
+ * Hero (định danh + CTA chính) → Tác phẩm (Chủ lực nổi bật → Truyện ngắn đọc ngay → Tầm nhìn Game)
+ * → Người chấp bút (gọn, có điểm neo) → Nhật ký tiến độ → Liên hệ → Lời chào cuối thư. */
 
 html, body { overflow-x: clip; }
 main { display: block; position: relative; }
 .icon-on-accent { stroke: var(--color-icon-on-accent); }
+
+/* ================= NHÃN ĐỊNH DANH (EYEBROW) ================= */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin: 0 0 var(--space-sm);
+}
+.eyebrow::before {
+  content: "";
+  width: 18px;
+  height: 1.5px;
+  background: currentColor;
+  border-radius: 2px;
+  opacity: 0.75;
+}
 
 /* ================= HERO ================= */
 .hero {
@@ -73,13 +95,13 @@ main { display: block; position: relative; }
   line-height: 1.35;
   color: var(--color-accent);
   max-width: 34ch;
-  margin: 0 0 var(--space-lg);
+  margin: 0 0 var(--space-md);
 }
 .hero__lead {
   font-size: var(--text-md);
   line-height: 1.7;
   color: var(--color-ink-soft);
-  max-width: 50ch;
+  max-width: 48ch;
   margin: 0 0 var(--space-xl);
 }
 .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); }
@@ -109,7 +131,7 @@ main { display: block; position: relative; }
 .btn-link { color: var(--color-ink); }
 .btn-primary:focus-visible, .btn-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 
-/* quả cầu kính chứa biểu tượng: nhấn thì ép lại, thả ra thì nảy */
+/* quả cầu kính chứa biểu tượng */
 .hero__figure { margin: 0; }
 .emblem {
   display: block;
@@ -165,17 +187,139 @@ main { display: block; position: relative; }
   max-width: 56ch;
 }
 
-/* ================= TÁC PHẨM ================= */
-.work-grid {
+/* ================= TÁC PHẨM (PHÂN TẦNG RÕ RÀNG) ================= */
+.works-stack {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: var(--space-lg);
-  align-items: stretch;
 }
+
+/* Tầng 1: Tác phẩm chủ lực (Full-width Spotlight) */
+.split-row {
+  display: block;
+  height: 100%;
+  padding: var(--space-lg);
+  border-radius: var(--radius-card);
+}
+.split-row--featured {
+  padding: var(--space-xl);
+}
+.featured-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: center;
+}
+.split-row__body { min-width: 0; }
+.split-row__top { display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; margin-bottom: var(--space-sm); }
+.split-row__figure {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--icon-circle-bg);
+  box-shadow: 0 0 0 1px var(--icon-circle-ring), 0 8px 16px -8px oklch(40% 0.12 45 / 0.6);
+}
+.split-row__figure svg { width: 22px; height: 22px; }
+.split-row__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-2xl);
+  line-height: 1.15;
+  margin: 0;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.featured-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  line-height: 1.12;
+  margin: 0 0 var(--space-sm);
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+.split-row__tag {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  padding: var(--space-3xs) var(--space-sm);
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.tag-writing { background: oklch(71.4% 0.121 81 / 0.24); box-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.5), inset 0 0 0 1px var(--color-accent-gold-border); color: var(--color-accent); }
+.tag-story { background: oklch(53.9% 0.124 45 / 0.14); box-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.45), inset 0 0 0 1px var(--color-accent-border); color: var(--color-accent); }
+.tag-soon { box-shadow: inset 0 0 0 1px var(--glass-rim-lo); background: var(--glass-fill-lite); color: var(--color-ink-soft); }
+
+.split-row__meta { font-family: var(--font-display); font-style: italic; font-size: var(--text-lg); color: var(--color-ink-soft); margin: 0 0 var(--space-sm); }
+.split-row__blurb { font-size: var(--text-base); line-height: 1.65; color: var(--color-ink-soft); margin: 0 0 var(--space-md); max-width: 54ch; }
+.split-row__cta { display: inline-flex; align-items: center; gap: var(--space-2xs); font-weight: 600; color: var(--color-accent); }
+.split-row__cta svg { width: 16px; height: 16px; transition: transform var(--dur-spring) var(--spring); }
+
+/* Bảng thông số thế giới nổi bật bên phải thẻ chủ lực */
+.world-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+.stat-tile {
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  background: var(--glass-fill-lite);
+  box-shadow: inset 0 1px 0 var(--glass-rim-hi), inset 0 0 0 1px var(--glass-rim-mid);
+  display: grid;
+  gap: 0.15rem;
+}
+.stat-tile__num {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  line-height: 1.1;
+  color: var(--color-accent);
+}
+.stat-tile__label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+.world-stats__note {
+  grid-column: 1 / -1;
+  margin: var(--space-2xs) 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-base);
+  line-height: 1.45;
+  color: var(--color-ink-soft);
+}
+
+/* thẻ có liên kết: hiệu ứng kính và lò xo */
+a.split-row__link {
+  display: block;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+  border-radius: var(--radius-card);
+  transition: transform var(--dur-spring) var(--spring);
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) {
+  a.split-row__link:hover { transform: translateY(var(--hover-lift-card)); }
+  a.split-row__link:hover .split-row { box-shadow: var(--glass-shadow-hover), var(--glass-inner); background-color: var(--glass-fill-hover); --rim-o: 1; }
+  a.split-row__link:hover .split-row__cta svg { transform: translateX(5px); }
+}
+a.split-row__link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+a.split-row__link:focus-visible .split-row { --rim-o: 1; }
+a.split-row__link.is-pressed { transform: scale(var(--press-card)); transition-duration: var(--dur-press); transition-timing-function: var(--ease-out); }
+a.split-row__link.is-pressed .split-row { --rim-o: 1; background-color: var(--glass-fill-hover); }
+a.split-row__link.is-launch { transform: scale(1.025); }
+
+/* Tầng 2: Truyện ngắn (Mở sẵn để đọc ngay, vẫn hỗ trợ thu gọn mượt) */
 .stories-panel {
-  margin-top: var(--space-lg);
   padding: 0;
   overflow: hidden;
+  scroll-margin-top: var(--nav-offset);
 }
 .stories-panel:hover,
 .stories-panel.is-pressed {
@@ -244,13 +388,8 @@ main { display: block; position: relative; }
   color: var(--color-accent);
   transition: transform var(--dur-spring) var(--spring), background-color var(--dur-short) ease;
 }
-.stories-head__chev svg {
-  width: 18px;
-  height: 18px;
-}
-.stories-head[aria-expanded="true"] .stories-head__chev {
-  transform: rotate(180deg);
-}
+.stories-head__chev svg { width: 18px; height: 18px; }
+.stories-head[aria-expanded="true"] .stories-head__chev { transform: rotate(180deg); }
 
 .story-drawer {
   display: grid;
@@ -265,23 +404,20 @@ main { display: block; position: relative; }
   visibility: visible;
   transition: grid-template-rows 0.48s var(--ease-out), opacity 0.32s ease 0.04s, visibility 0s linear 0s;
 }
-.story-drawer__inner {
-  min-height: 0;
-  overflow: hidden;
-}
+.story-drawer__inner { min-height: 0; overflow: hidden; }
 .story-list {
   display: grid;
-  gap: var(--space-xs);
-  padding: 0 var(--space-lg) var(--space-lg);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg) var(--space-lg);
   border-top: 1px solid var(--glass-rim-lo);
-  padding-top: var(--space-md);
 }
 .story-item {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: space-between;
   gap: var(--space-md);
-  padding: var(--space-md) var(--space-md);
+  padding: var(--space-md) var(--space-lg);
   border-radius: var(--radius-md);
   text-decoration: none;
   color: inherit;
@@ -293,7 +429,7 @@ main { display: block; position: relative; }
 }
 @media (hover: hover) {
   .story-item:hover {
-    transform: translateX(4px);
+    transform: translateY(-2px);
     background-color: var(--glass-fill-hover);
   }
   .story-item:hover .story-item__go {
@@ -303,17 +439,8 @@ main { display: block; position: relative; }
 }
 .story-item:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .story-item.is-pressed { transform: scale(0.985); transition-duration: var(--dur-press); }
-.story-item__body {
-  display: grid;
-  gap: 0.25rem;
-  min-width: 0;
-}
-.story-item__top {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--space-xs);
-}
+.story-item__body { display: grid; gap: var(--space-xs); min-width: 0; }
+.story-item__top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-xs); }
 .story-item__title {
   margin: 0;
   font-family: var(--font-display);
@@ -321,94 +448,68 @@ main { display: block; position: relative; }
   font-size: var(--text-xl);
   line-height: 1.2;
   color: var(--color-ink);
+  text-wrap: balance;
 }
 .story-item__blurb {
   margin: 0;
   font-size: var(--text-sm);
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--color-ink-soft);
-  max-width: 62ch;
+}
+.story-item__foot {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-accent);
 }
 .story-item__go {
   flex: none;
-  width: 18px;
-  height: 18px;
-  color: var(--color-ink-soft);
+  width: 16px;
+  height: 16px;
+  color: var(--color-accent);
   transition: transform var(--dur-spring) var(--spring), color var(--dur-short) ease;
 }
-.tag-story {
-  background: oklch(53.9% 0.124 45 / 0.14);
-  box-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.45), inset 0 0 0 1px var(--color-accent-border);
-  color: var(--color-accent);
-}
-@media (max-width: 40rem) {
-  .stories-head { padding: var(--space-md); gap: var(--space-sm); }
-  .stories-head__left { gap: var(--space-sm); }
-  .story-list { padding: var(--space-sm) var(--space-md) var(--space-md); }
-  .story-item { padding: var(--space-sm) var(--space-md); }
-  .story-item__title { font-size: var(--text-lg); }
-}
-.split-row {
-  display: block;
-  height: 100%;
-  padding: var(--space-lg);
-  border-radius: var(--radius-card);
-}
-.split-row__body { min-width: 0; }
-.split-row__top { display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; margin-bottom: var(--space-sm); }
-.split-row__figure {
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: var(--icon-circle-bg);
-  box-shadow: 0 0 0 1px var(--icon-circle-ring), 0 8px 16px -8px oklch(40% 0.12 45 / 0.6);
-}
-.split-row__figure svg { width: 22px; height: 22px; }
-.split-row__title {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: var(--text-2xl);
-  margin: 0;
-  overflow-wrap: anywhere;
-  min-width: 0;
-}
-.split-row__tag {
-  font-size: var(--text-sm);
-  font-weight: 600;
-  padding: var(--space-3xs) var(--space-sm);
-  border-radius: var(--radius-pill);
-  white-space: nowrap;
-}
-.tag-writing { background: oklch(71.4% 0.121 81 / 0.24); box-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.5), inset 0 0 0 1px var(--color-accent-gold-border); color: var(--color-accent); }
-.tag-soon { box-shadow: inset 0 0 0 1px var(--glass-rim-lo); background: var(--glass-fill-lite); color: var(--color-ink-soft); }
-.split-row__meta { font-family: var(--font-display); font-style: italic; font-size: var(--text-lg); color: var(--color-ink-soft); margin: 0 0 var(--space-sm); }
-.split-row__blurb { font-size: var(--text-base); line-height: 1.65; color: var(--color-ink-soft); margin: 0 0 var(--space-md); max-width: 52ch; }
-.split-row__cta { display: inline-flex; align-items: center; gap: var(--space-2xs); font-weight: 600; color: var(--color-accent); }
-.split-row__cta svg { width: 16px; height: 16px; transition: transform var(--dur-spring) var(--spring); }
 
-/* thẻ có liên kết: cả thẻ nhô lên khi rê, ép lại khi nhấn, nảy khi thả */
-a.split-row__link {
-  display: block;
-  height: 100%;
-  text-decoration: none;
-  color: inherit;
-  border-radius: var(--radius-card);
-  transition: transform var(--dur-spring) var(--spring);
-  -webkit-tap-highlight-color: transparent;
+/* Tầng 3: Tầm nhìn tương lai (Dự án Game — gọn, đúng tỷ trọng) */
+.work-vision {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  padding: var(--space-lg) var(--space-xl);
 }
-@media (hover: hover) {
-  a.split-row__link:hover { transform: translateY(var(--hover-lift-card)); }
-  a.split-row__link:hover .split-row { box-shadow: var(--glass-shadow-hover), var(--glass-inner); background-color: var(--glass-fill-hover); --rim-o: 1; }
-  a.split-row__link:hover .split-row__cta svg { transform: translateX(5px); }
+.work-vision__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex: 0 0 auto;
 }
-a.split-row__link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
-a.split-row__link:focus-visible .split-row { --rim-o: 1; }
-a.split-row__link.is-pressed { transform: scale(var(--press-card)); transition-duration: var(--dur-press); transition-timing-function: var(--ease-out); }
-a.split-row__link.is-pressed .split-row { --rim-o: 1; background-color: var(--glass-fill-hover); }
-a.split-row__link.is-launch { transform: scale(1.025); }
+.work-vision__titles {
+  display: grid;
+  gap: 0.2rem;
+}
+.work-vision__title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+.work-vision__sub {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-md);
+  color: var(--color-ink-soft);
+}
+.work-vision__blurb {
+  margin: 0;
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--color-ink-soft);
+  max-width: 56ch;
+}
 
 /* ================= NGƯỜI CHẤP BÚT ================= */
 .about {
@@ -418,6 +519,12 @@ a.split-row__link.is-launch { transform: scale(1.025); }
   align-items: start;
 }
 .about__head { position: sticky; top: var(--nav-offset); }
+.about__identity {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-ink-soft);
+}
 .about__quote {
   margin: var(--space-lg) 0 0;
   padding: var(--space-md) var(--space-lg);
@@ -429,10 +536,21 @@ a.split-row__link.is-launch { transform: scale(1.025); }
   color: var(--color-accent);
   max-width: 26ch;
 }
-.about__text { padding: var(--space-xl); border-radius: var(--radius-card); background-color: var(--glass-fill-strong); }
-.about__dateline { font-family: var(--font-display); font-style: italic; font-size: var(--text-md); color: var(--color-ink-soft); margin: 0 0 var(--space-md); }
-.about__text p.about__para { font-size: var(--text-base); line-height: 1.75; color: var(--color-ink-soft); max-width: 60ch; margin: 0 0 var(--space-md); }
-.about__text p.about__para:last-child { margin-bottom: 0; }
+.about__text {
+  padding: var(--space-xl);
+  border-radius: var(--radius-card);
+  background-color: var(--glass-fill-strong);
+  display: grid;
+  gap: var(--space-lg);
+}
+.about__text p.about__para {
+  font-size: var(--text-base);
+  line-height: 1.75;
+  color: var(--color-ink-soft);
+  max-width: 60ch;
+  margin: 0;
+}
+.about__para strong { color: var(--color-ink); font-weight: 600; }
 .about__para a {
   color: var(--color-accent);
   font-weight: 600;
@@ -442,17 +560,84 @@ a.split-row__link.is-launch { transform: scale(1.025); }
 }
 .about__para a:hover, .about__para a:focus-visible { border-color: var(--color-accent); }
 
+/* 3 trụ cột sáng tác giúp dễ quét thay vì văn bản đặc */
+.about__pillars {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-lg) 0 0;
+  border-top: 1px solid var(--glass-rim-lo);
+  display: grid;
+  gap: var(--space-md);
+}
+.pillar {
+  display: grid;
+  gap: 0.25rem;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  background: var(--glass-fill-lite);
+  box-shadow: inset 0 1px 0 var(--glass-rim-hi), inset 0 0 0 1px var(--glass-rim-mid);
+}
+.pillar__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-lg);
+  line-height: 1.25;
+  color: var(--color-ink);
+}
+.pillar__desc {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.65;
+  color: var(--color-ink-soft);
+}
+
 /* ================= NHẬT KÝ & LIÊN HỆ ================= */
-.panel-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); align-items: stretch; scroll-margin-top: var(--nav-offset); }
+.panel-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); align-items: stretch; scroll-margin-top: var(--nav-offset); }
 .now-card { display: flex; flex-direction: column; gap: var(--space-md); }
-.now-card__title { font-family: var(--font-display); font-weight: 600; font-size: var(--text-xl); line-height: 1.15; margin: 0; overflow-wrap: anywhere; min-width: 0; }
+.now-card__head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--space-xs); }
+.now-card__title { font-family: var(--font-display); font-weight: 600; font-size: var(--text-2xl); line-height: 1.15; margin: 0; overflow-wrap: anywhere; min-width: 0; }
 .now-card__blurb { font-size: var(--text-base); line-height: 1.65; color: var(--color-ink-soft); margin: 0; }
 #nhatky, #lienhe { scroll-margin-top: var(--nav-offset); }
-.log-list { display: flex; flex-direction: column; gap: var(--space-md); margin: 0; padding: 0; list-style: none; }
-.log-item { display: flex; gap: var(--space-sm); align-items: flex-start; }
-.log-dot { width: 9px; height: 9px; margin-top: 0.5rem; border-radius: 50%; background: var(--color-accent-gold); box-shadow: 0 0 0 3px oklch(71.4% 0.121 81 / 0.25); flex: none; }
+
+/* Nhật ký dạng trục tiến độ mạch lạc */
+.log-list { display: flex; flex-direction: column; gap: var(--space-md); margin: 0; padding: 0; list-style: none; position: relative; }
+.log-item { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-md); align-items: start; position: relative; }
+.log-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 1.35rem;
+  bottom: calc(-1 * var(--space-md) + 0.35rem);
+  width: 1px;
+  background: var(--glass-rim-lo);
+}
+.log-dot {
+  width: 11px;
+  height: 11px;
+  margin-top: 0.42rem;
+  border-radius: 50%;
+  background: var(--glass-fill-lite);
+  box-shadow: 0 0 0 2px var(--color-accent-gold-border);
+  flex: none;
+  position: relative;
+  z-index: 1;
+}
+.log-item--active .log-dot {
+  background: var(--color-accent-gold);
+  box-shadow: 0 0 0 4px oklch(71.4% 0.121 81 / 0.25);
+}
+.log-content { display: grid; gap: 0.25rem; min-width: 0; }
+.log-stage {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+.log-item:not(.log-item--active) .log-stage { color: var(--color-ink-soft); opacity: 0.85; }
 .log-text { font-size: var(--text-base); line-height: 1.6; color: var(--color-ink-soft); }
 
+/* Liên hệ */
 .now-card--contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--space-xl); align-items: center; padding: var(--space-xl); }
 .contact-letter { display: flex; flex-direction: column; gap: var(--space-md); min-width: 0; }
 .contact-row { display: flex; align-items: center; gap: var(--space-md); margin-top: var(--space-xs); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-md); }
@@ -506,12 +691,6 @@ a.split-row__link.is-launch { transform: scale(1.025); }
 @media (hover: hover) { .haunt:hover .haunt__go { opacity: 1; color: var(--color-accent); transform: translate(3px, -3px); } }
 .haunt:focus-visible .haunt__go { opacity: 1; color: var(--color-accent); }
 
-@media (max-width: 60rem) {
-  .now-card--contact { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); padding: var(--space-lg); align-items: stretch; }
-  .contact-find { padding-left: 0; padding-top: var(--space-lg); }
-  .contact-find::before { left: 0; right: 0; top: 0; bottom: auto; width: auto; height: 1px; background: linear-gradient(90deg, transparent, var(--glass-rim-lo) 18%, var(--glass-rim-lo) 82%, transparent); }
-}
-
 /* ================= LỜI CHÀO CUỐI THƯ ================= */
 .foot-letter {
   padding: var(--space-2xl) var(--page-gutter) var(--space-xl);
@@ -522,7 +701,7 @@ a.split-row__link.is-launch { transform: scale(1.025); }
   text-align: center;
 }
 .foot-letter__close { font-family: var(--font-display); font-style: italic; font-size: var(--text-lg); line-height: 1.4; margin: 0 auto; max-width: 60ch; }
-.foot-letter__sign { font-style: normal; font-weight: 600; }
+.foot-letter__sign { display: block; font-style: normal; font-weight: 600; margin-top: 0.25rem; }
 .letter-ps { font-family: var(--font-display); font-style: italic; font-size: var(--text-base); color: var(--color-ink-soft); max-width: 52ch; margin: 0 auto; }
 .letter-ps a { display: inline; color: var(--color-accent); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--color-accent-border); transition: border-color var(--dur-short) var(--ease-out); }
 .letter-ps a:hover, .letter-ps a:focus-visible { border-color: var(--color-accent); }
@@ -530,19 +709,33 @@ a.split-row__link.is-launch { transform: scale(1.025); }
 
 /* ngắt dòng gọn */
 .hero h1, .section-head h2, .about__head h2, .now-card__title { text-wrap: balance; }
-.hero__lead, .section-head p, .split-row__blurb, .about__para, .now-card__blurb, .log-text, .letter-ps { text-wrap: pretty; }
+.hero__lead, .section-head p, .split-row__blurb, .about__para, .now-card__blurb, .log-text, .letter-ps, .work-vision__blurb { text-wrap: pretty; }
 
 /* ================= RESPONSIVE ================= */
 @media (max-width: 60rem) {
   .hero { grid-template-columns: 1fr; text-align: center; padding-top: var(--space-xl); gap: var(--space-lg); }
   .hero__figure { order: -1; }
+  .eyebrow { justify-content: center; }
   .emblem { width: min(260px, 66vw); }
   .hero__role, .hero__lead { margin-inline: auto; }
   .hero__actions { justify-content: center; }
-  .work-grid, .panel-grid { grid-template-columns: 1fr; }
+  .featured-grid { grid-template-columns: 1fr; gap: var(--space-lg); }
+  .story-list { grid-template-columns: 1fr; }
+  .work-vision { flex-direction: column; align-items: flex-start; gap: var(--space-md); padding: var(--space-lg); }
   .about { grid-template-columns: 1fr; gap: var(--space-lg); }
   .about__head { position: static; }
   .about__quote { max-width: 32ch; }
+  .now-card--contact { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); padding: var(--space-lg); align-items: stretch; }
+  .contact-find { padding-left: 0; padding-top: var(--space-lg); }
+  .contact-find::before { left: 0; right: 0; top: 0; bottom: auto; width: auto; height: 1px; background: linear-gradient(90deg, transparent, var(--glass-rim-lo) 18%, var(--glass-rim-lo) 82%, transparent); }
+}
+@media (max-width: 40rem) {
+  .split-row--featured { padding: var(--space-lg); }
+  .stories-head { padding: var(--space-md); gap: var(--space-sm); }
+  .stories-head__left { gap: var(--space-sm); }
+  .story-list { padding: var(--space-sm) var(--space-md) var(--space-md); }
+  .story-item { padding: var(--space-md); }
+  .story-item__title { font-size: var(--text-lg); }
 }
 @media (max-width: 30rem) {
   .section { padding: var(--space-xl) var(--page-gutter); }
@@ -582,21 +775,21 @@ a.split-row__link.is-launch { transform: scale(1.025); }
           </button>
         </div>
       </div>
-<div class="settings-divider glass-opt" role="separator"></div>
-<div class="settings-group glass-opt">
-<p class="settings-group-label" data-i18n data-vi="Hiệu ứng kính" data-en="Glass effect">Hiệu ứng kính</p>
-<div class="glass-switcher" id="glassSwitcher" role="group" aria-label="Hiệu ứng kính" data-aria-vi="Hiệu ứng kính" data-aria-en="Glass effect">
-<span class="lg-thumb" aria-hidden="true"></span>
-<button class="glass-btn active" type="button" data-glass-choice="liquid" aria-pressed="true">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5s6 6.2 6 10.5a6 6 0 0 1-12 0C6 8.7 12 2.5 12 2.5Z"/></svg>
-<span data-i18n data-vi="Liquid" data-en="Liquid">Liquid</span>
-</button>
-<button class="glass-btn" type="button" data-glass-choice="classic" aria-pressed="false">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/></svg>
-<span data-i18n data-vi="Cổ điển" data-en="Classic">Cổ điển</span>
-</button>
-</div>
-</div>
+      <div class="settings-divider glass-opt" role="separator"></div>
+      <div class="settings-group glass-opt">
+        <p class="settings-group-label" data-i18n data-vi="Hiệu ứng kính" data-en="Glass effect">Hiệu ứng kính</p>
+        <div class="glass-switcher" id="glassSwitcher" role="group" aria-label="Hiệu ứng kính" data-aria-vi="Hiệu ứng kính" data-aria-en="Glass effect">
+          <span class="lg-thumb" aria-hidden="true"></span>
+          <button class="glass-btn active" type="button" data-glass-choice="liquid" aria-pressed="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5s6 6.2 6 10.5a6 6 0 0 1-12 0C6 8.7 12 2.5 12 2.5Z"/></svg>
+            <span data-i18n data-vi="Liquid" data-en="Liquid">Liquid</span>
+          </button>
+          <button class="glass-btn" type="button" data-glass-choice="classic" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/></svg>
+            <span data-i18n data-vi="Cổ điển" data-en="Classic">Cổ điển</span>
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -608,22 +801,25 @@ a.split-row__link.is-launch { transform: scale(1.025); }
       <nav class="mast-nav" aria-label="Điều hướng trang" data-aria-vi="Điều hướng trang" data-aria-en="Page navigation">
         <a href="#tacpham" data-i18n data-vi="Tác phẩm" data-en="Works">Tác phẩm</a>
         <a href="#tacgia" data-i18n data-vi="Tác giả" data-en="Author">Tác giả</a>
+        <a href="#nhatky" data-i18n data-vi="Nhật ký" data-en="Log">Nhật ký</a>
         <a href="#lienhe" data-i18n data-vi="Liên hệ" data-en="Contact">Liên hệ</a>
       </nav>
     </div>
   </header>
 
+  <!-- 1. HERO: ĐỊNH DANH NGAY LẬP TỨC + 2 HÀNH ĐỘNG CHÍNH -->
   <section class="hero" aria-labelledby="pageTitle">
     <div class="hero__body reveal" style="--i:0">
+      <p class="eyebrow" data-i18n data-vi="Tác giả · Kiến tạo thế giới" data-en="Author · Worldbuilder">Tác giả · Kiến tạo thế giới</p>
       <h1 id="pageTitle" data-i18n data-vi="Xin chào, mình là ruii9326." data-en="Hello, I&#x27;m ruii9326.">Xin chào, mình là ruii9326.</h1>
-      <p class="hero__role" data-i18n data-vi="Người chấp bút và kiến tạo vũ trụ giả tưởng The World of Nine Continents" data-en="Author and architect of the fantasy universe The World of Nine Continents">Người chấp bút và kiến tạo vũ trụ giả tưởng The World of Nine Continents</p>
-      <p class="hero__lead" data-i18n data-vi="Mình tự tay kiến tạo từng mảnh ghép của vũ trụ này: từ những quy luật ma pháp đầu tiên, bản đồ các đại lục cho đến từng dòng mã nguồn." data-en="I craft every piece of this universe by hand: from its first laws of magic and the maps of its continents to every line of code.">Mình tự tay kiến tạo từng mảnh ghép của vũ trụ này: từ những quy luật ma pháp đầu tiên, bản đồ các đại lục cho đến từng dòng mã nguồn.</p>
+      <p class="hero__role" data-i18n data-vi="Người chấp bút vũ trụ giả tưởng The World of Nine Continents" data-en="Author of the fantasy universe The World of Nine Continents">Người chấp bút vũ trụ giả tưởng The World of Nine Continents</p>
+      <p class="hero__lead" data-i18n data-vi="Mình tự tay dựng nên từng mảnh ghép của thế giới này: từ quy luật ma pháp đầu tiên, bản đồ các đại lục cho đến từng dòng mã nguồn." data-en="I build every piece of this universe by hand: from its first laws of magic and maps of continents to every line of code.">Mình tự tay dựng nên từng mảnh ghép của thế giới này: từ quy luật ma pháp đầu tiên, bản đồ các đại lục cho đến từng dòng mã nguồn.</p>
       <div class="hero__actions">
         <a class="btn-primary" href="https://ruii9326.github.io/theworldofninecontinents/">
           <span data-i18n data-vi="Khám phá The World of Nine Continents" data-en="Explore The World of Nine Continents">Khám phá The World of Nine Continents</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <a class="btn-link" href="#lienhe" data-i18n data-vi="Gửi thư cho mình" data-en="Write to me">Gửi thư cho mình</a>
+        <a class="btn-link" href="#truyenngan" data-i18n data-vi="Đọc truyện ngắn" data-en="Read short stories">Đọc truyện ngắn</a>
       </div>
     </div>
     <figure class="hero__figure">
@@ -663,135 +859,207 @@ a.split-row__link.is-launch { transform: scale(1.025); }
     </figure>
   </section>
 
+  <!-- 2. TÁC PHẨM: PHÂN TẦNG THEO MỨC ĐỘ QUAN TRỌNG & KHẢ NĂNG ĐỌC NGAY -->
   <section class="section" id="tacpham" aria-labelledby="worksHeading">
     <div class="section-head">
+      <p class="eyebrow" data-i18n data-vi="Sáng tác" data-en="Creative works">Sáng tác</p>
       <h2 id="worksHeading" data-i18n data-vi="Tác phẩm &amp; Thế giới" data-en="Works &amp; Worlds">Tác phẩm &amp; Thế giới</h2>
-      <p data-i18n data-vi="Từ vũ trụ giả tưởng dài kỳ đang kiến tạo cho đến những truyện ngắn độc lập, mỗi trang viết là một mảnh ghép của thế giới quan mà mình gửi gắm." data-en="From an ongoing long-form fantasy universe to standalone short stories, each piece reflects a corner of the worlds I build.">Từ vũ trụ giả tưởng dài kỳ đang kiến tạo cho đến những truyện ngắn độc lập, mỗi trang viết là một mảnh ghép của thế giới quan mà mình gửi gắm.</p>
+      <p data-i18n data-vi="Từ vũ trụ giả tưởng dài kỳ đang kiến tạo, những truyện ngắn có thể đọc ngay cho đến tầm nhìn chuyển thể tương lai." data-en="From an ongoing long-form fantasy universe and standalone short stories ready to read, to future interactive visions.">Từ vũ trụ giả tưởng dài kỳ đang kiến tạo, những truyện ngắn có thể đọc ngay cho đến tầm nhìn chuyển thể tương lai.</p>
     </div>
 
-    <div class="work-grid">
+    <div class="works-stack">
+      <!-- TẦNG 1 (TÂM ĐIỂM): Tác phẩm chủ lực full-width kèm thông số thế giới -->
       <a class="split-row__link" href="https://ruii9326.github.io/theworldofninecontinents/">
-        <div class="split-row">
-          <div class="split-row__body">
-            <div class="split-row__top">
-              <span class="split-row__figure" aria-hidden="true">
-                <svg class="icon-on-accent" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <div class="split-row split-row--featured">
+          <div class="featured-grid">
+            <div class="split-row__body">
+              <div class="split-row__top">
+                <span class="split-row__figure" aria-hidden="true">
+                  <svg class="icon-on-accent" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                </span>
+                <span class="split-row__tag tag-writing" data-i18n data-vi="Dự án chủ lực · Đang kiến tạo" data-en="Flagship · In development">Dự án chủ lực · Đang kiến tạo</span>
+              </div>
+              <h3 class="featured-title">The World of Nine Continents</h3>
+              <p class="split-row__meta" data-i18n data-vi="Tiểu thuyết giả tưởng dài kỳ" data-en="Long-form fantasy novel">Tiểu thuyết giả tưởng dài kỳ</p>
+              <p class="split-row__blurb" data-i18n data-vi="Một hành tinh nguyên bản tách biệt hoàn toàn với Trái Đất, nơi ma lực không nằm sẵn trong con người mà tuần hoàn giữa đất trời, sông nước và cỏ cây — mỗi lần vận dụng đều phải trả cái giá tương xứng." data-en="An original planet completely separate from Earth, where mana does not reside in people but cycles through earth, rivers, wind, and flora — and every act of magic demands its due price.">Một hành tinh nguyên bản tách biệt hoàn toàn với Trái Đất, nơi ma lực không nằm sẵn trong con người mà tuần hoàn giữa đất trời, sông nước và cỏ cây — mỗi lần vận dụng đều phải trả cái giá tương xứng.</p>
+              <span class="split-row__cta">
+                <span data-i18n data-vi="Khám phá hồ sơ thế giới" data-en="Explore the world lore">Khám phá hồ sơ thế giới</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </span>
-              <h3 class="split-row__title" data-i18n data-vi="Tiểu thuyết" data-en="The Novel">Tiểu thuyết</h3>
-              <span class="split-row__tag tag-writing" data-i18n data-vi="Đang kiến tạo" data-en="In development">Đang kiến tạo</span>
             </div>
-            <p class="split-row__meta">The World of Nine Continents</p>
-            <p class="split-row__blurb" data-i18n data-vi="Chín đại lục, bảy chủng tộc, mười bảy vương quốc cùng vòng tuần hoàn bất tận giữa các trạng thái năng lượng. Khung thiết lập đã hoàn chỉnh, sẵn sàng cho hành trình dài kỳ sắp mở màn." data-en="Nine continents, seven races, seventeen kingdoms, and the endless cycle between states of energy. The framework is complete, ready for the long journey about to begin.">Chín đại lục, bảy chủng tộc, mười bảy vương quốc cùng vòng tuần hoàn bất tận giữa các trạng thái năng lượng. Khung thiết lập đã hoàn chỉnh, sẵn sàng cho hành trình dài kỳ sắp mở màn.</p>
-            <span class="split-row__cta">
-              <span data-i18n data-vi="Khám phá thiết lập thế giới" data-en="Explore the world">Khám phá thiết lập thế giới</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </span>
+
+            <div class="world-stats" aria-label="Quy mô thế giới" data-aria-vi="Quy mô thế giới" data-aria-en="World scale">
+              <div class="stat-tile">
+                <span class="stat-tile__num">9</span>
+                <span class="stat-tile__label" data-i18n data-vi="Đại lục" data-en="Continents">Đại lục</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-tile__num">7</span>
+                <span class="stat-tile__label" data-i18n data-vi="Chủng tộc" data-en="Races">Chủng tộc</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-tile__num">17</span>
+                <span class="stat-tile__label" data-i18n data-vi="Vương quốc" data-en="Kingdoms">Vương quốc</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-tile__num">2.550M km²</span>
+                <span class="stat-tile__label" data-i18n data-vi="Quy mô hành tinh" data-en="Planetary scale">Quy mô hành tinh</span>
+              </div>
+              <p class="world-stats__note" data-i18n data-vi="Khung địa lý, lịch sử, đức tin và hệ thống ma pháp đã hoàn chỉnh." data-en="Geography, history, faiths, and magic laws are fully established.">Khung địa lý, lịch sử, đức tin và hệ thống ma pháp đã hoàn chỉnh.</p>
+            </div>
           </div>
         </div>
       </a>
 
-      <div class="split-row split-row--solo">
-        <div class="split-row__body">
-          <div class="split-row__top">
+      <!-- TẦNG 2 (ĐỌC NGAY): Truyện ngắn mở sẵn để độc giả tiếp cận lập tức -->
+      <div class="now-card stories-panel" id="truyenngan">
+        <button class="stories-head" type="button" id="storyToggle" aria-expanded="true" aria-controls="storyDrawer">
+          <span class="stories-head__left">
             <span class="split-row__figure" aria-hidden="true">
-              <svg class="icon-on-accent" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9 9 3h6l5 6-8 12Z"/><path d="M4 9h16"/><path d="M9 3 7 9l5 12"/><path d="M15 3l2 6-5 12"/></svg>
+              <svg class="icon-on-accent" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
             </span>
-            <h3 class="split-row__title" data-i18n data-vi="Game" data-en="Game">Game</h3>
-            <span class="split-row__tag tag-soon" data-i18n data-vi="Đang ấp ủ" data-en="In incubation">Đang ấp ủ</span>
+            <span class="stories-head__text">
+              <span class="stories-head__title-row">
+                <span class="split-row__title" data-i18n data-vi="Truyện ngắn" data-en="Short Stories">Truyện ngắn</span>
+                <span class="split-row__tag tag-story" data-i18n data-vi="Đọc ngay · 2 tác phẩm" data-en="Read now · 2 stories">Đọc ngay · 2 tác phẩm</span>
+              </span>
+              <span class="stories-head__sub" data-i18n data-vi="Những câu chuyện độc lập đã hoàn chỉnh, mở ra đọc ngay." data-en="Completed standalone stories, ready to read.">Những câu chuyện độc lập đã hoàn chỉnh, mở ra đọc ngay.</span>
+            </span>
+          </span>
+          <span class="stories-head__chev" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+
+        <!-- Thêm truyện ngắn mới: sao chép một thẻ <a class="story-item" href="truyen-ngan/<slug>/"> đặt vào trong .story-list. -->
+        <div class="story-drawer is-open" id="storyDrawer" aria-hidden="false">
+          <div class="story-drawer__inner">
+            <div class="story-list">
+              <a class="story-item" href="truyen-ngan/tat-ca-chung-ta-deu-dang-tien-ve-phia-cai-chet-tat-yeu/">
+                <span class="story-item__body">
+                  <span class="story-item__top">
+                    <span class="story-item__title" data-i18n data-vi="Tất cả chúng ta đều đang tiến về phía cái chết tất yếu" data-en="We Are All Moving Toward Inevitable Death">Tất cả chúng ta đều đang tiến về phía cái chết tất yếu</span>
+                    <span class="split-row__tag tag-story" data-i18n data-vi="15 phần" data-en="15 parts">15 phần</span>
+                  </span>
+                  <span class="story-item__blurb" data-i18n data-vi="Mười lăm lát cắt phận người từ một toa tàu đêm không bao giờ chạy đến khắp các ngả đường thế giới." data-en="Fifteen human portraits from a night train that never runs to corners across the world.">Mười lăm lát cắt phận người từ một toa tàu đêm không bao giờ chạy đến khắp các ngả đường thế giới.</span>
+                </span>
+                <span class="story-item__foot">
+                  <span data-i18n data-vi="Đọc truyện" data-en="Read story">Đọc truyện</span>
+                  <svg class="story-item__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </span>
+              </a>
+
+              <a class="story-item" href="truyen-ngan/ngon-hai-dang-cuoi-cung/">
+                <span class="story-item__body">
+                  <span class="story-item__top">
+                    <span class="story-item__title" data-i18n data-vi="Ngọn hải đăng cuối cùng" data-en="The Last Lighthouse">Ngọn hải đăng cuối cùng</span>
+                    <span class="split-row__tag tag-story" data-i18n data-vi="9 phần" data-en="9 parts">9 phần</span>
+                  </span>
+                  <span class="story-item__blurb" data-i18n data-vi="Bốn mươi hai bậc thang đá ong ở Mũi Đá Dựng, đứa con trai trở về với bản vẽ giải tỏa và cơn bão số Chín." data-en="Forty-two laterite steps at Mũi Đá Dựng, a returning son with demolition plans, and Typhoon Nine.">Bốn mươi hai bậc thang đá ong ở Mũi Đá Dựng, đứa con trai trở về với bản vẽ giải tỏa và cơn bão số Chín.</span>
+                </span>
+                <span class="story-item__foot">
+                  <span data-i18n data-vi="Đọc truyện" data-en="Read story">Đọc truyện</span>
+                  <svg class="story-item__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </span>
+              </a>
+            </div>
           </div>
-          <p class="split-row__meta" data-i18n data-vi="Dự án chuyển thể tương tác" data-en="Interactive adaptation">Dự án chuyển thể tương tác</p>
-          <p class="split-row__blurb" data-i18n data-vi="Ước vọng đưa chín đại lục bước ra khỏi trang viết thành một thế giới mở giàu tính thẩm mỹ, lấy cảm hứng từ phong cách của Genshin Impact và Wuthering Waves." data-en="An ambition to bring the nine continents beyond the page into an expressive open world, inspired by the aesthetics of Genshin Impact and Wuthering Waves.">Ước vọng đưa chín đại lục bước ra khỏi trang viết thành một thế giới mở giàu tính thẩm mỹ, lấy cảm hứng từ phong cách của Genshin Impact và Wuthering Waves.</p>
         </div>
       </div>
-    </div>
 
-    <div class="now-card stories-panel">
-      <button class="stories-head" type="button" id="storyToggle" aria-expanded="false" aria-controls="storyDrawer">
-        <span class="stories-head__left">
+      <!-- TẦNG 3 (TẦM NHÌN DÀI HẠN): Dự án Game gọn gàng, đúng tỷ trọng -->
+      <div class="split-row split-row--solo work-vision">
+        <div class="work-vision__head">
           <span class="split-row__figure" aria-hidden="true">
-            <svg class="icon-on-accent" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            <svg class="icon-on-accent" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9 9 3h6l5 6-8 12Z"/><path d="M4 9h16"/><path d="M9 3 7 9l5 12"/><path d="M15 3l2 6-5 12"/></svg>
           </span>
-          <span class="stories-head__text">
-            <span class="stories-head__title-row">
-              <span class="split-row__title" data-i18n data-vi="Truyện ngắn" data-en="Short Stories">Truyện ngắn</span>
-              <span class="split-row__tag tag-story" data-i18n data-vi="2 tác phẩm" data-en="2 stories">2 tác phẩm</span>
-            </span>
-            <span class="stories-head__sub" data-i18n data-vi="Những câu chuyện độc lập, chạm tới đọc ngay." data-en="Standalone stories, tap to expand.">Những câu chuyện độc lập, chạm tới đọc ngay.</span>
-          </span>
-        </span>
-        <span class="stories-head__chev" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-        </span>
-      </button>
-
-      <!-- Thêm truyện ngắn mới: sao chép một thẻ <a class="story-item" href="truyen-ngan/<slug>/"> đặt vào trong .story-list. -->
-      <div class="story-drawer" id="storyDrawer" aria-hidden="true">
-        <div class="story-drawer__inner">
-          <div class="story-list">
-            <a class="story-item" href="truyen-ngan/tat-ca-chung-ta-deu-dang-tien-ve-phia-cai-chet-tat-yeu/">
-              <span class="story-item__body">
-                <span class="story-item__top">
-                  <span class="story-item__title" data-i18n data-vi="Tất cả chúng ta đều đang tiến về phía cái chết tất yếu" data-en="We Are All Moving Toward Inevitable Death">Tất cả chúng ta đều đang tiến về phía cái chết tất yếu</span>
-                  <span class="split-row__tag tag-story" data-i18n data-vi="15 phần" data-en="15 parts">15 phần</span>
-                </span>
-                <span class="story-item__blurb" data-i18n data-vi="Mười lăm lát cắt phận người từ một toa tàu đêm không bao giờ chạy đến khắp các ngả đường thế giới." data-en="Fifteen human portraits from a night train that never runs to corners across the world.">Mười lăm lát cắt phận người từ một toa tàu đêm không bao giờ chạy đến khắp các ngả đường thế giới.</span>
-              </span>
-              <svg class="story-item__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-
-            <a class="story-item" href="truyen-ngan/ngon-hai-dang-cuoi-cung/">
-              <span class="story-item__body">
-                <span class="story-item__top">
-                  <span class="story-item__title" data-i18n data-vi="Ngọn hải đăng cuối cùng" data-en="The Last Lighthouse">Ngọn hải đăng cuối cùng</span>
-                  <span class="split-row__tag tag-story" data-i18n data-vi="9 phần" data-en="9 parts">9 phần</span>
-                </span>
-                <span class="story-item__blurb" data-i18n data-vi="Bốn mươi hai bậc thang đá ong ở Mũi Đá Dựng, đứa con trai trở về với bản vẽ giải tỏa và cơn bão số Chín." data-en="Forty-two laterite steps at Mũi Đá Dựng, a returning son with demolition plans, and Typhoon Nine.">Bốn mươi hai bậc thang đá ong ở Mũi Đá Dựng, đứa con trai trở về với bản vẽ giải tỏa và cơn bão số Chín.</span>
-              </span>
-              <svg class="story-item__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
+          <div class="work-vision__titles">
+            <div class="work-vision__title-row">
+              <h3 class="split-row__title" data-i18n data-vi="Dự án Game" data-en="Game Project">Dự án Game</h3>
+              <span class="split-row__tag tag-soon" data-i18n data-vi="Đang ấp ủ" data-en="In incubation">Đang ấp ủ</span>
+            </div>
+            <p class="work-vision__sub" data-i18n data-vi="Chuyển thể tương tác tương lai" data-en="Future interactive adaptation">Chuyển thể tương tác tương lai</p>
           </div>
         </div>
+        <p class="work-vision__blurb" data-i18n data-vi="Ước vọng đưa chín đại lục bước ra khỏi trang viết thành một tựa game thế giới mở giàu tính thẩm mỹ, lấy cảm hứng từ phong cách của Genshin Impact và Wuthering Waves." data-en="An ambition to bring the nine continents beyond the page into an expressive open-world game, inspired by the aesthetics of Genshin Impact and Wuthering Waves.">Ước vọng đưa chín đại lục bước ra khỏi trang viết thành một tựa game thế giới mở giàu tính thẩm mỹ, lấy cảm hứng từ phong cách của Genshin Impact và Wuthering Waves.</p>
       </div>
     </div>
   </section>
 
+  <!-- 3. NGƯỜI CHẤP BÚT: TINH GỌN, LOẠI BỎ LẶP Ý, CÓ 3 TRỤ CỘT DỄ QUÉT -->
   <section class="section" id="tacgia" aria-labelledby="aboutHeading">
     <div class="about">
       <div class="about__head">
+        <p class="eyebrow" data-i18n data-vi="Về tác giả" data-en="About">Về tác giả</p>
         <h2 id="aboutHeading" data-i18n data-vi="Người chấp bút" data-en="The author">Người chấp bút</h2>
+        <p class="about__identity" data-i18n data-vi="Nguyễn Duy Anh · Viết từ TP. Hồ Chí Minh" data-en="Nguyen Duy Anh · Ho Chi Minh City">Nguyễn Duy Anh · Viết từ TP. Hồ Chí Minh</p>
         <blockquote class="about__quote" data-i18n data-vi="“Gieo từng con chữ xuống trang trắng, kiên tâm dựng nên một thế giới có nhịp thở của riêng mình.”" data-en="“Sowing words upon the blank page, patiently raising a world that breathes by laws of its own.”">“Gieo từng con chữ xuống trang trắng, kiên tâm dựng nên một thế giới có nhịp thở của riêng mình.”</blockquote>
       </div>
+
       <div class="about__text">
-        <p class="about__dateline" data-i18n data-vi="Viết từ Thành phố Hồ Chí Minh." data-en="Written from Ho Chi Minh City.">Viết từ Thành phố Hồ Chí Minh.</p>
-        <p class="about__para" data-i18n data-vi="Mình tên thật là Nguyễn Duy Anh, còn ruii9326 là bút danh gắn liền với những thế giới mình tạo ra. Mình yêu cảm giác tự tay nhào nặn một ý tưởng từ lúc nó còn là vài nét phác thảo mơ hồ cho đến khi thành hình trọn vẹn, nơi mỗi chi tiết nhỏ đều có lý do để tồn tại. Với mình, một thế giới dù là hư cấu vẫn cần sự chặt chẽ và rạch ròi: mọi thứ sinh ra đều phải có căn nguyên, có vay có trả, và suy cho cùng luôn phải giữ được thế cân bằng." data-en="My given name is Nguyen Duy Anh, though ruii9326 is the name bound to the worlds I create. I love the craft of shaping an idea by hand, from the moment it is only a faint sketch until it takes full form, where every small detail has a reason to exist. To me, even an imagined world demands rigor and clarity: everything that comes into being must have its origin, what is borrowed must be repaid, and in the end the balance must hold.">Mình tên thật là Nguyễn Duy Anh, còn ruii9326 là bút danh gắn liền với những thế giới mình tạo ra. Mình yêu cảm giác tự tay nhào nặn một ý tưởng từ lúc nó còn là vài nét phác thảo mơ hồ cho đến khi thành hình trọn vẹn, nơi mỗi chi tiết nhỏ đều có lý do để tồn tại. Với mình, một thế giới dù là hư cấu vẫn cần sự chặt chẽ và rạch ròi: mọi thứ sinh ra đều phải có căn nguyên, có vay có trả, và suy cho cùng luôn phải giữ được thế cân bằng.</p>
-        <p class="about__para" data-i18n data-vi="Tâm huyết lớn nhất của mình hiện tại đều gửi gắm vào &lt;a href=&quot;https://ruii9326.github.io/theworldofninecontinents/&quot;&gt;The World of Nine Continents&lt;/a&gt;, một bộ tiểu thuyết giả tưởng dài kỳ đặt trên hành tinh rộng 2.550 triệu km², tách biệt hoàn toàn với thế giới thực. Ở nơi đó, chín đại lục nổi lên giữa biển khơi, bảy chủng tộc cùng chung sống dưới một bầu trời, và ma lực vốn không nằm sẵn trong con người mà chảy giữa cây cỏ, đất đá, sông nước cùng gió trời. Mỗi vùng đất lại có một nhịp bồi hoàn riêng: nơi trù phú thì dư dả, còn nơi cằn cỗi, con người buộc phải trả giá đắt cho từng lần vận dụng ma pháp." data-en="My greatest dedication right now belongs to &lt;a href=&quot;https://ruii9326.github.io/theworldofninecontinents/&quot;&gt;The World of Nine Continents&lt;/a&gt;, a long-form fantasy novel set on a planet spanning 2,550 million km², entirely separate from our own world. There, nine continents rise from vast oceans, seven races share a single sky, and mana does not rest within people but flows through plants, earth, rivers, and wind. Each land has its own rhythm of replenishment: where it is bountiful there is plenty, and where it is barren, people must pay dearly for every act of magic.">Tâm huyết lớn nhất của mình hiện tại đều gửi gắm vào <a href="https://ruii9326.github.io/theworldofninecontinents/">The World of Nine Continents</a>, một bộ tiểu thuyết giả tưởng dài kỳ đặt trên hành tinh rộng 2.550 triệu km², tách biệt hoàn toàn với thế giới thực. Ở nơi đó, chín đại lục nổi lên giữa biển khơi, bảy chủng tộc cùng chung sống dưới một bầu trời, và ma lực vốn không nằm sẵn trong con người mà chảy giữa cây cỏ, đất đá, sông nước cùng gió trời. Mỗi vùng đất lại có một nhịp bồi hoàn riêng: nơi trù phú thì dư dả, còn nơi cằn cỗi, con người buộc phải trả giá đắt cho từng lần vận dụng ma pháp.</p>
-        <p class="about__para" data-i18n data-vi="Mạch truyện được đan cài từ nhiều ngả rẽ khác nhau. Đó là hành trình của một cậu bé bình thường lớn lên nơi thành phố tự do, từng mắc sai lầm, từng vấp ngã rồi được những người thương yêu nâng dậy. Đó còn là cuộc tranh giành ma lực giữa các vương quốc trước những miền đất đang dần cạn kiệt, hay đức tin gửi vào một Đấng Sáng Thế mà chẳng ai dám chắc còn dõi theo thế gian. Mỗi đại lục tự kể câu chuyện của riêng mình, để rồi tất cả dần hội tụ về chung một điểm." data-en="The story is woven from many threads. There is the journey of an ordinary boy who grows up in a free city, who makes mistakes and stumbles, then is lifted back up by those who love him. There is the struggle over mana among kingdoms, set against lands slowly drained dry, and a faith placed in a Creator whom no one can be sure still watches over the world. Each continent tells its own story, until they all gradually converge on a single point.">Mạch truyện được đan cài từ nhiều ngả rẽ khác nhau. Đó là hành trình của một cậu bé bình thường lớn lên nơi thành phố tự do, từng mắc sai lầm, từng vấp ngã rồi được những người thương yêu nâng dậy. Đó còn là cuộc tranh giành ma lực giữa các vương quốc trước những miền đất đang dần cạn kiệt, hay đức tin gửi vào một Đấng Sáng Thế mà chẳng ai dám chắc còn dõi theo thế gian. Mỗi đại lục tự kể câu chuyện của riêng mình, để rồi tất cả dần hội tụ về chung một điểm.</p>
-        <p class="about__para" data-i18n data-vi="Hiện tại, toàn bộ nền móng về địa lý, lịch sử, đức tin cùng hệ thống ma pháp đã được đặt định vững chắc, và dàn nhân vật cũng đang dần hoàn thiện để chuẩn bị cho những chương truyện đầu tiên. Xa hơn những trang văn, mình còn ấp ủ ước vọng chuyển thể vũ trụ này thành một tựa game thế giới mở giàu tính thẩm mỹ, lấy cảm hứng từ phong cách của Genshin Impact và Wuthering Waves." data-en="For now, the foundations of its geography, history, faiths, and magic system have been firmly laid, and its ensemble cast is taking shape ahead of the first chapters. Beyond the written page, I also harbor the ambition of adapting this universe into an expressive open-world game, inspired by the aesthetics of Genshin Impact and Wuthering Waves.">Hiện tại, toàn bộ nền móng về địa lý, lịch sử, đức tin cùng hệ thống ma pháp đã được đặt định vững chắc, và dàn nhân vật cũng đang dần hoàn thiện để chuẩn bị cho những chương truyện đầu tiên. Xa hơn những trang văn, mình còn ấp ủ ước vọng chuyển thể vũ trụ này thành một tựa game thế giới mở giàu tính thẩm mỹ, lấy cảm hứng từ phong cách của Genshin Impact và Wuthering Waves.</p>
+        <p class="about__para" data-i18n data-vi="Mình là &lt;strong&gt;Nguyễn Duy Anh&lt;/strong&gt; (bút danh &lt;strong&gt;ruii9326&lt;/strong&gt;). Mình yêu cảm giác tự tay nhào nặn một ý tưởng từ vài nét phác thảo mơ hồ đến khi thành hình trọn vẹn, nơi mỗi chi tiết nhỏ đều có lý do để tồn tại. Với mình, một thế giới dù hư cấu vẫn cần sự chặt chẽ và rạch ròi: mọi thứ sinh ra đều có căn nguyên, có vay có trả, và sau cùng luôn giữ được thế cân bằng." data-en="I am &lt;strong&gt;Nguyen Duy Anh&lt;/strong&gt; (pen name &lt;strong&gt;ruii9326&lt;/strong&gt;). I love shaping an idea by hand from a faint sketch into a cohesive whole where every small detail earns its place. Even an imagined world demands rigor and clarity: everything must have its origin, what is borrowed must be repaid, and balance must hold.">Mình là <strong>Nguyễn Duy Anh</strong> (bút danh <strong>ruii9326</strong>). Mình yêu cảm giác tự tay nhào nặn một ý tưởng từ vài nét phác thảo mơ hồ đến khi thành hình trọn vẹn, nơi mỗi chi tiết nhỏ đều có lý do để tồn tại. Với mình, một thế giới dù hư cấu vẫn cần sự chặt chẽ và rạch ròi: mọi thứ sinh ra đều có căn nguyên, có vay có trả, và sau cùng luôn giữ được thế cân bằng.</p>
+
+        <ul class="about__pillars">
+          <li class="pillar">
+            <span class="pillar__title" data-i18n data-vi="Quy luật chặt chẽ &amp; Thế cân bằng" data-en="Rigorous laws &amp; Balance">Quy luật chặt chẽ &amp; Thế cân bằng</span>
+            <p class="pillar__desc" data-i18n data-vi="Trong &lt;a href=&quot;https://ruii9326.github.io/theworldofninecontinents/&quot;&gt;The World of Nine Continents&lt;/a&gt;, mỗi vùng đất có nhịp bồi hoàn ma lực riêng: nơi trù phú thì dư dả, còn nơi cằn cỗi, con người buộc phải trả giá đắt cho từng lần vận dụng ma pháp." data-en="In &lt;a href=&quot;https://ruii9326.github.io/theworldofninecontinents/&quot;&gt;The World of Nine Continents&lt;/a&gt;, each land has its own rhythm of mana replenishment: bountiful regions abound, while barren lands exact a steep price for every spell.">Trong <a href="https://ruii9326.github.io/theworldofninecontinents/">The World of Nine Continents</a>, mỗi vùng đất có nhịp bồi hoàn ma lực riêng: nơi trù phú thì dư dả, còn nơi cằn cỗi, con người buộc phải trả giá đắt cho từng lần vận dụng ma pháp.</p>
+          </li>
+          <li class="pillar">
+            <span class="pillar__title" data-i18n data-vi="Mạch kể đan cài nhiều ngả rẽ" data-en="Interwoven storylines">Mạch kể đan cài nhiều ngả rẽ</span>
+            <p class="pillar__desc" data-i18n data-vi="Từ hành trình của một cậu bé bình thường nơi thành phố tự do từng vấp ngã rồi được người thương yêu nâng dậy, đến cuộc tranh giành ma lực giữa các vương quốc và đức tin gửi vào Đấng Sáng Thế — mọi đại lục dần hội tụ về chung một điểm." data-en="From an ordinary boy in a free city who stumbles and is lifted by those who love him, to kingdoms vying over dwindling mana and faith in a silent Creator — every continent converges toward one point.">Từ hành trình của một cậu bé bình thường nơi thành phố tự do từng vấp ngã rồi được người thương yêu nâng dậy, đến cuộc tranh giành ma lực giữa các vương quốc và đức tin gửi vào Đấng Sáng Thế — mọi đại lục dần hội tụ về chung một điểm.</p>
+          </li>
+          <li class="pillar">
+            <span class="pillar__title" data-i18n data-vi="Tự tay kiến tạo trọn vẹn" data-en="Handcrafted end to end">Tự tay kiến tạo trọn vẹn</span>
+            <p class="pillar__desc" data-i18n data-vi="Từ thiết lập địa lý, biên niên sử, trang viết tiểu thuyết, truyện ngắn độc lập cho đến từng dòng mã nguồn của trang web mà bạn đang ghé thăm." data-en="From geography, chronicles, long-form fiction, and standalone short stories to every line of code behind the website you are visiting.">Từ thiết lập địa lý, biên niên sử, trang viết tiểu thuyết, truyện ngắn độc lập cho đến từng dòng mã nguồn của trang web mà bạn đang ghé thăm.</p>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
 
+  <!-- 4. NHẬT KÝ TIẾN ĐỘ & LIÊN HỆ -->
   <section class="section" id="capnhat" aria-label="Nhật ký và liên hệ" data-aria-vi="Nhật ký và liên hệ" data-aria-en="Log and contact">
     <div class="panel-grid">
       <div class="now-card" id="nhatky">
-        <h2 class="now-card__title" data-i18n data-vi="Nhật ký kiến tạo" data-en="Creation log">Nhật ký kiến tạo</h2>
+        <div class="now-card__head">
+          <div>
+            <p class="eyebrow" data-i18n data-vi="Tiến độ" data-en="Progress">Tiến độ</p>
+            <h2 class="now-card__title" data-i18n data-vi="Nhật ký kiến tạo" data-en="Creation log">Nhật ký kiến tạo</h2>
+          </div>
+        </div>
         <!-- Thêm mục mới: sao chép một .log-item, đặt lên đầu danh sách (mới nhất trước). -->
         <ul class="log-list">
-          <li class="log-item">
+          <li class="log-item log-item--active">
             <span class="log-dot" aria-hidden="true"></span>
-            <span class="log-text" data-i18n data-vi="Hoàn tất hồ sơ nền tảng của thế giới: bản đồ chín đại lục, bảy chủng tộc, mười bảy vương quốc, định luật ma pháp, đức tin và biên niên sử Thánh Lịch." data-en="Completed the world&#x27;s foundational lore: nine continents, seven races, seventeen kingdoms, laws of magic, faiths, and the Sacred Calendar chronicle.">Hoàn tất hồ sơ nền tảng của thế giới: bản đồ chín đại lục, bảy chủng tộc, mười bảy vương quốc, định luật ma pháp, đức tin và biên niên sử Thánh Lịch.</span>
+            <div class="log-content">
+              <span class="log-stage" data-i18n data-vi="Hiện tại" data-en="Now">Hiện tại</span>
+              <span class="log-text" data-i18n data-vi="Hoàn thiện dàn nhân vật chính và chuẩn bị khởi bút những chương truyện đầu tiên của The World of Nine Continents." data-en="Finalizing the main cast and preparing to write the opening chapters of The World of Nine Continents.">Hoàn thiện dàn nhân vật chính và chuẩn bị khởi bút những chương truyện đầu tiên của The World of Nine Continents.</span>
+            </div>
           </li>
           <li class="log-item">
             <span class="log-dot" aria-hidden="true"></span>
-            <span class="log-text" data-i18n data-vi="Khởi động dự án tiểu thuyết dài kỳ The World of Nine Continents - đặt nền móng cho một vũ trụ giả tưởng nguyên bản, tách biệt hoàn toàn với Trái Đất." data-en="Launched the long-form novel project The World of Nine Continents - laying the cornerstone for an original fantasy universe completely separate from Earth.">Khởi động dự án tiểu thuyết dài kỳ The World of Nine Continents - đặt nền móng cho một vũ trụ giả tưởng nguyên bản, tách biệt hoàn toàn với Trái Đất.</span>
+            <div class="log-content">
+              <span class="log-stage" data-i18n data-vi="Đã hoàn tất" data-en="Completed">Đã hoàn tất</span>
+              <span class="log-text" data-i18n data-vi="Hoàn tất hồ sơ nền tảng của thế giới: bản đồ chín đại lục, bảy chủng tộc, mười bảy vương quốc, định luật ma pháp, đức tin và biên niên sử Thánh Lịch." data-en="Completed the world&#x27;s foundational lore: nine continents, seven races, seventeen kingdoms, laws of magic, faiths, and the Sacred Calendar chronicle.">Hoàn tất hồ sơ nền tảng của thế giới: bản đồ chín đại lục, bảy chủng tộc, mười bảy vương quốc, định luật ma pháp, đức tin và biên niên sử Thánh Lịch.</span>
+            </div>
+          </li>
+          <li class="log-item">
+            <span class="log-dot" aria-hidden="true"></span>
+            <div class="log-content">
+              <span class="log-stage" data-i18n data-vi="Khởi điểm" data-en="Origin">Khởi điểm</span>
+              <span class="log-text" data-i18n data-vi="Khởi động dự án tiểu thuyết dài kỳ The World of Nine Continents — đặt nền móng cho một vũ trụ giả tưởng nguyên bản, tách biệt hoàn toàn với Trái Đất." data-en="Launched the long-form novel project The World of Nine Continents — laying the cornerstone for an original fantasy universe completely separate from Earth.">Khởi động dự án tiểu thuyết dài kỳ The World of Nine Continents — đặt nền móng cho một vũ trụ giả tưởng nguyên bản, tách biệt hoàn toàn với Trái Đất.</span>
+            </div>
           </li>
         </ul>
       </div>
 
       <div class="now-card now-card--contact" id="lienhe">
         <div class="contact-letter">
-          <h2 class="now-card__title" data-i18n data-vi="Liên hệ" data-en="Get in touch">Liên hệ</h2>
-          <p class="now-card__blurb" data-i18n data-vi="Nếu bạn muốn gửi đôi dòng tâm sự - một cảm nhận về thế giới trong truyện, một góp ý nhỏ, hay đơn giản chỉ là một lời chào - hòm thư của mình luôn rộng mở, và mình luôn tự tay đọc từng bức thư gửi đến." data-en="If you would like to leave a message - a thought on the world and its stories, a note, or simply a warm hello - my inbox is always open, and I personally read every letter that arrives.">Nếu bạn muốn gửi đôi dòng tâm sự - một cảm nhận về thế giới trong truyện, một góp ý nhỏ, hay đơn giản chỉ là một lời chào - hòm thư của mình luôn rộng mở, và mình luôn tự tay đọc từng bức thư gửi đến.</p>
+          <div>
+            <p class="eyebrow" data-i18n data-vi="Kết nối" data-en="Connect">Kết nối</p>
+            <h2 class="now-card__title" data-i18n data-vi="Liên hệ" data-en="Get in touch">Liên hệ</h2>
+          </div>
+          <p class="now-card__blurb" data-i18n data-vi="Dù là cảm nhận về thế giới trong truyện, một góp ý nhỏ, hay chỉ đơn giản là một lời chào — hòm thư của mình luôn rộng mở, và mình luôn tự tay đọc từng bức thư gửi đến." data-en="Whether it&#x27;s a thought on the world and its stories, a small note, or simply a hello — my inbox is always open, and I personally read every letter that arrives.">Dù là cảm nhận về thế giới trong truyện, một góp ý nhỏ, hay chỉ đơn giản là một lời chào — hòm thư của mình luôn rộng mở, và mình luôn tự tay đọc từng bức thư gửi đến.</p>
           <div class="contact-row">
             <span class="contact-icon" aria-hidden="true">
               <svg class="icon-on-accent" viewBox="0 0 24 24" fill="none" stroke="var(--color-icon-on-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
@@ -808,21 +1076,21 @@ a.split-row__link.is-launch { transform: scale(1.025); }
           <p class="contact-find__blurb" data-i18n data-vi="Mình không đi đâu xa, chỉ quanh quẩn ở vài góc này thôi. Ghé qua chào mình một tiếng nhé." data-en="I don&#x27;t wander far, just these few corners. Drop by and say hi.">Mình không đi đâu xa, chỉ quanh quẩn ở vài góc này thôi. Ghé qua chào mình một tiếng nhé.</p>
           <ul class="contact-find__list">
             <li>
-              <a class="haunt" href="https://youtube.com/@ruii9326">
+              <a class="haunt" href="https://youtube.com/@ruii9326" target="_blank" rel="noopener noreferrer">
                 <span class="haunt__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"><path d="M5 6.5H19A4 4 0 0 1 23 10.5V13.5A4 4 0 0 1 19 17.5H5A4 4 0 0 1 1 13.5V10.5A4 4 0 0 1 5 6.5ZM10 9.7L10 14.3L16 12Z"/></svg></span>
                 <span class="haunt__text"><span class="haunt__name">YouTube</span><span class="haunt__handle">@ruii9326</span></span>
                 <span class="haunt__go" aria-hidden="true">↗</span>
               </a>
             </li>
             <li>
-              <a class="haunt" href="https://x.com/ruii9326">
+              <a class="haunt" href="https://x.com/ruii9326" target="_blank" rel="noopener noreferrer">
                 <span class="haunt__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8.1-9.3L1 2h7l4.8 6.3L18.9 2Zm-1.2 18h1.9L7.4 4H5.4l12.3 16Z"/></svg></span>
                 <span class="haunt__text"><span class="haunt__name">X</span><span class="haunt__handle">@ruii9326</span></span>
                 <span class="haunt__go" aria-hidden="true">↗</span>
               </a>
             </li>
             <li>
-              <a class="haunt" href="https://facebook.com/ruii9326">
+              <a class="haunt" href="https://facebook.com/ruii9326" target="_blank" rel="noopener noreferrer">
                 <span class="haunt__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg></span>
                 <span class="haunt__text"><span class="haunt__name">Facebook</span><span class="haunt__handle">@ruii9326</span></span>
                 <span class="haunt__go" aria-hidden="true">↗</span>
@@ -835,9 +1103,9 @@ a.split-row__link.is-launch { transform: scale(1.025); }
   </section>
 
   <footer class="foot-letter">
-    <p class="foot-letter__close" data-i18n data-vi="Cảm ơn bạn vì đã đọc đến những dòng cuối này." data-en="Thank you for reading all the way to the end.">
-      Cảm ơn bạn vì đã đọc đến những dòng cuối này.<br>
-      <span class="foot-letter__sign" data-i18n data-vi="- ruii9326" data-en="- ruii9326">- ruii9326</span>
+    <p class="foot-letter__close">
+      <span data-i18n data-vi="Cảm ơn bạn vì đã đọc đến những dòng cuối này." data-en="Thank you for reading all the way to the end.">Cảm ơn bạn vì đã đọc đến những dòng cuối này.</span>
+      <span class="foot-letter__sign">— ruii9326</span>
     </p>
 
     <p class="letter-ps" data-i18n data-vi="P.S. Nếu bạn tò mò về vũ trụ mà mình đang ngày đêm kiến tạo, &lt;a href=&quot;https://ruii9326.github.io/theworldofninecontinents/&quot;&gt;The World of Nine Continents&lt;/a&gt; đang đợi bạn khám phá tại đây →" data-en="P.S. If you&#x27;re curious about the universe I am building day by day, &lt;a href=&quot;https://ruii9326.github.io/theworldofninecontinents/&quot;&gt;The World of Nine Continents&lt;/a&gt; is waiting for you to explore right here →">P.S. Nếu bạn tò mò về vũ trụ mà mình đang ngày đêm kiến tạo, <a href="https://ruii9326.github.io/theworldofninecontinents/">The World of Nine Continents</a> đang đợi bạn khám phá tại đây →</p>
@@ -853,8 +1121,8 @@ a.split-row__link.is-launch { transform: scale(1.025); }
   window.RUII9326_PAGE = {
     titleVi: 'ruii9326 - Tác giả của The World of Nine Continents',
     titleEn: 'ruii9326 - Author of The World of Nine Continents',
-    descVi: 'ruii9326 (Nguyễn Duy Anh) - người chấp bút và kiến tạo vũ trụ giả tưởng The World of Nine Continents. Tiểu thuyết đang kiến tạo, dự án game đang ấp ủ và thông tin liên hệ.',
-    descEn: 'ruii9326 (Nguyen Duy Anh) - author and architect of the fantasy universe The World of Nine Continents. A novel in development, a game in incubation, and how to get in touch.'
+    descVi: 'ruii9326 (Nguyễn Duy Anh) - người chấp bút và kiến tạo vũ trụ giả tưởng The World of Nine Continents. Tiểu thuyết đang kiến tạo, truyện ngắn đọc ngay, dự án game đang ấp ủ và thông tin liên hệ.',
+    descEn: 'ruii9326 (Nguyen Duy Anh) - author and architect of the fantasy universe The World of Nine Continents. A novel in development, short stories ready to read, a game in incubation, and how to get in touch.'
   };
 </script>
 <script src="script/site.js"></script>
