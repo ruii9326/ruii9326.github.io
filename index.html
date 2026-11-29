@@ -40,9 +40,9 @@
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="style/site.css">
 <style>
-/* Trang chủ tác giả — Bố cục theo thứ bậc ưu tiên:
- * Hero (định danh + CTA chính) → Tác phẩm (Chủ lực nổi bật → Truyện ngắn đọc ngay → Tầm nhìn Game)
- * → Người chấp bút (gọn, có điểm neo) → Nhật ký tiến độ → Liên hệ → Lời chào cuối thư. */
+/* Trang chủ tác giả - Bố cục theo thứ bậc ưu tiên:
+ * Hero (định danh + CTA chính) -> Tác phẩm (Chủ lực nổi bật -> Truyện ngắn thu gọn -> Tầm nhìn Game)
+ * -> Người chấp bút (gọn, có điểm neo) -> Nhật ký tiến độ -> Liên hệ -> Lời chào cuối thư. */
 
 html, body { overflow-x: clip; }
 main { display: block; position: relative; }
@@ -307,6 +307,7 @@ a.split-row__link {
 @media (hover: hover) {
   a.split-row__link:hover { transform: translateY(var(--hover-lift-card)); }
   a.split-row__link:hover .split-row { box-shadow: var(--glass-shadow-hover), var(--glass-inner); background-color: var(--glass-fill-hover); --rim-o: 1; }
+  a.split-row__link:hover .split-row.glass-focus { box-shadow: var(--focus-shadow-hover), var(--focus-inner); }
   a.split-row__link:hover .split-row__cta svg { transform: translateX(5px); }
 }
 a.split-row__link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
@@ -315,7 +316,7 @@ a.split-row__link.is-pressed { transform: scale(var(--press-card)); transition-d
 a.split-row__link.is-pressed .split-row { --rim-o: 1; background-color: var(--glass-fill-hover); }
 a.split-row__link.is-launch { transform: scale(1.025); }
 
-/* Tầng 2: Truyện ngắn (Mở sẵn để đọc ngay, vẫn hỗ trợ thu gọn mượt) */
+/* Tầng 2: Truyện ngắn (Mặc định đóng gọn, chạm để mở danh sách) */
 .stories-panel {
   padding: 0;
   overflow: hidden;
@@ -472,7 +473,7 @@ a.split-row__link.is-launch { transform: scale(1.025); }
   transition: transform var(--dur-spring) var(--spring), color var(--dur-short) ease;
 }
 
-/* Tầng 3: Tầm nhìn tương lai (Dự án Game — gọn, đúng tỷ trọng) */
+/* Tầng 3: Tầm nhìn tương lai (Dự án Game - gọn, đúng tỷ trọng) */
 .work-vision {
   display: flex;
   align-items: center;
@@ -823,7 +824,7 @@ a.split-row__link.is-launch { transform: scale(1.025); }
       </div>
     </div>
     <figure class="hero__figure">
-      <div class="emblem">
+      <div class="emblem glass-focus">
         <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Biểu tượng ruii9326 - The World of Nine Continents">
 <defs>
 <linearGradient id="ncRim" gradientUnits="userSpaceOnUse" x1="200" y1="14" x2="200" y2="386"><stop offset="0" stop-color="#F3D488"/><stop offset=".42" stop-color="#C99A3E"/><stop offset="1" stop-color="#A8532A"/></linearGradient>
@@ -859,18 +860,18 @@ a.split-row__link.is-launch { transform: scale(1.025); }
     </figure>
   </section>
 
-  <!-- 2. TÁC PHẨM: PHÂN TẦNG THEO MỨC ĐỘ QUAN TRỌNG & KHẢ NĂNG ĐỌC NGAY -->
+  <!-- 2. TÁC PHẨM: PHÂN TẦNG THEO MỨC ĐỘ QUAN TRỌNG -->
   <section class="section" id="tacpham" aria-labelledby="worksHeading">
     <div class="section-head">
       <p class="eyebrow" data-i18n data-vi="Sáng tác" data-en="Creative works">Sáng tác</p>
       <h2 id="worksHeading" data-i18n data-vi="Tác phẩm &amp; Thế giới" data-en="Works &amp; Worlds">Tác phẩm &amp; Thế giới</h2>
-      <p data-i18n data-vi="Từ vũ trụ giả tưởng dài kỳ đang kiến tạo, những truyện ngắn có thể đọc ngay cho đến tầm nhìn chuyển thể tương lai." data-en="From an ongoing long-form fantasy universe and standalone short stories ready to read, to future interactive visions.">Từ vũ trụ giả tưởng dài kỳ đang kiến tạo, những truyện ngắn có thể đọc ngay cho đến tầm nhìn chuyển thể tương lai.</p>
+      <p data-i18n data-vi="Từ vũ trụ giả tưởng dài kỳ đang kiến tạo, những truyện ngắn độc lập đã hoàn chỉnh cho đến tầm nhìn chuyển thể tương lai." data-en="From an ongoing long-form fantasy universe and completed standalone short stories, to future interactive visions.">Từ vũ trụ giả tưởng dài kỳ đang kiến tạo, những truyện ngắn độc lập đã hoàn chỉnh cho đến tầm nhìn chuyển thể tương lai.</p>
     </div>
 
     <div class="works-stack">
-      <!-- TẦNG 1 (TÂM ĐIỂM): Tác phẩm chủ lực full-width kèm thông số thế giới -->
+      <!-- TẦNG 1 (TÂM ĐIỂM): Tác phẩm chủ lực full-width với kính .glass-focus -->
       <a class="split-row__link" href="https://ruii9326.github.io/theworldofninecontinents/">
-        <div class="split-row split-row--featured">
+        <div class="split-row split-row--featured glass-focus">
           <div class="featured-grid">
             <div class="split-row__body">
               <div class="split-row__top">
@@ -881,7 +882,7 @@ a.split-row__link.is-launch { transform: scale(1.025); }
               </div>
               <h3 class="featured-title">The World of Nine Continents</h3>
               <p class="split-row__meta" data-i18n data-vi="Tiểu thuyết giả tưởng dài kỳ" data-en="Long-form fantasy novel">Tiểu thuyết giả tưởng dài kỳ</p>
-              <p class="split-row__blurb" data-i18n data-vi="Một hành tinh nguyên bản tách biệt hoàn toàn với Trái Đất, nơi ma lực không nằm sẵn trong con người mà tuần hoàn giữa đất trời, sông nước và cỏ cây — mỗi lần vận dụng đều phải trả cái giá tương xứng." data-en="An original planet completely separate from Earth, where mana does not reside in people but cycles through earth, rivers, wind, and flora — and every act of magic demands its due price.">Một hành tinh nguyên bản tách biệt hoàn toàn với Trái Đất, nơi ma lực không nằm sẵn trong con người mà tuần hoàn giữa đất trời, sông nước và cỏ cây — mỗi lần vận dụng đều phải trả cái giá tương xứng.</p>
+              <p class="split-row__blurb" data-i18n data-vi="Một hành tinh nguyên bản tách biệt hoàn toàn với Trái Đất, nơi ma lực không nằm sẵn trong con người mà tuần hoàn giữa đất trời, sông nước và cỏ cây, để rồi mỗi lần vận dụng đều phải trả cái giá tương xứng." data-en="An original planet completely separate from Earth, where mana does not reside in people but cycles through earth, rivers, wind, and flora, demanding its due price for every act of magic.">Một hành tinh nguyên bản tách biệt hoàn toàn với Trái Đất, nơi ma lực không nằm sẵn trong con người mà tuần hoàn giữa đất trời, sông nước và cỏ cây, để rồi mỗi lần vận dụng đều phải trả cái giá tương xứng.</p>
               <span class="split-row__cta">
                 <span data-i18n data-vi="Khám phá hồ sơ thế giới" data-en="Explore the world lore">Khám phá hồ sơ thế giới</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -911,9 +912,9 @@ a.split-row__link.is-launch { transform: scale(1.025); }
         </div>
       </a>
 
-      <!-- TẦNG 2 (ĐỌC NGAY): Truyện ngắn mở sẵn để độc giả tiếp cận lập tức -->
+      <!-- TẦNG 2: Truyện ngắn (Mặc định đóng gọn, quản lý bởi script/site.js) -->
       <div class="now-card stories-panel" id="truyenngan">
-        <button class="stories-head" type="button" id="storyToggle" aria-expanded="true" aria-controls="storyDrawer">
+        <button class="stories-head" type="button" id="storyToggle" aria-expanded="false" aria-controls="storyDrawer">
           <span class="stories-head__left">
             <span class="split-row__figure" aria-hidden="true">
               <svg class="icon-on-accent" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
@@ -923,7 +924,7 @@ a.split-row__link.is-launch { transform: scale(1.025); }
                 <span class="split-row__title" data-i18n data-vi="Truyện ngắn" data-en="Short Stories">Truyện ngắn</span>
                 <span class="split-row__tag tag-story" data-i18n data-vi="Đọc ngay · 2 tác phẩm" data-en="Read now · 2 stories">Đọc ngay · 2 tác phẩm</span>
               </span>
-              <span class="stories-head__sub" data-i18n data-vi="Những câu chuyện độc lập đã hoàn chỉnh, mở ra đọc ngay." data-en="Completed standalone stories, ready to read.">Những câu chuyện độc lập đã hoàn chỉnh, mở ra đọc ngay.</span>
+              <span class="stories-head__sub" data-i18n data-vi="Những câu chuyện độc lập đã hoàn chỉnh, chạm để mở danh sách." data-en="Completed standalone stories, tap to expand.">Những câu chuyện độc lập đã hoàn chỉnh, chạm để mở danh sách.</span>
             </span>
           </span>
           <span class="stories-head__chev" aria-hidden="true">
@@ -932,7 +933,7 @@ a.split-row__link.is-launch { transform: scale(1.025); }
         </button>
 
         <!-- Thêm truyện ngắn mới: sao chép một thẻ <a class="story-item" href="truyen-ngan/<slug>/"> đặt vào trong .story-list. -->
-        <div class="story-drawer is-open" id="storyDrawer" aria-hidden="false">
+        <div class="story-drawer" id="storyDrawer" aria-hidden="true">
           <div class="story-drawer__inner">
             <div class="story-list">
               <a class="story-item" href="truyen-ngan/tat-ca-chung-ta-deu-dang-tien-ve-phia-cai-chet-tat-yeu/">
@@ -1006,7 +1007,7 @@ a.split-row__link.is-launch { transform: scale(1.025); }
           </li>
           <li class="pillar">
             <span class="pillar__title" data-i18n data-vi="Mạch kể đan cài nhiều ngả rẽ" data-en="Interwoven storylines">Mạch kể đan cài nhiều ngả rẽ</span>
-            <p class="pillar__desc" data-i18n data-vi="Từ hành trình của một cậu bé bình thường nơi thành phố tự do từng vấp ngã rồi được người thương yêu nâng dậy, đến cuộc tranh giành ma lực giữa các vương quốc và đức tin gửi vào Đấng Sáng Thế — mọi đại lục dần hội tụ về chung một điểm." data-en="From an ordinary boy in a free city who stumbles and is lifted by those who love him, to kingdoms vying over dwindling mana and faith in a silent Creator — every continent converges toward one point.">Từ hành trình của một cậu bé bình thường nơi thành phố tự do từng vấp ngã rồi được người thương yêu nâng dậy, đến cuộc tranh giành ma lực giữa các vương quốc và đức tin gửi vào Đấng Sáng Thế — mọi đại lục dần hội tụ về chung một điểm.</p>
+            <p class="pillar__desc" data-i18n data-vi="Từ hành trình của một cậu bé bình thường nơi thành phố tự do từng vấp ngã rồi được người thương yêu nâng dậy, đến cuộc tranh giành ma lực giữa các vương quốc và đức tin gửi vào Đấng Sáng Thế, để rồi mọi đại lục dần hội tụ về chung một điểm." data-en="From an ordinary boy in a free city who stumbles and is lifted by those who love him, to kingdoms vying over dwindling mana and faith in a silent Creator, until every continent converges on a single point.">Từ hành trình của một cậu bé bình thường nơi thành phố tự do từng vấp ngã rồi được người thương yêu nâng dậy, đến cuộc tranh giành ma lực giữa các vương quốc và đức tin gửi vào Đấng Sáng Thế, để rồi mọi đại lục dần hội tụ về chung một điểm.</p>
           </li>
           <li class="pillar">
             <span class="pillar__title" data-i18n data-vi="Tự tay kiến tạo trọn vẹn" data-en="Handcrafted end to end">Tự tay kiến tạo trọn vẹn</span>
@@ -1047,19 +1048,19 @@ a.split-row__link.is-launch { transform: scale(1.025); }
             <span class="log-dot" aria-hidden="true"></span>
             <div class="log-content">
               <span class="log-stage" data-i18n data-vi="Khởi điểm" data-en="Origin">Khởi điểm</span>
-              <span class="log-text" data-i18n data-vi="Khởi động dự án tiểu thuyết dài kỳ The World of Nine Continents — đặt nền móng cho một vũ trụ giả tưởng nguyên bản, tách biệt hoàn toàn với Trái Đất." data-en="Launched the long-form novel project The World of Nine Continents — laying the cornerstone for an original fantasy universe completely separate from Earth.">Khởi động dự án tiểu thuyết dài kỳ The World of Nine Continents — đặt nền móng cho một vũ trụ giả tưởng nguyên bản, tách biệt hoàn toàn với Trái Đất.</span>
+              <span class="log-text" data-i18n data-vi="Khởi động dự án tiểu thuyết dài kỳ The World of Nine Continents - đặt nền móng cho một vũ trụ giả tưởng nguyên bản, tách biệt hoàn toàn với Trái Đất." data-en="Launched the long-form novel project The World of Nine Continents - laying the cornerstone for an original fantasy universe completely separate from Earth.">Khởi động dự án tiểu thuyết dài kỳ The World of Nine Continents - đặt nền móng cho một vũ trụ giả tưởng nguyên bản, tách biệt hoàn toàn với Trái Đất.</span>
             </div>
           </li>
         </ul>
       </div>
 
-      <div class="now-card now-card--contact" id="lienhe">
+      <div class="now-card now-card--contact glass-focus" id="lienhe">
         <div class="contact-letter">
           <div>
             <p class="eyebrow" data-i18n data-vi="Kết nối" data-en="Connect">Kết nối</p>
             <h2 class="now-card__title" data-i18n data-vi="Liên hệ" data-en="Get in touch">Liên hệ</h2>
           </div>
-          <p class="now-card__blurb" data-i18n data-vi="Dù là cảm nhận về thế giới trong truyện, một góp ý nhỏ, hay chỉ đơn giản là một lời chào — hòm thư của mình luôn rộng mở, và mình luôn tự tay đọc từng bức thư gửi đến." data-en="Whether it&#x27;s a thought on the world and its stories, a small note, or simply a hello — my inbox is always open, and I personally read every letter that arrives.">Dù là cảm nhận về thế giới trong truyện, một góp ý nhỏ, hay chỉ đơn giản là một lời chào — hòm thư của mình luôn rộng mở, và mình luôn tự tay đọc từng bức thư gửi đến.</p>
+          <p class="now-card__blurb" data-i18n data-vi="Dù là cảm nhận về thế giới trong truyện, một góp ý nhỏ, hay chỉ đơn giản là một lời chào - hòm thư của mình luôn rộng mở, và mình luôn tự tay đọc từng bức thư gửi đến." data-en="Whether it&#x27;s a thought on the world and its stories, a small note, or simply a hello - my inbox is always open, and I personally read every letter that arrives.">Dù là cảm nhận về thế giới trong truyện, một góp ý nhỏ, hay chỉ đơn giản là một lời chào - hòm thư của mình luôn rộng mở, và mình luôn tự tay đọc từng bức thư gửi đến.</p>
           <div class="contact-row">
             <span class="contact-icon" aria-hidden="true">
               <svg class="icon-on-accent" viewBox="0 0 24 24" fill="none" stroke="var(--color-icon-on-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
@@ -1105,7 +1106,7 @@ a.split-row__link.is-launch { transform: scale(1.025); }
   <footer class="foot-letter">
     <p class="foot-letter__close">
       <span data-i18n data-vi="Cảm ơn bạn vì đã đọc đến những dòng cuối này." data-en="Thank you for reading all the way to the end.">Cảm ơn bạn vì đã đọc đến những dòng cuối này.</span>
-      <span class="foot-letter__sign">— ruii9326</span>
+      <span class="foot-letter__sign">- ruii9326</span>
     </p>
 
     <p class="letter-ps" data-i18n data-vi="P.S. Nếu bạn tò mò về vũ trụ mà mình đang ngày đêm kiến tạo, &lt;a href=&quot;https://ruii9326.github.io/theworldofninecontinents/&quot;&gt;The World of Nine Continents&lt;/a&gt; đang đợi bạn khám phá tại đây →" data-en="P.S. If you&#x27;re curious about the universe I am building day by day, &lt;a href=&quot;https://ruii9326.github.io/theworldofninecontinents/&quot;&gt;The World of Nine Continents&lt;/a&gt; is waiting for you to explore right here →">P.S. Nếu bạn tò mò về vũ trụ mà mình đang ngày đêm kiến tạo, <a href="https://ruii9326.github.io/theworldofninecontinents/">The World of Nine Continents</a> đang đợi bạn khám phá tại đây →</p>
