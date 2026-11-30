@@ -322,7 +322,7 @@
   // Hiệu ứng nằm trọn trong CSS (.is-pressed); JS chỉ bật/tắt lớp này khi nhấn / thả / hủy.
   var LIQUID = [
     '.now-card', 'a.split-row__link', '.split-row--solo', '.haunt',
-    '.menu-toggle', '.back-link-icon', '.to-top', '.toc-toggle', '.toc-link', '.emblem', '.mast-line a',
+    '.menu-toggle', '.back-link-icon', '.to-top', '.toc-link', '.emblem', '.mast-line a',
     '.stories-head', '.story-item'
   ].join(',');
 
@@ -660,39 +660,10 @@
     window.addEventListener('resize', update);
     update();
     toTop.addEventListener('click', function () {
-      if (typeof window.RUII9326.openToc === 'function') window.RUII9326.openToc();
       var offset = parseFloat(getComputedStyle(tocEl).scrollMarginTop) || 0;
       var y = tocEl.getBoundingClientRect().top + currentY() - offset;
       scrollToY(y, function () { setHash('#toc'); });
     });
-  })();
-
-  // ===== ĐÓNG / MỞ MỤC LỤC TRÊN TRANG CON =====
-  (function () {
-    var card = document.querySelector('.toc-card[data-collapsible]');
-    var btn = document.getElementById('tocToggle');
-    var drawer = document.getElementById('tocDrawer');
-    if (!card || !btn || !drawer) return;
-
-    drawer.querySelectorAll('.toc-list > li').forEach(function (li, i) {
-      li.style.setProperty('--toc-i', Math.min(i, 12));
-    });
-
-    function setTocOpen(open, refresh) {
-      card.classList.toggle('is-open', open);
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
-      if ('inert' in drawer) drawer.inert = !open;
-      if (refresh && glassEngine) setTimeout(function () { glassEngine.refresh(); }, 540);
-    }
-
-    setTocOpen(window.location.hash === '#toc', false);
-
-    btn.addEventListener('click', function () {
-      setTocOpen(!card.classList.contains('is-open'), true);
-    });
-
-    window.RUII9326.openToc = function () { setTocOpen(true, true); };
   })();
 
   // ===== ĐÓNG / MỞ MỤC TRUYỆN NGẮN TRÊN TRANG CHỦ =====
