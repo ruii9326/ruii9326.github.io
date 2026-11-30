@@ -326,36 +326,6 @@ main { display: block; position: relative; }
 }
 .story-next a.split-row__link.is-pressed { transform: scale(var(--press-card)); transition-duration: var(--dur-press); }
 
-/* ================= NÚT VỀ MỤC LỤC ================= */
-.to-top {
-  position: fixed;
-  right: max(1rem, env(safe-area-inset-right));
-  bottom: max(var(--bar-bottom, .95rem), env(safe-area-inset-bottom));
-  z-index: 30;
-  width: 46px;
-  height: 46px;
-  display: grid;
-  place-items: center;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  color: var(--color-accent);
-  cursor: pointer;
-  opacity: 0;
-  transform: translateY(16px) scale(0.55);
-  pointer-events: none;
-  will-change: transform, opacity;
-  -webkit-tap-highlight-color: transparent;
-  transition: transform var(--dur-spring) var(--spring), opacity 0.25s ease, background-color var(--dur-short) ease;
-}
-.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
-.to-top svg { width: 20px; height: 20px; }
-@media (max-width: 52rem) {
-  .to-top {
-    bottom: calc(var(--bar-h, 46px) + var(--bar-bottom, .95rem) + .75rem + env(safe-area-inset-bottom));
-  }
-}
-
 /* ================= FOOTER ================= */
 .foot-letter {
   padding: var(--space-xl) var(--page-gutter) var(--space-2xl);

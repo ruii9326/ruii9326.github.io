@@ -229,11 +229,13 @@
   }
 
   if (backLink) {
+    var backDock = backLink.closest && backLink.closest('.mast-dock');
     // Ẩn nút "Quay lại" khi: không có nơi để quay về (truy cập trực tiếp
     // qua link), HOẶC nơi quay về chính là Trang Chủ — xử lý giống hệt
     // trường hợp truy cập trực tiếp, để nút "Trang Chủ" (gateLink, nếu
     // trang có) đảm nhiệm thay vì hiện cả hai nút cùng trỏ về một chỗ.
     if (prevUrl && !goingHome) {
+      if (backDock) backDock.classList.add('has-back');
       backLink.addEventListener('click', function (e) {
         e.preventDefault();
         stack.pop();
@@ -242,6 +244,7 @@
         window.location.href = prevUrl;
       });
     } else {
+      if (backDock) backDock.classList.remove('has-back');
       backLink.style.display = 'none';
     }
   }
@@ -432,7 +435,7 @@
     if (!root.classList.contains('lg-can')) return;
 
     var SEL = '.mast-pill, .back-link-icon, .settings-popover, .now-card, .split-row, .emblem, .to-top, .toc-card, .about__text, .about__quote, .btn-primary, .btn-link, .glass-focus';
-    var BIG = '.mast-pill, .emblem, .settings-popover';   // nhóm này dùng --glass-blur, còn lại --glass-blur-sm
+    var BIG = '.mast-pill, .emblem, .settings-popover, .to-top, .back-link-icon';   // nhóm này dùng --glass-blur, còn lại --glass-blur-sm
     var DISP = '.mast-pill, .settings-popover, .btn-primary';
     var FOCUS = '.glass-focus';                           // khối nội dung quan trọng: khúc xạ sâu hơn, mép vát dày hơn, tán sắc nhẹ
     var DISP_AMOUNT = 0.1;                                // tán sắc cho nút/thanh nổi nhỏ
@@ -643,10 +646,13 @@
     var toTop = document.getElementById('toTop');
     var tocEl = document.getElementById('toc');
     if (!toTop || !tocEl) return;
+    var dock = toTop.closest && toTop.closest('.mast-dock');
     var ticking = false;
     function update() {
       ticking = false;
-      toTop.classList.toggle('show', tocEl.getBoundingClientRect().bottom < 0);
+      var show = tocEl.getBoundingClientRect().bottom < 0;
+      toTop.classList.toggle('show', show);
+      if (dock) dock.classList.toggle('has-top', show);
     }
     window.addEventListener('scroll', function () {
       if (!ticking) { ticking = true; requestAnimationFrame(update); }

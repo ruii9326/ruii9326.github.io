@@ -200,7 +200,7 @@ html[data-glass-mode="classic"][data-theme="dark"] {
 }
 
 /* ============================================================
-   3. NÚT QUAY LẠI (trên-trái trang con) & HỘP CÀI ĐẶT (bung lên từ nút menu trong thanh dưới)
+   3. NÚT MENU TRONG THANH ĐÁY & HỘP CÀI ĐẶT
    ============================================================ */
 .menu-toggle {
   position: relative;
@@ -252,23 +252,6 @@ html[data-glass-mode="classic"][data-theme="dark"] {
 .mast-dock.open .menu-toggle-bars span:nth-child(1) { top: 5px; transform: rotate(45deg); }
 .mast-dock.open .menu-toggle-bars span:nth-child(2) { opacity: 0; }
 .mast-dock.open .menu-toggle-bars span:nth-child(3) { top: 5px; transform: rotate(-45deg); }
-
-.back-link-icon {
-  position: fixed;
-  top: max(1rem, env(safe-area-inset-top));
-  left: max(1.2rem, env(safe-area-inset-left));
-  z-index: 45;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px; height: 40px;
-  border-radius: 50%;
-  color: var(--color-ink);
-  text-decoration: none;
-  -webkit-tap-highlight-color: transparent;
-}
-.back-link-icon svg { width: 18px; height: 18px; flex: none; transition: transform .4s var(--spring); }
-.back-link-icon:hover svg { transform: translateX(-2px); }
 
 /* hộp cài đặt: bung lên phía trên nút menu như một giọt kính */
 .settings-popover {
@@ -369,7 +352,7 @@ html[data-theme="dark"] .glass-switcher.classic::before { background: linear-gra
 /* ============================================================
    4. THANH ĐIỀU HƯỚNG: viên thuốc kính nổi ở đáy màn hình + nút menu tích hợp
    ============================================================ */
-:root { --bar-bottom: 1.5rem; --bar-h: 46px; }
+:root { --bar-bottom: 1.5rem; --bar-h: 46px; --dock-gap: .65rem; }
 .mast {
   position: fixed;
   left: 0;
@@ -384,9 +367,11 @@ html[data-theme="dark"] .glass-switcher.classic::before { background: linear-gra
 .mast-dock {
   position: relative;
   display: inline-flex;
+  align-items: center;
   justify-content: center;
   max-width: 100%;
   pointer-events: none;
+  transition: transform var(--dur-spring) var(--spring);
 }
 .mast-pill {
   --glass-blur: 16px;
@@ -491,6 +476,53 @@ html[data-theme="dark"] .glass-switcher.classic::before { background: linear-gra
 @media (hover: hover) { .mast-line a:hover { background-color: var(--lens-fill); } }
 .mast-line a.is-pressed { transform: scale(.94, .9); }
 
+/* nút quay lại (trái) & nút về mục lục (phải): cặp giọt kính tròn đối xứng hai bên viên thuốc đáy */
+.back-link-icon {
+  position: absolute;
+  right: calc(100% + var(--dock-gap));
+  bottom: 0;
+  z-index: 1;
+  width: var(--bar-h);
+  height: var(--bar-h);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background-color: var(--glass-fill-nav);
+  color: var(--color-ink);
+  text-decoration: none;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  animation: pill-in .9s var(--spring) backwards;
+}
+.back-link-icon svg { width: 18px; height: 18px; flex: none; transition: transform .4s var(--spring); }
+@media (hover: hover) { .back-link-icon:hover svg { transform: translateX(-2px); } }
+
+.to-top {
+  position: absolute;
+  left: calc(100% + var(--dock-gap));
+  bottom: 0;
+  z-index: 1;
+  width: var(--bar-h);
+  height: var(--bar-h);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--glass-fill-nav);
+  color: var(--color-accent);
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(.55) translateX(-10px);
+  pointer-events: none;
+  will-change: transform, opacity;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-spring) var(--spring), opacity .25s ease, background-color var(--dur-short) ease;
+}
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.to-top svg { width: 19px; height: 19px; transition: transform .35s var(--spring); }
+@media (hover: hover) { .to-top.show:hover svg { transform: translateY(-1.5px); } }
+
 /* màu "thấu kính" và rãnh công tắc theo giao diện */
 :root {
   --lens-fill: oklch(100% 0 0 / .66);
@@ -516,7 +548,7 @@ html[data-glass-mode="classic"][data-theme="dark"] {
   --lens-shadow: inset 0 1px 0 oklch(95% 0.05 82 / 0.34), inset 0 -1px 0 oklch(0% 0 0 / 0.35), 0 4px 12px -4px oklch(0% 0 0 / 0.45);
   --glass-track: oklch(0% 0 0 / 0.36);
 }
-html[data-glass-mode="classic"] :is(.mast-pill, .settings-popover) {
+html[data-glass-mode="classic"] :is(.mast-pill, .settings-popover, .to-top, .back-link-icon) {
   --glass-blur: 12px;
 }
 
@@ -558,6 +590,21 @@ html[data-glass-mode="classic"] :is(.mast-pill, .settings-popover) {
 footer { position: relative; z-index: 1; }
 
 /* ---- nhỏ gọn trên điện thoại ---- */
+@media (max-width: 48rem) {
+  :root { --dock-gap: .5rem; }
+  .mast-pill--sub .mast-name { max-width: 11rem; }
+  .mast-dock.has-back {
+    transform: translateX(calc((var(--bar-h) + var(--dock-gap)) / 2));
+  }
+  .mast-dock.has-top,
+  .mast-dock:has(.to-top.show) {
+    transform: translateX(calc((var(--bar-h) + var(--dock-gap)) / -2));
+  }
+  .mast-dock.has-back.has-top,
+  .mast-dock.has-back:has(.to-top.show) {
+    transform: none;
+  }
+}
 @media (max-width: 40rem) {
   .mast { padding-inline: .8rem; }
   .mast-name { display: none; }
@@ -565,7 +612,6 @@ footer { position: relative; z-index: 1; }
   .mast-pill--sub { padding-left: .3rem; }
   .mast-nav { border-left: 0; padding-left: 0; }
   .mast-nav a { padding: .56rem clamp(.45rem, 1.8vw, .75rem); font-size: clamp(.72rem, 3.1vw, .8rem); }
-  .back-link-icon { left: max(.8rem, env(safe-area-inset-left)); }
   .settings-popover { width: 188px; max-width: calc(100vw - 1.6rem); }
 }
 @media (max-width: 30rem) {
@@ -573,14 +619,21 @@ footer { position: relative; z-index: 1; }
   .mast-pill { padding: .25rem; gap: .25rem; }
   .mast-nav { gap: 1px; }
   .mast-nav a { padding: .5rem clamp(.34rem, 1.5vw, .56rem); font-size: clamp(.68rem, 2.9vw, .76rem); }
-  .mast-line a { padding: .5rem .85rem; font-size: .74rem; }
+  .mast-line a { padding: .48rem .78rem; font-size: .73rem; }
   .mast-sep { height: 1.2rem; }
   .menu-toggle { width: 34px; height: 34px; }
+}
+@media (max-width: 23rem) {
+  :root { --bar-h: 38px; --dock-gap: .35rem; }
+  .mast-pill { padding: .22rem; gap: .2rem; }
+  .mast-line a { padding: .44rem .62rem; font-size: .7rem; }
+  .mast-sep { height: 1.1rem; }
+  .menu-toggle { width: 30px; height: 30px; }
 }
 
 /* ---- giảm chuyển động: bỏ phần tự chạy, giữ phản hồi khi rê/nhấn ---- */
 @media (prefers-reduced-motion: reduce) {
-  .mast-pill, .reveal { animation: reveal .25s ease backwards; animation-delay: 0s; }
+  .mast-pill, .back-link-icon, .reveal { animation: reveal .25s ease backwards; animation-delay: 0s; }
   .language-switcher.sliding::before, .theme-switcher.sliding::before, .glass-switcher.sliding::before { animation: none; }
 }
 
@@ -590,7 +643,7 @@ footer { position: relative; z-index: 1; }
    ============================================================ */
 html:not(.lg-can) .glass-opt { display: none; }               /* Safari / Firefox: không có gì để chuyển */
 html.lg-can[data-glass-mode="liquid"][data-theme],
-html.lg-can[data-glass-mode="liquid"][data-theme] :is(.mast-pill, .settings-popover) {   /* Liquid: kính trong hơn, để mép khúc xạ lộ rõ */
+html.lg-can[data-glass-mode="liquid"][data-theme] :is(.mast-pill, .settings-popover, .to-top, .back-link-icon) {   /* Liquid: kính trong hơn, để mép khúc xạ lộ rõ */
   --glass-blur: 0.1px;
   --glass-blur-sm: 0.1px;
 }
