@@ -139,58 +139,8 @@ h1 {
 .block-gap { margin-top: var(--space-lg); }
 .rank-row { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin: var(--space-sm) 0 var(--space-md); padding: 0; list-style: none; }
 
-/* ================= MỤC LỤC: một trang sách bằng kính ================= */
+/* ================= MỤC LỤC & CẤP BẬC: neo cuộn ================= */
 #ranks { scroll-margin-top: var(--nav-offset); }
-#toc { scroll-margin-top: var(--nav-offset); }
-.toc { max-width: 1180px; margin: 0 auto; padding: 0 var(--page-gutter); }
-.toc-card {
-  max-width: 32rem;
-  margin: 0 auto;
-  padding: var(--space-xs) var(--space-lg);
-  border-radius: var(--radius-card);
-  background-color: var(--glass-fill-strong);
-  animation: pop-in 1s var(--spring) 0.3s backwards;
-}
-.toc-rule { display: block; height: 4px; border-top: var(--rule-hair) solid var(--color-accent-gold-border); border-bottom: var(--rule-hair) solid var(--color-accent-gold-border); }
-.toc-head { display: grid; justify-items: center; gap: var(--space-xs); padding: var(--space-lg) 0 var(--space-md); text-align: center; }
-.toc-title { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: var(--text-2xl); line-height: 1; letter-spacing: 0.01em; margin: 0; color: var(--color-ink); }
-.toc-orn { display: flex; align-items: center; gap: var(--space-xs); width: 7.5rem; color: var(--color-accent-gold); }
-.toc-orn::before, .toc-orn::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: 0.55; }
-.toc-orn i { width: 6px; height: 6px; background: currentColor; transform: rotate(45deg); }
-.toc-list { list-style: none; margin: 0; padding: 0 0 var(--space-md); }
-.toc-link {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-xs);
-  min-height: 2.9rem;
-  margin-inline: calc(var(--space-sm) * -1);
-  padding: var(--space-xs) var(--space-sm);
-  border-radius: 16px;
-  color: var(--color-ink);
-  text-decoration: none;
-  -webkit-tap-highlight-color: transparent;
-  transition: transform var(--dur-spring) var(--spring), background-color var(--dur-short) ease, box-shadow var(--dur-short) ease;
-}
-.toc-label {
-  flex: 0 1 auto;
-  min-width: 0;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: var(--text-lg);
-  line-height: 1.25;
-  overflow-wrap: anywhere;
-  transition: color var(--dur-short) var(--ease-out), transform var(--dur-spring) var(--spring);
-}
-.toc-dots { flex: 1 1 1rem; min-width: 1rem; position: relative; top: -0.2em; border-bottom: 2px dotted var(--color-accent-gold-border); transition: border-color var(--dur-short) var(--ease-out); }
-.toc-num { flex: none; min-width: 2.2rem; text-align: right; font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: var(--text-lg); line-height: 1.25; color: var(--color-accent); }
-/* rê chuột: một mảnh kính nhô lên sau dòng mục lục */
-@media (hover: hover) {
-  .toc-link:hover { background-color: var(--glass-fill-hover); box-shadow: inset 0 1px 0 var(--glass-rim-hi), inset 0 0 0 1px var(--glass-rim-mid), 0 8px 18px -10px oklch(32% 0.06 50 / 0.35); }
-  .toc-link:hover .toc-label { color: var(--color-accent); transform: translateX(4px); }
-  .toc-link:hover .toc-dots { border-bottom-color: var(--color-accent-gold); }
-}
-.toc-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; background-color: var(--glass-fill-hover); }
-.toc-link.is-pressed { transform: scale(0.972, 0.94); background-color: var(--glass-fill-hover); transition-duration: var(--dur-press), var(--dur-short), var(--dur-short); transition-timing-function: var(--ease-out), ease, ease; }
 
 /* ================= TIMELINE ================= */
 .timeline {
@@ -237,7 +187,6 @@ h1 {
 @media (max-width: 30rem) {
   .section { padding: var(--space-xl) var(--page-gutter); }
   .hero { padding-top: var(--space-xl); }
-  .toc-card { padding-inline: var(--space-md); }
 }
 </style>
 </head>
@@ -260,64 +209,82 @@ h1 {
   </section>
 
   <nav class="toc" id="toc" aria-label="Mục lục" data-aria-vi="Mục lục" data-aria-en="Contents">
-    <div class="toc-card glass-focus">
-      <span class="toc-rule" aria-hidden="true"></span>
-      <div class="toc-head">
-        <h2 class="toc-title" data-i18n data-vi="Mục lục" data-en="Contents">Mục lục</h2>
-        <span class="toc-orn" aria-hidden="true"><i></i></span>
+    <div class="toc-card glass-focus" data-collapsible>
+      <button class="toc-toggle" type="button" id="tocToggle" aria-expanded="false" aria-controls="tocDrawer">
+        <span class="toc-toggle__left">
+          <span class="toc-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </span>
+          <span class="toc-toggle__text">
+            <span class="toc-title-row">
+              <span class="toc-title" data-i18n data-vi="Mục lục" data-en="Contents">Mục lục</span>
+              <span class="toc-count" data-i18n data-vi="7 chương mục" data-en="7 sections">7 chương mục</span>
+            </span>
+            <span class="toc-sub">
+              <span class="toc-sub__closed" data-i18n data-vi="Chạm để mở mục lục" data-en="Tap to open contents">Chạm để mở mục lục</span>
+              <span class="toc-sub__open" data-i18n data-vi="Chạm để thu gọn" data-en="Tap to collapse">Chạm để thu gọn</span>
+            </span>
+          </span>
+        </span>
+        <span class="toc-chev" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </span>
+      </button>
+
+      <div class="toc-drawer" id="tocDrawer" aria-hidden="true">
+        <div class="toc-drawer__inner">
+          <div class="toc-drawer__body">
+            <span class="toc-fleuron" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1z"/></svg>
+            </span>
+            <ol class="toc-list">
+              <li>
+                <a class="toc-link" href="#continents">
+                  <span class="toc-num" aria-hidden="true">I.</span>
+                  <span class="toc-label" data-i18n data-vi="Chín Đại Lục" data-en="Nine Continents">Chín Đại Lục</span>
+                </a>
+              </li>
+              <li>
+                <a class="toc-link" href="#magic">
+                  <span class="toc-num" aria-hidden="true">II.</span>
+                  <span class="toc-label" data-i18n data-vi="Ma Pháp" data-en="Magic">Ma Pháp</span>
+                </a>
+              </li>
+              <li>
+                <a class="toc-link" href="#schools">
+                  <span class="toc-num" aria-hidden="true">III.</span>
+                  <span class="toc-label" data-i18n data-vi="Năm Trường Phái" data-en="Five Schools">Năm Trường Phái</span>
+                </a>
+              </li>
+              <li>
+                <a class="toc-link" href="#ranks">
+                  <span class="toc-num" aria-hidden="true">IV.</span>
+                  <span class="toc-label" data-i18n data-vi="Cấp bậc" data-en="Ranks">Cấp bậc</span>
+                </a>
+              </li>
+              <li>
+                <a class="toc-link" href="#tools">
+                  <span class="toc-num" aria-hidden="true">V.</span>
+                  <span class="toc-label" data-i18n data-vi="Khí Cụ Và Chiến Trận" data-en="Tools and Warfare">Khí Cụ Và Chiến Trận</span>
+                </a>
+              </li>
+              <li>
+                <a class="toc-link" href="#faith">
+                  <span class="toc-num" aria-hidden="true">VI.</span>
+                  <span class="toc-label" data-i18n data-vi="Đức Tin Và Thế Lực" data-en="Faith and Powers">Đức Tin Và Thế Lực</span>
+                </a>
+              </li>
+              <li>
+                <a class="toc-link" href="#history">
+                  <span class="toc-num" aria-hidden="true">VII.</span>
+                  <span class="toc-label" data-i18n data-vi="Biên Niên Sử" data-en="Chronicle">Biên Niên Sử</span>
+                </a>
+              </li>
+            </ol>
+            <span class="toc-colophon" aria-hidden="true"><i></i></span>
+          </div>
+        </div>
       </div>
-      <ol class="toc-list">
-        <li>
-          <a class="toc-link" href="#continents">
-            <span class="toc-label" data-i18n data-vi="Chín Đại Lục" data-en="Nine Continents">Chín Đại Lục</span>
-            <span class="toc-dots" aria-hidden="true"></span>
-            <span class="toc-num" aria-hidden="true">I</span>
-          </a>
-        </li>
-        <li>
-          <a class="toc-link" href="#magic">
-            <span class="toc-label" data-i18n data-vi="Ma Pháp" data-en="Magic">Ma Pháp</span>
-            <span class="toc-dots" aria-hidden="true"></span>
-            <span class="toc-num" aria-hidden="true">II</span>
-          </a>
-        </li>
-        <li>
-          <a class="toc-link" href="#schools">
-            <span class="toc-label" data-i18n data-vi="Năm Trường Phái" data-en="Five Schools">Năm Trường Phái</span>
-            <span class="toc-dots" aria-hidden="true"></span>
-            <span class="toc-num" aria-hidden="true">III</span>
-          </a>
-        </li>
-        <li>
-          <a class="toc-link" href="#ranks">
-            <span class="toc-label" data-i18n data-vi="Cấp bậc" data-en="Ranks">Cấp bậc</span>
-            <span class="toc-dots" aria-hidden="true"></span>
-            <span class="toc-num" aria-hidden="true">IV</span>
-          </a>
-        </li>
-        <li>
-          <a class="toc-link" href="#tools">
-            <span class="toc-label" data-i18n data-vi="Khí Cụ Và Chiến Trận" data-en="Tools and Warfare">Khí Cụ Và Chiến Trận</span>
-            <span class="toc-dots" aria-hidden="true"></span>
-            <span class="toc-num" aria-hidden="true">V</span>
-          </a>
-        </li>
-        <li>
-          <a class="toc-link" href="#faith">
-            <span class="toc-label" data-i18n data-vi="Đức Tin Và Thế Lực" data-en="Faith and Powers">Đức Tin Và Thế Lực</span>
-            <span class="toc-dots" aria-hidden="true"></span>
-            <span class="toc-num" aria-hidden="true">VI</span>
-          </a>
-        </li>
-        <li>
-          <a class="toc-link" href="#history">
-            <span class="toc-label" data-i18n data-vi="Biên Niên Sử" data-en="Chronicle">Biên Niên Sử</span>
-            <span class="toc-dots" aria-hidden="true"></span>
-            <span class="toc-num" aria-hidden="true">VII</span>
-          </a>
-        </li>
-      </ol>
-      <span class="toc-rule" aria-hidden="true"></span>
     </div>
   </nav>
 
