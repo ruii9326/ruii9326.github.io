@@ -369,7 +369,7 @@ html[data-theme="dark"] .glass-switcher.classic::before { background: linear-gra
 /* ============================================================
    4. THANH ĐIỀU HƯỚNG: viên thuốc kính nổi ở đáy màn hình + nút menu tích hợp
    ============================================================ */
-:root { --bar-bottom: .95rem; --bar-h: 46px; }
+:root { --bar-bottom: 1.5rem; --bar-h: 46px; }
 .mast {
   position: fixed;
   left: 0;
@@ -559,7 +559,6 @@ footer { position: relative; z-index: 1; }
 
 /* ---- nhỏ gọn trên điện thoại ---- */
 @media (max-width: 40rem) {
-  :root { --bar-bottom: .75rem; }
   .mast { padding-inline: .8rem; }
   .mast-name { display: none; }
   .mast-pill { padding: .3rem .3rem .3rem .35rem; }
