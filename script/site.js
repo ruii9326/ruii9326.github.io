@@ -638,7 +638,7 @@
       });
     });
 
-    setGlass(root.getAttribute('data-glass-mode') === 'classic' ? 'classic' : 'liquid', false);
+    setGlass(root.getAttribute('data-glass-mode') === 'liquid' ? 'liquid' : 'classic', false);
   })();
 
   // ===== NÚT VỀ MỤC LỤC (#toTop -> #toc) =====
