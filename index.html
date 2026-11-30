@@ -40,7 +40,7 @@
 <link rel="stylesheet" href="style/site.css">
 <style>
 /* Trang chủ tác giả - Bố cục theo thứ bậc ưu tiên:
- * Hero (định danh + CTA chính) -> Tác phẩm (Chủ lực nổi bật -> Truyện ngắn thu gọn -> Tầm nhìn Game)
+ * Hero (định danh + biểu tượng) -> Tác phẩm (Chủ lực nổi bật -> Truyện ngắn thu gọn -> Tầm nhìn Game)
  * -> Người chấp bút (gọn, có điểm neo) -> Nhật ký tiến độ -> Liên hệ -> Lời chào cuối thư. */
 
 html, body { overflow-x: clip; }
@@ -76,7 +76,7 @@ main { display: block; position: relative; }
   align-items: center;
   max-width: 1180px;
   margin: 0 auto;
-  padding: var(--space-2xl) var(--page-gutter) var(--space-xl);
+  padding: var(--space-2xl) var(--page-gutter) var(--space-lg);
 }
 .hero h1 {
   font-family: var(--font-display);
@@ -101,34 +101,8 @@ main { display: block; position: relative; }
   line-height: 1.7;
   color: var(--color-ink-soft);
   max-width: 48ch;
-  margin: 0 0 var(--space-xl);
+  margin: 0;
 }
-.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); }
-
-/* nút chính: kính nhuộm màu gỉ đồng; nút phụ: kính trong */
-.btn-primary, .btn-link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-xs);
-  padding: 0.95rem 1.5rem;
-  border-radius: var(--radius-pill);
-  font-weight: 600;
-  font-size: var(--text-base);
-  line-height: 1.3;
-  text-decoration: none;
-  -webkit-tap-highlight-color: transparent;
-}
-.btn-primary {
-  color: var(--color-icon-on-accent);
-  background-color: var(--glass-tint);
-  -webkit-backdrop-filter: blur(var(--glass-blur-sm)) saturate(1.9);
-  backdrop-filter: blur(var(--glass-blur-sm)) saturate(1.9);
-  box-shadow: 0 16px 28px -14px oklch(40% 0.13 45 / 0.75), inset 0 1px 0 oklch(100% 0 0 / 0.55), inset 0 -1px 0 oklch(25% 0.08 40 / 0.4), inset 0 0 20px oklch(100% 0 0 / 0.14);
-}
-.btn-primary svg { width: 16px; height: 16px; flex: none; transition: transform var(--dur-spring) var(--spring); }
-@media (hover: hover) { .btn-primary:hover svg { transform: translateX(4px); } }
-.btn-link { color: var(--color-ink); }
-.btn-primary:focus-visible, .btn-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 
 /* quả cầu kính chứa biểu tượng */
 .hero__figure { margin: 0; }
@@ -718,7 +692,6 @@ a.split-row__link.is-launch { transform: scale(1.025); }
   .eyebrow { justify-content: center; }
   .emblem { width: min(260px, 66vw); }
   .hero__role, .hero__lead { margin-inline: auto; }
-  .hero__actions { justify-content: center; }
   .featured-grid { grid-template-columns: 1fr; gap: var(--space-lg); }
   .story-list { grid-template-columns: 1fr; }
   .work-vision { flex-direction: column; align-items: flex-start; gap: var(--space-md); padding: var(--space-lg); }
@@ -743,7 +716,6 @@ a.split-row__link.is-launch { transform: scale(1.025); }
   .about__text { padding: var(--space-lg); }
   .contact-row { flex-wrap: nowrap; gap: var(--space-sm); padding: var(--space-sm); }
   .contact-email { font-size: var(--text-sm); overflow-wrap: anywhere; }
-  .btn-primary, .btn-link { padding: .85rem 1.25rem; }
 }
 </style>
 </head>
@@ -751,20 +723,13 @@ a.split-row__link.is-launch { transform: scale(1.025); }
 
 <main id="main">
 
-  <!-- 1. HERO: ĐỊNH DANH NGAY LẬP TỨC + 2 HÀNH ĐỘNG CHÍNH -->
+  <!-- 1. HERO: ĐỊNH DANH NGAY LẬP TỨC -->
   <section class="hero" aria-labelledby="pageTitle">
     <div class="hero__body reveal" style="--i:0">
       <p class="eyebrow" data-i18n data-vi="Tác giả · Kiến tạo thế giới" data-en="Author · Worldbuilder">Tác giả · Kiến tạo thế giới</p>
       <h1 id="pageTitle" data-i18n data-vi="Xin chào, mình là ruii9326." data-en="Hello, I&#x27;m ruii9326.">Xin chào, mình là ruii9326.</h1>
       <p class="hero__role" data-i18n data-vi="Người chấp bút vũ trụ giả tưởng The World of Nine Continents" data-en="Author of the fantasy universe The World of Nine Continents">Người chấp bút vũ trụ giả tưởng The World of Nine Continents</p>
       <p class="hero__lead" data-i18n data-vi="Mình tự tay dựng nên từng mảnh ghép của thế giới này: từ quy luật ma pháp đầu tiên, bản đồ các đại lục cho đến từng dòng mã nguồn." data-en="I build every piece of this universe by hand: from its first laws of magic and maps of continents to every line of code.">Mình tự tay dựng nên từng mảnh ghép của thế giới này: từ quy luật ma pháp đầu tiên, bản đồ các đại lục cho đến từng dòng mã nguồn.</p>
-      <div class="hero__actions">
-        <a class="btn-primary" href="https://ruii9326.github.io/theworldofninecontinents/">
-          <span data-i18n data-vi="Khám phá The World of Nine Continents" data-en="Explore The World of Nine Continents">Khám phá The World of Nine Continents</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="btn-link" href="#truyenngan" data-i18n data-vi="Đọc truyện ngắn" data-en="Read short stories">Đọc truyện ngắn</a>
-      </div>
     </div>
     <figure class="hero__figure">
       <div class="emblem glass-focus">

@@ -321,7 +321,7 @@
   // Chỉ phần tử trong cùng được ép (không dùng :active vì :active lan lên cả các phần tử cha).
   // Hiệu ứng nằm trọn trong CSS (.is-pressed); JS chỉ bật/tắt lớp này khi nhấn / thả / hủy.
   var LIQUID = [
-    '.now-card', 'a.split-row__link', '.split-row--solo', '.haunt', '.btn-primary', '.btn-link',
+    '.now-card', 'a.split-row__link', '.split-row--solo', '.haunt',
     '.menu-toggle', '.back-link-icon', '.to-top', '.toc-link', '.emblem', '.mast-line a',
     '.stories-head', '.story-item'
   ].join(',');
@@ -434,9 +434,9 @@
   (function () {
     if (!root.classList.contains('lg-can')) return;
 
-    var SEL = '.mast-pill, .back-link-icon, .settings-popover, .now-card, .split-row, .emblem, .to-top, .toc-card, .about__text, .about__quote, .btn-primary, .btn-link, .glass-focus';
+    var SEL = '.mast-pill, .back-link-icon, .settings-popover, .now-card, .split-row, .emblem, .to-top, .toc-card, .about__text, .about__quote, .glass-focus';
     var BIG = '.mast-pill, .emblem, .settings-popover, .to-top, .back-link-icon';   // nhóm này dùng --glass-blur, còn lại --glass-blur-sm
-    var DISP = '.mast-pill, .settings-popover, .btn-primary';
+    var DISP = '.mast-pill, .settings-popover';
     var FOCUS = '.glass-focus';                           // khối nội dung quan trọng: khúc xạ sâu hơn, mép vát dày hơn, tán sắc nhẹ
     var DISP_AMOUNT = 0.1;                                // tán sắc cho nút/thanh nổi nhỏ
     var FOCUS_DISP = 0.06;                                // tán sắc tinh tế cho khối nội dung quan trọng
@@ -685,15 +685,6 @@
       sync(open);
       if (open && glassEngine) {
         setTimeout(function () { glassEngine.refresh(); }, 480);
-      }
-    });
-
-    document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a[href="#truyenngan"]');
-      if (!a) return;
-      if (btn.getAttribute('aria-expanded') !== 'true') {
-        sync(true);
-        if (glassEngine) setTimeout(function () { glassEngine.refresh(); }, 480);
       }
     });
   })();
