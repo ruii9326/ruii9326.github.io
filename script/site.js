@@ -841,8 +841,6 @@
     var timeTotal = document.getElementById('musicTimeTotal');
     var volSlider = document.getElementById('musicVolumeSlider');
     var volPct = document.getElementById('musicVolumePct');
-    var switcher = document.getElementById('musicSwitcher');
-    var switcherBtns = switcher ? [].slice.call(switcher.querySelectorAll('.music-btn')) : [];
     if (!dock || !fab || !popover || !musicGroup.tracks.length) return;
 
     var KEY_ENABLED = 'ruii9326-music';
@@ -857,7 +855,7 @@
     var audio = new Audio();
     audio.preload = 'metadata';
 
-    var enabled = false;
+    var enabled = true;
     var repeatOne = false;
     var targetVol = 0.3;
     var currentIdx = 0;
@@ -868,7 +866,8 @@
     var gestureBound = false;
 
     try {
-      enabled = localStorage.getItem(KEY_ENABLED) === 'on';
+      var savedEnabled = localStorage.getItem(KEY_ENABLED);
+      enabled = savedEnabled !== 'off';
       repeatOne = localStorage.getItem(KEY_REPEAT) === 'one';
       var savedVol = parseFloat(localStorage.getItem(KEY_VOL));
       if (!isNaN(savedVol) && savedVol >= 0 && savedVol <= 1) targetVol = savedVol;
@@ -945,7 +944,7 @@
         else playText.textContent = lang === 'en' ? 'Play' : 'Phát';
       }
       if (playBtn) {
-        playBtn.classList.toggle('is-active', activeAttempt || (enabled && awaitingGesture));
+        playBtn.classList.toggle('is-active', activeAttempt);
         playBtn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
       }
       if (repeatBtn) {
@@ -957,7 +956,7 @@
         else if (playing) badgeText.textContent = lang === 'en' ? 'Playing' : 'Đang phát';
         else if (loading) badgeText.textContent = lang === 'en' ? 'Loading' : 'Đang tải';
         else if (enabled && awaitingGesture) badgeText.textContent = lang === 'en' ? 'Tap' : 'Chạm';
-        else badgeText.textContent = lang === 'en' ? 'Off' : 'Tắt';
+        else badgeText.textContent = lang === 'en' ? 'Paused' : 'Tạm dừng';
       }
 
       trackBtns.forEach(function (btn, idx) {
@@ -966,15 +965,6 @@
         btn.classList.toggle('is-playing', sel && playing);
         btn.setAttribute('aria-selected', sel ? 'true' : 'false');
       });
-
-      if (switcher) {
-        switcher.classList.toggle('on', enabled);
-        switcherBtns.forEach(function (b) {
-          var active = (b.getAttribute('data-music-choice') === 'on') === enabled;
-          b.classList.toggle('active', active);
-          b.setAttribute('aria-pressed', active ? 'true' : 'false');
-        });
-      }
 
       if (volSlider) {
         var pct = Math.round(targetVol * 100);
@@ -996,12 +986,12 @@
     function detachGestureResume() {
       if (!gestureBound) return;
       gestureBound = false;
-      document.removeEventListener('pointerdown', onFirstGesture, true);
+      document.removeEventListener('click', onFirstGesture, true);
       document.removeEventListener('keydown', onFirstGesture, true);
     }
     function onFirstGesture(e) {
       if (!enabled || !awaitingGesture) { detachGestureResume(); return; }
-      if (e.target && e.target.closest && e.target.closest('#musicDock, #musicSwitcher')) return;
+      if (e.target && e.target.closest && e.target.closest('#musicPopover')) return;
       detachGestureResume();
       startPlayback();
     }
@@ -1009,7 +999,7 @@
       awaitingGesture = true;
       if (gestureBound) return;
       gestureBound = true;
-      document.addEventListener('pointerdown', onFirstGesture, true);
+      document.addEventListener('click', onFirstGesture, true);
       document.addEventListener('keydown', onFirstGesture, true);
     }
 
@@ -1089,8 +1079,7 @@
       syncUI();
     }
 
-    function setMusicEnabled(on, save, fromSwitcher) {
-      if (fromSwitcher && switcher && enabled !== on) stretch(switcher);
+    function setMusicEnabled(on, save) {
       enabled = !!on;
       if (save) {
         try { localStorage.setItem(KEY_ENABLED, enabled ? 'on' : 'off'); } catch (e) {}
@@ -1176,7 +1165,7 @@
         if (enabled && awaitingGesture && audio.paused) {
           startPlayback();
         } else {
-          setMusicEnabled(!enabled, true, false);
+          setMusicEnabled(!enabled, true);
         }
       });
     }
@@ -1200,14 +1189,6 @@
           loadTrack(idx, true, 0);
         }
         syncUI();
-      });
-    });
-
-    switcherBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var wantOn = btn.getAttribute('data-music-choice') === 'on';
-        if (wantOn !== enabled) setMusicEnabled(wantOn, true, true);
-        else if (wantOn && awaitingGesture && audio.paused) startPlayback();
       });
     });
 
