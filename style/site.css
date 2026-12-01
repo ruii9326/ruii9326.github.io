@@ -63,7 +63,7 @@ body::after {
 /* ============================================================
    1. KÍNH — nhóm A (có blur nền) và nhóm B (kính lồng, không blur)
    ============================================================ */
-:is(.mast-pill, .back-link-icon, .settings-popover, .now-card, .split-row, .emblem, .to-top, .toc-card, .about__text) {
+:is(.mast-pill, .back-link-icon, .settings-popover, .now-card, .split-row, .emblem, .to-top, .toc-card, .about__text, .music-fab, .music-popover) {
   position: relative;
   background-color: var(--glass-fill);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
@@ -80,7 +80,7 @@ body::after {
 }
 
 /* ánh bóng chéo bên trong kính */
-:is(.mast-pill, .back-link-icon, .settings-popover, .now-card, .split-row, .emblem, .to-top, .toc-card, .about__text, .haunt, .contact-row, .mini-pill, .about__quote)::before {
+:is(.mast-pill, .back-link-icon, .settings-popover, .now-card, .split-row, .emblem, .to-top, .toc-card, .about__text, .haunt, .contact-row, .mini-pill, .about__quote, .music-fab, .music-popover)::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -90,7 +90,7 @@ body::after {
   background: linear-gradient(165deg, var(--glass-sheen) 0%, transparent 42%);
 }
 /* viền sáng: sáng ở góc trên-trái và dưới-phải, mờ ở giữa — dấu hiệu của kính lỏng */
-:is(.mast-pill, .back-link-icon, .settings-popover, .now-card, .split-row, .emblem, .to-top, .toc-card, .about__text, .haunt, .contact-row, .mini-pill, .about__quote)::after {
+:is(.mast-pill, .back-link-icon, .settings-popover, .now-card, .split-row, .emblem, .to-top, .toc-card, .about__text, .haunt, .contact-row, .mini-pill, .about__quote, .music-fab, .music-popover)::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -177,7 +177,7 @@ html[data-glass-mode="classic"][data-theme="dark"] {
     background-color: var(--glass-fill-hover);
     --rim-o: 1;
   }
-  .back-link-icon:hover, .to-top.show:hover { transform: scale(1.09); --rim-o: 1; background-color: var(--glass-fill-hover); }
+  .back-link-icon:hover, .to-top.show:hover, .music-fab:hover { transform: scale(1.09); --rim-o: 1; background-color: var(--glass-fill-hover); }
   .haunt:hover { transform: translateX(5px) scale(1.01); background-color: var(--glass-fill-hover); }
   .emblem:hover { transform: scale(1.035); --rim-o: 1; }
   .now-card.glass-focus:hover, .split-row--solo.glass-focus:hover,
@@ -187,11 +187,11 @@ html[data-glass-mode="classic"][data-theme="dark"] {
   }
 }
 .now-card.is-pressed, .split-row--solo.is-pressed { transform: scale(var(--press-card)); --rim-o: 1; }
-.back-link-icon.is-pressed, .to-top.is-pressed { transform: scale(var(--press-small)); --rim-o: 1; background-color: var(--glass-fill-hover); }
+.back-link-icon.is-pressed, .to-top.is-pressed, .music-fab.is-pressed { transform: scale(var(--press-small)); --rim-o: 1; background-color: var(--glass-fill-hover); }
 .haunt.is-pressed { transform: scale(.97); }
 .emblem.is-pressed { transform: scale(.95); --rim-o: 1; }
 /* lúc ép xuống thì nhanh, lúc thả mới nảy lò xo */
-:is(.mast-pill, .back-link-icon, .settings-popover, .now-card, .split-row, .emblem, .to-top, .toc-card, .about__text, .haunt, .contact-row, .mini-pill, .about__quote).is-pressed {
+:is(.mast-pill, .back-link-icon, .settings-popover, .now-card, .split-row, .emblem, .to-top, .toc-card, .about__text, .haunt, .contact-row, .mini-pill, .about__quote, .music-fab, .music-popover, .music-track, .music-ctrl-btn).is-pressed {
   transition-duration: var(--dur-press), var(--dur-short), var(--dur-short);
   transition-timing-function: var(--ease-out), ease, ease;
 }
@@ -286,7 +286,7 @@ html[data-glass-mode="classic"][data-theme="dark"] {
 .settings-divider { height: 1px; background: var(--glass-rim-lo); opacity: .5; margin: .05rem 0; }
 
 /* công tắc kính: thanh trượt là một "thấu kính" co giãn khi chạy */
-.language-switcher, .theme-switcher, .glass-switcher {
+.language-switcher, .theme-switcher, .glass-switcher, .music-switcher {
   position: relative;
   display: flex;
   align-items: center;
@@ -297,7 +297,7 @@ html[data-glass-mode="classic"][data-theme="dark"] {
   box-shadow: inset 0 1px 3px oklch(20% .04 60 / .22), inset 0 0 0 1px var(--glass-rim-mid);
   overflow: hidden;
 }
-.language-switcher::before, .theme-switcher::before, .glass-switcher::before {
+.language-switcher::before, .theme-switcher::before, .glass-switcher::before, .music-switcher::before {
   content: "";
   position: absolute;
   top: 3px; bottom: 3px; left: 3px;
@@ -315,14 +315,17 @@ html[data-glass-mode="classic"][data-theme="dark"] {
 .glass-switcher::before { background: linear-gradient(135deg, #A8532A, #C99A3E); }            /* Liquid */
 .glass-switcher.classic::before { translate: 100% 0; background: linear-gradient(135deg, #2A2118, #55493B); --thumb-glow: oklch(20% .03 60 / .4); }   /* Cổ điển */
 html[data-theme="dark"] .glass-switcher.classic::before { background: linear-gradient(135deg, #5C4F3F, #8A7860); }
-.language-switcher.sliding::before, .theme-switcher.sliding::before, .glass-switcher.sliding::before { animation: lens-stretch .6s var(--ease-out); }
+.music-switcher::before { background: linear-gradient(135deg, #2A2118, #55493B); --thumb-glow: oklch(20% .03 60 / .4); }
+html[data-theme="dark"] .music-switcher::before { background: linear-gradient(135deg, #5C4F3F, #8A7860); }
+.music-switcher.on::before { translate: 100% 0; background: linear-gradient(135deg, #A8532A, #C99A3E); --thumb-glow: oklch(45% .12 45 / .35); }
+.language-switcher.sliding::before, .theme-switcher.sliding::before, .glass-switcher.sliding::before, .music-switcher.sliding::before { animation: lens-stretch .6s var(--ease-out); }
 @keyframes lens-stretch {
   0%   { scale: 1 1; }
   35%  { scale: 1.34 .84; }
   100% { scale: 1 1; }
 }
 
-.lang-btn, .theme-btn, .glass-btn {
+.lang-btn, .theme-btn, .glass-btn, .music-btn {
   position: relative;
   z-index: 1;
   flex: 1 1 50%;
@@ -337,14 +340,16 @@ html[data-theme="dark"] .glass-switcher.classic::before { background: linear-gra
   transition: color .22s ease;
 }
 .lang-btn { padding: 0 .55rem; font: 700 .6rem/1 var(--font-body); letter-spacing: .1em; text-align: center; }
-.theme-btn, .glass-btn { display: inline-flex; align-items: center; justify-content: center; gap: .3rem; font: 700 .58rem/1 var(--font-body); letter-spacing: .05em; }
-.theme-btn svg, .glass-btn svg { width: 12px; height: 12px; flex: none; }
+.theme-btn, .glass-btn, .music-btn { display: inline-flex; align-items: center; justify-content: center; gap: .3rem; font: 700 .58rem/1 var(--font-body); letter-spacing: .05em; }
+.theme-btn svg, .glass-btn svg, .music-btn svg { width: 12px; height: 12px; flex: none; }
 .lang-btn.active { color: #FFF9EE; }
 .theme-switcher:not(.dark) .theme-btn[data-theme-choice="light"] { color: #FFF9EE; }
 .theme-switcher.dark .theme-btn[data-theme-choice="dark"] { color: #241B0F; }
 .glass-switcher:not(.classic) .glass-btn[data-glass-choice="liquid"] { color: #FFF9EE; }
 .glass-switcher.classic .glass-btn[data-glass-choice="classic"] { color: #FFF9EE; }
-.lang-btn:focus-visible, .theme-btn:focus-visible, .glass-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
+.music-switcher:not(.on) .music-btn[data-music-choice="off"] { color: #FFF9EE; }
+.music-switcher.on .music-btn[data-music-choice="on"] { color: #FFF9EE; }
+.lang-btn:focus-visible, .theme-btn:focus-visible, .glass-btn:focus-visible, .music-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
 
 /* ============================================================
    4. THANH ĐIỀU HƯỚNG: viên thuốc kính nổi ở đáy màn hình + nút menu tích hợp
@@ -545,7 +550,7 @@ html[data-glass-mode="classic"][data-theme="dark"] {
   --lens-shadow: inset 0 1px 0 oklch(95% 0.05 82 / 0.34), inset 0 -1px 0 oklch(0% 0 0 / 0.35), 0 4px 12px -4px oklch(0% 0 0 / 0.45);
   --glass-track: oklch(0% 0 0 / 0.36);
 }
-html[data-glass-mode="classic"] :is(.mast-pill, .settings-popover, .to-top, .back-link-icon) {
+html[data-glass-mode="classic"] :is(.mast-pill, .settings-popover, .to-top, .back-link-icon, .music-fab, .music-popover) {
   --glass-blur: 12px;
 }
 
@@ -777,8 +782,392 @@ footer { position: relative; z-index: 1; }
 
 /* ---- giảm chuyển động: bỏ phần tự chạy, giữ phản hồi khi rê/nhấn ---- */
 @media (prefers-reduced-motion: reduce) {
-  .mast-pill, .back-link-icon, .toc-card, .reveal { animation: reveal .25s ease backwards; animation-delay: 0s; }
-  .language-switcher.sliding::before, .theme-switcher.sliding::before, .glass-switcher.sliding::before { animation: none; }
+  .mast-pill, .back-link-icon, .toc-card, .reveal, .music-fab { animation: reveal .25s ease backwards; animation-delay: 0s; }
+  .language-switcher.sliding::before, .theme-switcher.sliding::before, .glass-switcher.sliding::before, .music-switcher.sliding::before { animation: none; }
+  .music-fab__bars span, .music-track__bars span { animation: none !important; }
+}
+
+/* ============================================================
+   6. NÚT DANH SÁCH NHẠC GÓC PHẢI DƯỚI & TRÌNH PHÁT NHẠC NỀN
+   ============================================================ */
+.music-dock {
+  position: fixed;
+  right: max(var(--page-gutter), env(safe-area-inset-right));
+  bottom: max(var(--bar-bottom), env(safe-area-inset-bottom));
+  z-index: 51;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.music-fab {
+  position: relative;
+  z-index: 1;
+  width: var(--bar-h);
+  height: var(--bar-h);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background-color: var(--glass-fill-nav);
+  color: var(--color-ink-soft);
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  animation: pill-in .9s var(--spring) backwards;
+}
+.music-fab:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.music-dock.open .music-fab {
+  color: var(--color-ink);
+  background: var(--lens-fill);
+  box-shadow: var(--lens-shadow);
+}
+.music-fab.is-playing,
+.music-fab.is-armed {
+  color: var(--color-accent);
+}
+.music-fab.is-armed::before {
+  background: radial-gradient(circle at 50% 50%, oklch(71.4% 0.121 81 / 0.22), transparent 70%);
+}
+.music-fab__icon {
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+}
+.music-fab__icon svg { width: 100%; height: 100%; }
+.music-fab__bars {
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2.5px;
+  height: 14px;
+}
+.music-fab__bars span {
+  width: 2.5px;
+  border-radius: 99px;
+  background: currentColor;
+  animation: music-eq 1.05s ease-in-out infinite alternate;
+}
+.music-fab__bars span:nth-child(1) { height: 7px; animation-delay: 0s; }
+.music-fab__bars span:nth-child(2) { height: 13px; animation-delay: .22s; }
+.music-fab__bars span:nth-child(3) { height: 9px; animation-delay: .44s; }
+.music-fab.is-playing .music-fab__icon { display: none; }
+.music-fab.is-playing .music-fab__bars { display: flex; }
+
+@keyframes music-eq {
+  0%   { transform: scaleY(.45); opacity: .75; }
+  100% { transform: scaleY(1);   opacity: 1; }
+}
+
+.music-popover {
+  --glass-blur: 18px;
+  position: absolute;
+  bottom: calc(100% + .7rem);
+  right: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+  width: min(296px, calc(100vw - 2 * var(--page-gutter)));
+  padding: .9rem;
+  border-radius: 26px;
+  background-color: var(--glass-fill-strong);
+  transform-origin: bottom right;
+  transform: scale(.55) translateY(14px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform var(--dur-spring) var(--spring), opacity .18s ease;
+}
+.music-dock.open .music-popover { transform: none; opacity: 1; pointer-events: auto; }
+
+.music-popover__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .6rem;
+  padding: 0 .15rem;
+}
+.music-popover__eyebrow {
+  margin: 0 0 .18rem;
+  font: 700 .55rem/1 var(--font-body);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+.music-popover__section {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.18rem;
+  line-height: 1.15;
+  color: var(--color-ink);
+}
+.music-badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .28rem .52rem;
+  border-radius: 999px;
+  background: var(--glass-track);
+  font: 700 .55rem/1 var(--font-body);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+.music-badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-ink-soft);
+  opacity: .5;
+  transition: background-color .2s ease, box-shadow .2s ease, opacity .2s ease;
+}
+.music-dock.is-playing .music-badge__dot {
+  background: var(--color-accent);
+  opacity: 1;
+  box-shadow: 0 0 0 3px var(--color-accent-border);
+}
+
+.music-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .4rem;
+}
+.music-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  height: 32px;
+  padding: 0 .65rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--glass-track);
+  box-shadow: inset 0 1px 0 var(--glass-rim-mid);
+  color: var(--color-ink-soft);
+  font: 700 .66rem/1 var(--font-body);
+  letter-spacing: .03em;
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-spring) var(--spring), background-color .22s ease, color .22s ease, box-shadow .22s ease;
+}
+.music-ctrl-btn svg { width: 13px; height: 13px; flex: none; }
+@media (hover: hover) {
+  .music-ctrl-btn:hover { background-color: var(--glass-fill-hover); color: var(--color-ink); }
+}
+.music-ctrl-btn.is-active {
+  background: linear-gradient(135deg, #A8532A, #C99A3E);
+  color: #FFF9EE;
+  box-shadow: inset 0 1px 0 oklch(100% 0 0 / .45), 0 4px 12px oklch(45% .12 45 / .3);
+}
+.music-ctrl-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+.music-progress {
+  display: grid;
+  gap: .24rem;
+  padding: 0 .15rem;
+}
+.music-progress__bar {
+  position: relative;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  touch-action: none;
+}
+.music-progress__bar::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--glass-track);
+  box-shadow: inset 0 1px 2px oklch(20% .04 60 / .22);
+}
+.music-progress__fill {
+  position: relative;
+  z-index: 1;
+  width: 0%;
+  height: 4px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-gold));
+  pointer-events: none;
+}
+.music-progress__bar:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: 4px; }
+.music-progress__times {
+  display: flex;
+  justify-content: space-between;
+  font: 600 .6rem/1 var(--font-body);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink-soft);
+  opacity: .82;
+}
+
+.music-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: .3rem;
+}
+.music-track {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  width: 100%;
+  padding: .5rem .65rem;
+  border: 0;
+  border-radius: 14px;
+  background: var(--glass-fill-lite);
+  box-shadow: inset 0 1px 0 var(--glass-rim-mid);
+  color: var(--color-ink);
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-spring) var(--spring), background-color .2s ease, box-shadow .2s ease, color .2s ease;
+}
+@media (hover: hover) {
+  .music-track:hover { background-color: var(--glass-fill-hover); }
+}
+.music-track.is-selected {
+  background: var(--lens-fill);
+  box-shadow: var(--lens-shadow);
+}
+.music-track:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
+
+.music-track__idx {
+  flex: none;
+  width: 1.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 .65rem/1 var(--font-body);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink-soft);
+  opacity: .75;
+}
+.music-track.is-selected .music-track__idx {
+  color: var(--color-accent);
+  opacity: 1;
+}
+.music-track__bars {
+  display: none;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+}
+.music-track__bars span {
+  width: 2px;
+  border-radius: 99px;
+  background: var(--color-accent);
+  animation: music-eq .95s ease-in-out infinite alternate;
+}
+.music-track__bars span:nth-child(1) { height: 6px; animation-delay: 0s; }
+.music-track__bars span:nth-child(2) { height: 11px; animation-delay: .2s; }
+.music-track__bars span:nth-child(3) { height: 7px; animation-delay: .4s; }
+.music-track.is-selected.is-playing .music-track__num { display: none; }
+.music-track.is-selected.is-playing .music-track__bars { display: inline-flex; }
+
+.music-track__info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: grid;
+  gap: .12rem;
+}
+.music-track__title {
+  min-width: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.music-track__author {
+  min-width: 0;
+  font: 600 .62rem/1.1 var(--font-body);
+  letter-spacing: .03em;
+  color: var(--color-ink-soft);
+  opacity: .76;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.music-track.is-selected .music-track__title { color: var(--color-accent); }
+.music-track.is-selected .music-track__author { opacity: .92; }
+.music-track__dur {
+  flex: none;
+  font: 600 .64rem/1 var(--font-body);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink-soft);
+  opacity: .78;
+}
+
+.music-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: .45rem;
+  padding: .55rem .15rem 0;
+  border-top: 1px solid var(--glass-rim-lo);
+}
+.music-credit {
+  margin: 0;
+  font: 600 .58rem/1.35 var(--font-body);
+  letter-spacing: .02em;
+  color: var(--color-ink-soft);
+  opacity: .78;
+  text-align: center;
+}
+.music-vol {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  width: 100%;
+  min-width: 0;
+  color: var(--color-ink-soft);
+}
+.music-vol__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+}
+.music-vol__icon svg { width: 100%; height: 100%; }
+.music-vol__slider {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 4px;
+  margin: 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+.music-vol__pct {
+  flex: none;
+  width: 2.2rem;
+  text-align: right;
+  font: 600 .62rem/1 var(--font-body);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink-soft);
+  opacity: .8;
+}
+
+@media (max-width: 48rem) {
+  .music-dock {
+    bottom: calc(max(var(--bar-bottom), env(safe-area-inset-bottom)) + var(--bar-h) + .6rem);
+  }
+}
+@media (max-width: 40rem) {
+  .music-dock { right: max(.8rem, env(safe-area-inset-right)); }
+  .music-popover { width: min(286px, calc(100vw - 1.6rem)); }
 }
 
 /* ============================================================
@@ -787,7 +1176,7 @@ footer { position: relative; z-index: 1; }
    ============================================================ */
 html:not(.lg-can) .glass-opt { display: none; }               /* Safari / Firefox: không có gì để chuyển */
 html.lg-can[data-glass-mode="liquid"][data-theme],
-html.lg-can[data-glass-mode="liquid"][data-theme] :is(.mast-pill, .settings-popover, .to-top, .back-link-icon) {   /* Liquid: kính trong hơn, để mép khúc xạ lộ rõ */
+html.lg-can[data-glass-mode="liquid"][data-theme] :is(.mast-pill, .settings-popover, .to-top, .back-link-icon, .music-fab, .music-popover) {   /* Liquid: kính trong hơn, để mép khúc xạ lộ rõ */
   --glass-blur: 0.1px;
   --glass-blur-sm: 0.1px;
 }
