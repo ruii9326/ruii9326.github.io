@@ -852,8 +852,11 @@
     var ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10-6.5-10-6.5Z"/></svg>';
     var ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>';
 
-    var audio = new Audio();
+    var audio = document.createElement('audio');
     audio.preload = 'metadata';
+    audio.hidden = true;
+    audio.setAttribute('playsinline', '');
+    dock.appendChild(audio);
 
     var enabled = true;
     var repeatOne = false;
@@ -862,6 +865,8 @@
     var awaitingGesture = false;
     var loadError = false;
     var fadeRaf = null;
+    var fadeDest = 0;
+    var fadeDoneCb = null;
     var opSeq = 0;
     var gestureBound = false;
 
@@ -894,26 +899,87 @@
 
     function cancelFade() {
       if (fadeRaf !== null) { cancelAnimationFrame(fadeRaf); fadeRaf = null; }
+      fadeDoneCb = null;
+    }
+    function finishFadeNow() {
+      if (fadeRaf === null) return;
+      cancelAnimationFrame(fadeRaf);
+      fadeRaf = null;
+      var cb = fadeDoneCb;
+      fadeDoneCb = null;
+      try { audio.volume = fadeDest; } catch (e) {}
+      if (cb) cb();
     }
     function fadeTo(toVol, ms, done) {
       cancelFade();
       var dest = clamp(toVol, 0, 1);
-      if (prefersStill() || ms <= 0) {
+      fadeDest = dest;
+      fadeDoneCb = done || null;
+      // Khi tab đang ẩn (document.hidden), requestAnimationFrame bị trình duyệt tạm dừng
+      // nên phải đặt âm lượng ngay lập tức để nhạc không bị kẹt ở mức 0 lúc chuyển bài.
+      if (document.hidden || prefersStill() || ms <= 0) {
         try { audio.volume = dest; } catch (e) {}
+        fadeDoneCb = null;
         if (done) done();
         return;
       }
       var from = typeof audio.volume === 'number' ? audio.volume : dest;
       var t0 = null;
       function step(ts) {
+        if (document.hidden) { finishFadeNow(); return; }
         if (t0 === null) t0 = ts;
         var p = Math.min(1, (ts - t0) / ms);
         try { audio.volume = clamp(from + (dest - from) * p, 0, 1); } catch (e) {}
         if (p < 1) { fadeRaf = requestAnimationFrame(step); return; }
         fadeRaf = null;
-        if (done) done();
+        var cb = fadeDoneCb;
+        fadeDoneCb = null;
+        if (cb) cb();
       }
       fadeRaf = requestAnimationFrame(step);
+    }
+
+    function syncLoop() {
+      audio.loop = !!(repeatOne || musicGroup.tracks.length === 1);
+    }
+
+    function resolveAssetUrl(rel) {
+      try { return new URL(audioBase + rel, window.location.href).href; } catch (e) { return audioBase + rel; }
+    }
+
+    function syncMediaSession(playing) {
+      if (!('mediaSession' in navigator)) return;
+      var track = musicGroup.tracks[currentIdx];
+      try {
+        if (typeof window.MediaMetadata === 'function') {
+          var albumTitle = musicGroupKey === 'nine-continents'
+            ? 'The World of Nine Continents'
+            : (musicGroupKey === 'stories' ? 'ruii9326 - Truyện ngắn' : 'ruii9326');
+          navigator.mediaSession.metadata = new window.MediaMetadata({
+            title: track.title,
+            artist: track.author || 'ruii9326',
+            album: albumTitle,
+            artwork: [
+              { src: resolveAssetUrl('apple-touch-icon.png'), sizes: '180x180', type: 'image/png' },
+              { src: resolveAssetUrl('og-image.png'), sizes: '1200x630', type: 'image/png' }
+            ]
+          });
+        }
+        navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
+      } catch (e) {}
+      syncMediaPosition();
+    }
+
+    function syncMediaPosition() {
+      if (!('mediaSession' in navigator) || typeof navigator.mediaSession.setPositionState !== 'function') return;
+      if (!isFinite(audio.duration) || audio.duration <= 0) return;
+      try {
+        navigator.mediaSession.setPositionState({
+          duration: audio.duration,
+          playbackRate: audio.playbackRate || 1,
+          position: clamp(isFinite(audio.currentTime) ? audio.currentTime : 0, 0, audio.duration)
+        });
+      } catch (e) {}
     }
 
     function closeMusic() {
@@ -971,6 +1037,9 @@
         volSlider.value = String(pct);
         if (volPct) volPct.textContent = pct + '%';
       }
+
+      syncLoop();
+      syncMediaSession(playing);
     }
 
     function updateProgress() {
@@ -1010,7 +1079,7 @@
         loadError = false;
         try { audio.load(); } catch (e) {}
       }
-      try { audio.volume = 0; } catch (e) {}
+      try { audio.volume = document.hidden ? targetVol : 0; } catch (e) {}
       var p;
       try { p = audio.play(); } catch (e) { p = null; }
       if (p && typeof p.then === 'function') {
@@ -1104,7 +1173,7 @@
 
     loadTrack(currentIdx, enabled, savedPosTime);
 
-    audio.addEventListener('loadedmetadata', updateProgress);
+    audio.addEventListener('loadedmetadata', function () { updateProgress(); syncMediaPosition(); });
     audio.addEventListener('timeupdate', updateProgress);
     audio.addEventListener('play', syncUI);
     audio.addEventListener('playing', function () { loadError = false; syncUI(); });
@@ -1127,6 +1196,35 @@
       }
     });
 
+    if ('mediaSession' in navigator && typeof navigator.mediaSession.setActionHandler === 'function') {
+      var bindMediaAction = function (action, handler) {
+        try { navigator.mediaSession.setActionHandler(action, handler); } catch (e) {}
+      };
+      bindMediaAction('play', function () { setMusicEnabled(true, true); });
+      bindMediaAction('pause', function () { setMusicEnabled(false, true); });
+      bindMediaAction('stop', function () { setMusicEnabled(false, true); });
+      bindMediaAction('previoustrack', function () {
+        enabled = true;
+        try { localStorage.setItem(KEY_ENABLED, 'on'); } catch (e) {}
+        if (musicGroup.tracks.length > 1) loadTrack(currentIdx - 1, true, 0);
+        else { audio.currentTime = 0; startPlayback(); }
+      });
+      bindMediaAction('nexttrack', function () {
+        enabled = true;
+        try { localStorage.setItem(KEY_ENABLED, 'on'); } catch (e) {}
+        if (musicGroup.tracks.length > 1) loadTrack(currentIdx + 1, true, 0);
+        else { audio.currentTime = 0; startPlayback(); }
+      });
+      bindMediaAction('seekto', function (details) {
+        if (!details || typeof details.seekTime !== 'number') return;
+        var dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
+        if (!dur) return;
+        audio.currentTime = clamp(details.seekTime, 0, dur);
+        updateProgress();
+        syncMediaPosition();
+      });
+    }
+
     function savePosition() {
       try {
         var track = musicGroup.tracks[currentIdx];
@@ -1140,7 +1238,12 @@
     }
     window.addEventListener('pagehide', savePosition);
     document.addEventListener('visibilitychange', function () {
-      if (document.visibilityState === 'hidden') savePosition();
+      if (document.visibilityState === 'hidden') {
+        finishFadeNow();
+        savePosition();
+      } else {
+        syncUI();
+      }
     });
 
     fab.addEventListener('click', function (e) {
@@ -1211,6 +1314,7 @@
         var ratio = r.width > 0 ? clamp((clientX - r.left) / r.width, 0, 1) : 0;
         audio.currentTime = ratio * dur;
         updateProgress();
+        syncMediaPosition();
       }
       progressTrack.addEventListener('pointerdown', function (e) {
         if (e.pointerType === 'mouse' && e.button !== 0) return;
