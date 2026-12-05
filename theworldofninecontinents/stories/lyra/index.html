@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../../../tokens.css?v=20261130">
-<link rel="stylesheet" href="./reader.css?v=2">
+<link rel="stylesheet" href="./reader.css?v=3">
 </head>
 <body>
 
@@ -51,14 +51,14 @@
     </a>
 
     <div class="reader-topbar__actions">
-      <button class="reader-btn" type="button" id="tocToggleBtn" aria-expanded="false" aria-controls="tocDrawer">
+      <button class="reader-btn reader-btn--ghost" type="button" id="tocToggleBtn" aria-expanded="false" aria-controls="tocDrawer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
         <span>Mục lục</span>
         <span class="reader-toc-badge" id="topbarChapterBadge">1/18</span>
       </button>
 
       <div class="display-menu-wrap" id="displayMenuWrap">
-        <button class="reader-btn" type="button" id="displayToggleBtn" aria-expanded="false" aria-controls="displayPopover" aria-label="Tùy chỉnh hiển thị">
+        <button class="reader-btn reader-btn--ghost" type="button" id="displayToggleBtn" aria-expanded="false" aria-controls="displayPopover" aria-label="Tùy chỉnh hiển thị">
           <span class="aa-glyph" aria-hidden="true">Aa</span>
           <span class="display-btn__label">Hiển thị</span>
         </button>
@@ -171,7 +171,6 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
         <span>Chương trước</span>
       </button>
-      <span class="chapter-nav__pos" id="chapterPosLabel">Chương 1 / 18</span>
       <button class="chapter-nav__link" type="button" data-action="next">
         <span>Chương sau</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
@@ -187,6 +186,10 @@
     </header>
 
     <div class="reader-prose" id="chapterContent"></div>
+
+    <div class="chapter-end-mark" aria-hidden="true">
+      <span></span><i>✦</i><span></span>
+    </div>
 
     <nav class="chapter-nav chapter-nav--bottom" aria-label="Điều hướng cuối chương">
       <button class="reader-btn" type="button" data-action="prev">
@@ -215,6 +218,6 @@
     defaultTitle: 'Hành Trình Của Lyra: Dấu Chân Nơi Thời Gian Dừng Lại'
   };
 </script>
-<script src="./reader.js?v=2"></script>
+<script src="./reader.js?v=3"></script>
 </body>
 </html>

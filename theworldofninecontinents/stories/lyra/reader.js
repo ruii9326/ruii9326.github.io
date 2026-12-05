@@ -17,7 +17,6 @@
   var root = document.documentElement;
   var progressBar = document.getElementById('readingProgressBar');
   var topbarBadge = document.getElementById('topbarChapterBadge');
-  var chapterPosLabel = document.getElementById('chapterPosLabel');
   var tocToggleBtn = document.getElementById('tocToggleBtn');
   var tocCloseBtn = document.getElementById('tocCloseBtn');
   var tocDrawer = document.getElementById('tocDrawer');
@@ -149,7 +148,31 @@
     };
   }
 
+  function toRoman(num) {
+    var romans = [
+      [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']
+    ];
+    var res = '';
+    for (var i = 0; i < romans.length; i++) {
+      while (num >= romans[i][0]) {
+        res += romans[i][1];
+        num -= romans[i][0];
+      }
+    }
+    return res;
+  }
+
+  function estimateMinutes(blocks) {
+    var words = 0;
+    blocks.forEach(function (b) {
+      if (b.text) words += b.text.trim().split(/\s+/).length;
+      else if (b.lines) words += b.lines.join(' ').trim().split(/\s+/).length;
+    });
+    return Math.max(1, Math.round(words / 220));
+  }
+
   function renderBlocksToHtml(blocks) {
+    var dropcapApplied = false;
     return blocks
       .map(function (block) {
         if (block.type === 'hr') {
@@ -165,7 +188,14 @@
         if (/^\*HẾT\*$/i.test(block.text)) {
           return '<p class="story-the-end">— Hết —</p>';
         }
-        return '<p>' + formatInline(block.text) + '</p>';
+        var cls = '';
+        if (!dropcapApplied) {
+          dropcapApplied = true;
+          if (/^[A-Za-zÀ-ỹĐđ]/.test(block.text)) {
+            cls = ' class="has-dropcap"';
+          }
+        }
+        return '<p' + cls + '>' + formatInline(block.text) + '</p>';
       })
       .join('\n');
   }
@@ -361,12 +391,16 @@
 
     var ch = state.chapters[safeIdx];
     var total = state.chapters.length;
+    var readMins = estimateMinutes(ch.blocks);
 
-    chapterKicker.textContent = ch.label + ' / ' + total;
+    chapterKicker.textContent = 'Chương ' + toRoman(safeIdx + 1) + ' · ' + (safeIdx + 1) + ' / ' + total + ' · ~' + readMins + ' phút đọc';
     chapterHeading.textContent = ch.title;
     chapterContent.innerHTML = renderBlocksToHtml(ch.blocks);
     topbarBadge.textContent = (safeIdx + 1) + '/' + total;
-    if (chapterPosLabel) chapterPosLabel.textContent = ch.label + ' / ' + total;
+
+    chapterShell.classList.remove('is-turning');
+    void chapterShell.offsetWidth;
+    chapterShell.classList.add('is-turning');
 
     prevButtons.forEach(function (btn) {
       btn.disabled = safeIdx === 0;
