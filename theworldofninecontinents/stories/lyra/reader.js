@@ -473,7 +473,7 @@
         return;
       }
       var s = document.createElement('script');
-      s.src = './lyra-offline.js';
+      s.src = './lyra-offline.js?v=20261205-13';
       s.async = true;
       s.onload = function () {
         if (typeof window.__LYRA_MD__ === 'string' && window.__LYRA_MD__.length) {

@@ -5,7 +5,7 @@
 <script src="script/appearance.js?v=20261205-10"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ruii9326 - Tác giả của The World of Nine Continents</title>
-<meta name="description" content="ruii9326 (Nguyễn Duy Anh) - người chấp bút và kiến tạo vũ trụ giả tưởng The World of Nine Continents. Tiền truyện 18 chương, truyện ngắn đọc ngay, dự án game và thông tin liên hệ.">
+<meta name="description" content="ruii9326 (Nguyễn Duy Anh) - người chấp bút và kiến tạo vũ trụ giả tưởng The World of Nine Continents. Tiền truyện Lyra 18 chương, truyện ngắn và thông tin liên hệ.">
 <link rel="canonical" href="https://ruii9326.github.io/">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -22,8 +22,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style/fonts.css?v=20261205-4">
 <link rel="stylesheet" href="tokens.css?v=20261205-10">
-<link rel="stylesheet" href="style/site.css?v=20261205-11">
-<link rel="stylesheet" href="style/home.css?v=20261205-9">
+<link rel="stylesheet" href="style/site.css?v=20261205-12">
+<link rel="stylesheet" href="style/home.css?v=20261205-10">
 </head>
 <body class="page-home">
 
@@ -40,6 +40,10 @@
         <a href="#lienhe" data-i18n data-vi="Liên hệ" data-en="Contact">Liên hệ</a>
       </nav>
       <div class="mast-tools" id="mastTools">
+        <button class="mast-contents" type="button" id="tocToggleBtn" aria-expanded="false" aria-controls="tocDrawer">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M3 5h14M3 10h11M3 15h8"/></svg>
+          <span data-i18n data-vi="Mục lục" data-en="Contents">Mục lục</span>
+        </button>
         <button class="menu-toggle" type="button" id="settingsMenuToggle" aria-expanded="false" aria-controls="settingsPopover">
           <span class="type-mark" aria-hidden="true">Aa</span><span data-i18n data-vi="Hiển thị" data-en="Display">Hiển thị</span>
         </button>
@@ -81,6 +85,53 @@
   </div>
 </header>
 
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<aside class="toc-drawer" id="tocDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div class="toc-drawer__head">
+    <div>
+      <p class="toc-drawer__eyebrow" data-i18n data-vi="ruii9326 · Trang chủ" data-en="ruii9326 · Home">ruii9326 · Trang chủ</p>
+      <h2 class="toc-drawer__title" id="drawerTitle" data-i18n data-vi="Mục lục" data-en="Contents">Mục lục</h2>
+    </div>
+    <button class="drawer-close-btn" type="button" id="tocCloseBtn" aria-label="Đóng mục lục" data-aria-vi="Đóng mục lục" data-aria-en="Close contents">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="toc-drawer__list-wrap">
+    <ol class="drawer-chapters">
+      <li>
+        <a class="drawer-chapter-btn" href="#tacpham">
+          <span class="drawer-chapter-btn__num" aria-hidden="true">I.</span>
+          <span class="drawer-chapter-btn__name" data-i18n data-vi="Tác phẩm &amp; Thế giới" data-en="Works &amp; Worlds">Tác phẩm &amp; Thế giới</span>
+        </a>
+      </li>
+      <li>
+        <a class="drawer-chapter-btn" href="#truyenngan">
+          <span class="drawer-chapter-btn__num" aria-hidden="true">II.</span>
+          <span class="drawer-chapter-btn__name" data-i18n data-vi="Truyện ngắn" data-en="Short Stories">Truyện ngắn</span>
+        </a>
+      </li>
+      <li>
+        <a class="drawer-chapter-btn" href="#tacgia">
+          <span class="drawer-chapter-btn__num" aria-hidden="true">III.</span>
+          <span class="drawer-chapter-btn__name" data-i18n data-vi="Người chấp bút" data-en="The author">Người chấp bút</span>
+        </a>
+      </li>
+      <li>
+        <a class="drawer-chapter-btn" href="#nhatky">
+          <span class="drawer-chapter-btn__num" aria-hidden="true">IV.</span>
+          <span class="drawer-chapter-btn__name" data-i18n data-vi="Nhật ký kiến tạo" data-en="Creation log">Nhật ký kiến tạo</span>
+        </a>
+      </li>
+      <li>
+        <a class="drawer-chapter-btn" href="#lienhe">
+          <span class="drawer-chapter-btn__num" aria-hidden="true">V.</span>
+          <span class="drawer-chapter-btn__name" data-i18n data-vi="Liên hệ" data-en="Get in touch">Liên hệ</span>
+        </a>
+      </li>
+    </ol>
+  </div>
+</aside>
+
 <main id="main" tabindex="-1">
 
   <section class="hero" aria-labelledby="pageTitle">
@@ -103,7 +154,7 @@
     <div class="section-head">
       <p class="eyebrow" data-i18n data-vi="Sáng tác" data-en="Creative works">Sáng tác</p>
       <h2 id="worksHeading" data-i18n data-vi="Tác phẩm &amp; Thế giới" data-en="Works &amp; Worlds">Tác phẩm &amp; Thế giới</h2>
-      <p data-i18n data-vi="Từ vũ trụ giả tưởng dài kỳ đang kiến tạo, phần tiền truyện 18 chương đã ra mắt, những truyện ngắn độc lập cho đến tầm nhìn chuyển thể tương lai." data-en="From an ongoing long-form fantasy universe and its 18-chapter prequel to standalone short stories and future interactive visions.">Từ vũ trụ giả tưởng dài kỳ đang kiến tạo, phần tiền truyện 18 chương đã ra mắt, những truyện ngắn độc lập cho đến tầm nhìn chuyển thể tương lai.</p>
+      <p data-i18n data-vi="Khám phá vũ trụ giả tưởng đang được chấp bút, tiền truyện Lyra gồm 18 chương và các truyện ngắn độc lập." data-en="Explore a fantasy universe in the making, the 18-chapter Lyra prequel, and standalone short stories.">Khám phá vũ trụ giả tưởng đang được chấp bút, tiền truyện Lyra gồm 18 chương và các truyện ngắn độc lập.</p>
     </div>
 
     <div class="works-stack">
@@ -208,19 +259,6 @@
           </a>
         </div>
       </details>
-
-      <div class="split-row work-vision">
-        <div class="work-vision__head">
-          <div class="work-vision__titles">
-            <div class="work-vision__title-row">
-              <h3 class="split-row__title" data-i18n data-vi="Dự án Game" data-en="Game Project">Dự án Game</h3>
-              <span class="split-row__tag tag-soon" data-i18n data-vi="Đang ấp ủ" data-en="In incubation">Đang ấp ủ</span>
-            </div>
-            <p class="work-vision__sub" data-i18n data-vi="Chuyển thể tương tác tương lai" data-en="Future interactive adaptation">Chuyển thể tương tác tương lai</p>
-          </div>
-        </div>
-        <p class="work-vision__blurb" data-i18n data-vi="Ước vọng đưa chín đại lục bước ra khỏi trang viết thành một tựa game thế giới mở giàu tính thẩm mỹ, lấy cảm hứng từ phong cách của Genshin Impact và Wuthering Waves." data-en="An ambition to bring the nine continents beyond the page into an expressive open-world game, inspired by the aesthetics of Genshin Impact and Wuthering Waves.">Ước vọng đưa chín đại lục bước ra khỏi trang viết thành một tựa game thế giới mở giàu tính thẩm mỹ, lấy cảm hứng từ phong cách của Genshin Impact và Wuthering Waves.</p>
-      </div>
     </div>
   </section>
 
