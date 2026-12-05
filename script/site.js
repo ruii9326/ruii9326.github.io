@@ -286,7 +286,6 @@
   })();
 
   // ===== ĐI TỚI MỤC TRONG TRANG =====
-  function currentY() { return window.pageYOffset || root.scrollTop || document.body.scrollTop || 0; }
 
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -300,40 +299,6 @@
     el.scrollIntoView({ block: 'start' });
     try { history.replaceState(null, '', '#' + id); } catch (error) {}
   });
-
-  // ===== ĐÁNH DẤU MỤC ĐANG ĐỌC =====
-  (function () {
-    var nav = document.querySelector('.mast-nav');
-    if (!nav) return;
-    var links = Array.from(nav.querySelectorAll('a[href^="#"]'));
-    var active = null;
-    var ticking = false;
-
-    function updateActive() {
-      ticking = false;
-      var line = window.innerHeight * 0.38;
-      var current = null;
-      links.forEach(function (link) {
-        var section = document.getElementById(link.hash.slice(1));
-        if (section && section.getBoundingClientRect().top <= line) current = link;
-      });
-      if (window.innerHeight + currentY() >= root.scrollHeight - 4) current = links[links.length - 1];
-      if (active === current) return;
-      active = current;
-      links.forEach(function (link) {
-        link.classList.toggle('is-active', link === active);
-        if (link === active) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      });
-    }
-
-    window.addEventListener('scroll', function () {
-      if (!ticking) { ticking = true; requestAnimationFrame(updateActive); }
-    }, { passive: true });
-    window.addEventListener('resize', updateActive);
-    window.addEventListener('load', updateActive);
-    updateActive();
-  })();
 
   // ===== TRÌNH PHÁT NHẠC NỀN =====
   (function () {

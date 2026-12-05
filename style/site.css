@@ -85,10 +85,9 @@ p { overflow-wrap: break-word; }
   font-weight: 600;
 }
 .mast-monogram { color: var(--color-accent); font-style: italic; font-weight: 700; }
-.mast-nav, .mast-tools { display: flex; align-items: center; gap: .3rem; }
-.mast-tools { gap: .35rem; margin-inline-start: auto; flex: none; }
+.mast-tools { display: flex; align-items: center; gap: .35rem; margin-inline-start: auto; flex: none; }
 .mast-line { margin: 0; flex: none; }
-.mast-nav a, .mast-line a, .mast-contents, .menu-toggle, .music-fab {
+.mast-line a, .mast-contents, .menu-toggle, .music-fab {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -100,23 +99,6 @@ p { overflow-wrap: break-word; }
   white-space: nowrap;
   border-radius: var(--radius-pill);
   transition: color var(--dur-short) ease, background-color var(--dur-short) ease, border-color var(--dur-short) ease;
-}
-.mast-nav a {
-  min-width: 4.7rem;
-  padding: .34rem .64rem;
-  border: 1px solid transparent;
-  text-align: center;
-}
-.mast-nav a:hover {
-  color: var(--color-accent);
-  background: var(--amber-soft-bg);
-  text-decoration: none;
-}
-.mast-nav a.is-active {
-  color: var(--color-accent);
-  background: var(--paper-raised);
-  border-color: var(--amber-soft-border);
-  text-decoration: none;
 }
 .mast-line a {
   min-width: 5.3rem;
@@ -142,11 +124,17 @@ p { overflow-wrap: break-word; }
 .type-mark { color: var(--color-accent); font: 700 1.05rem/1 var(--font-display); }
 .mast-contents svg { width: .95rem; height: .95rem; }
 
-@media (min-width: 60rem) {
-  .page-home .mast-nav {
-    flex: 1;
-    justify-content: center;
-  }
+/* Keep the name centered between the contents button and reading controls. */
+.page-home .mast-pill {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+.page-home .mast-contents { justify-self: start; }
+.page-home .mast-tools { justify-self: end; }
+
+@media (max-width: 30rem) {
+  .page-home .menu-toggle { min-width: 2.2rem; padding-inline: .25rem; }
+  .page-home .menu-toggle span:last-child { display: none; }
 }
 
 @media (min-width: 58rem) {
@@ -296,21 +284,6 @@ p { overflow-wrap: break-word; }
 
 @media (max-width: 57.99rem) {
   .mast-pill--sub .mast-name { display: none; }
-}
-
-@media (max-width: 59.99rem) {
-  .page-home { --nav-offset: 6.35rem; }
-  .page-home .mast-pill { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding-block: .32rem .22rem; gap: .18rem .4rem; }
-  .page-home .mast-tools { grid-area: 1 / 2; }
-  .page-home .mast-nav {
-    grid-area: 2 / 1 / auto / -1;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: .2rem clamp(.2rem, 2.5vw, .75rem);
-    padding-block-start: .22rem;
-    border-block-start: 1px solid color-mix(in srgb, var(--color-rule) 65%, transparent);
-  }
-  .page-home .mast-nav a { min-height: 1.85rem; padding: .24rem .5rem; font-size: .72rem; }
 }
 
 @media (max-width: 47.99rem) {

@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style/fonts.css?v=20261205-4">
 <link rel="stylesheet" href="tokens.css?v=20261205-10">
-<link rel="stylesheet" href="style/site.css?v=20261205-12">
+<link rel="stylesheet" href="style/site.css?v=20261205-13">
 <link rel="stylesheet" href="style/home.css?v=20261205-10">
 </head>
 <body class="page-home">
@@ -32,19 +32,13 @@
 <header class="mast">
   <div class="mast-dock" id="settingsMenu">
     <div class="mast-pill">
+      <button class="mast-contents" type="button" id="tocToggleBtn" aria-expanded="false" aria-controls="tocDrawer">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M3 5h14M3 10h11M3 15h8"/></svg>
+        <span data-i18n data-vi="Mục lục" data-en="Contents">Mục lục</span>
+      </button>
       <a class="mast-name" href="./"><span class="mast-monogram" aria-hidden="true">r.</span>ruii9326</a>
-      <nav class="mast-nav" aria-label="Điều hướng trang" data-aria-vi="Điều hướng trang" data-aria-en="Page navigation">
-        <a href="#tacpham" data-i18n data-vi="Tác phẩm" data-en="Works">Tác phẩm</a>
-        <a href="#tacgia" data-i18n data-vi="Tác giả" data-en="Author">Tác giả</a>
-        <a href="#nhatky" data-i18n data-vi="Nhật ký" data-en="Log">Nhật ký</a>
-        <a href="#lienhe" data-i18n data-vi="Liên hệ" data-en="Contact">Liên hệ</a>
-      </nav>
       <div class="mast-tools" id="mastTools">
-        <button class="mast-contents" type="button" id="tocToggleBtn" aria-expanded="false" aria-controls="tocDrawer">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M3 5h14M3 10h11M3 15h8"/></svg>
-          <span data-i18n data-vi="Mục lục" data-en="Contents">Mục lục</span>
-        </button>
-        <button class="menu-toggle" type="button" id="settingsMenuToggle" aria-expanded="false" aria-controls="settingsPopover">
+        <button class="menu-toggle" type="button" id="settingsMenuToggle" aria-label="Hiển thị" data-aria-vi="Hiển thị" data-aria-en="Display" aria-expanded="false" aria-controls="settingsPopover">
           <span class="type-mark" aria-hidden="true">Aa</span><span data-i18n data-vi="Hiển thị" data-en="Display">Hiển thị</span>
         </button>
       </div>
@@ -95,6 +89,15 @@
     <button class="drawer-close-btn" type="button" id="tocCloseBtn" aria-label="Đóng mục lục" data-aria-vi="Đóng mục lục" data-aria-en="Close contents">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
     </button>
+  </div>
+  <div class="toc-drawer__lore">
+    <p class="toc-drawer__section-label" data-i18n data-vi="Tủ sách của ruii9326" data-en="Bookshelf of ruii9326">Tủ sách của ruii9326</p>
+    <div class="lore-tags--compact">
+      <a class="lore-tag" href="theworldofninecontinents/" data-i18n data-vi="Hồ sơ Chín Đại Lục" data-en="Nine Continents lore">Hồ sơ Chín Đại Lục</a>
+      <a class="lore-tag" href="theworldofninecontinents/stories/lyra/" data-i18n data-vi="Hành Trình Của Lyra" data-en="The Journey of Lyra">Hành Trình Của Lyra</a>
+      <a class="lore-tag" href="truyen-ngan/tat-ca-chung-ta-deu-dang-tien-ve-phia-cai-chet-tat-yeu/" data-i18n data-vi="Tất cả chúng ta đều đang tiến về phía cái chết tất yếu" data-en="We Are All Moving Toward Inevitable Death">Tất cả chúng ta đều đang tiến về phía cái chết tất yếu</a>
+      <a class="lore-tag" href="truyen-ngan/ngon-hai-dang-cuoi-cung/" data-i18n data-vi="Ngọn hải đăng cuối cùng" data-en="The Last Lighthouse">Ngọn hải đăng cuối cùng</a>
+    </div>
   </div>
   <div class="toc-drawer__list-wrap">
     <ol class="drawer-chapters">
@@ -397,6 +400,6 @@
     audioBase: ''
   };
 </script>
-<script src="script/site.js?v=20261205-11"></script>
+<script src="script/site.js?v=20261205-12"></script>
 </body>
 </html>
