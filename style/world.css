@@ -83,13 +83,18 @@
 }
 .prequel-feature .book-link { margin-block-start: .4rem; }
 
-.card-grid { display: grid; gap: 1.05rem; }
+.card-grid {
+  --card-gap: 1.05rem;
+  display: grid;
+  gap: var(--card-gap);
+}
 @media (min-width: 46rem) {
-  .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .card-grid .now-card--full,
-  .card-grid .now-card--span2 { grid-column: 1 / -1; }
+  .card-grid { display: flex; flex-wrap: wrap; }
+  .card-grid > .now-card { flex: 1 1 max(16em, calc((100% - var(--card-gap)) / 2)); }
+  .card-grid > :is(.now-card--full, .now-card--span2) { flex-basis: 100%; }
 }
 .card-grid .now-card {
+  min-inline-size: 0;
   padding: clamp(1.15rem, 2.5vw, 1.5rem);
   border-radius: .95rem;
   border: 1px solid var(--color-rule);
