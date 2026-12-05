@@ -133,7 +133,6 @@ p { overflow-wrap: break-word; }
 .mast-contents { min-width: 5.5rem; padding-inline: .55rem; }
 .menu-toggle { min-width: 5.8rem; padding-inline: .55rem; }
 .music-fab { min-width: 4.8rem; padding-inline: .55rem; }
-.mast-dock:not(.has-back) .mast-line a::before { content: "←"; color: var(--color-accent); }
 :is(.mast-contents, .menu-toggle, .music-fab):hover,
 :is(.mast-contents, .menu-toggle, .music-fab)[aria-expanded="true"] {
   color: var(--color-accent);
@@ -141,9 +140,7 @@ p { overflow-wrap: break-word; }
   border-color: var(--amber-soft-border);
 }
 .type-mark { color: var(--color-accent); font: 700 1.05rem/1 var(--font-display); }
-.mast-contents svg, .back-link-icon svg { width: .95rem; height: .95rem; }
-.back-link-icon { display: grid; place-items: center; flex: none; width: 1.55rem; height: 2.2rem; text-decoration: none; border-radius: var(--radius-pill); }
-.back-link-icon:hover { background: var(--amber-soft-bg); }
+.mast-contents svg { width: .95rem; height: .95rem; }
 
 @media (min-width: 48rem) {
   .page-home .mast-nav {
@@ -322,8 +319,6 @@ p { overflow-wrap: break-word; }
   .mast-contents { min-width: 4.65rem; padding-inline: .4rem; }
   .menu-toggle { min-width: 4.85rem; padding-inline: .4rem; }
   .music-fab { min-width: 4.15rem; padding-inline: .4rem; }
-  .back-link-icon { width: .85rem; }
-  .mast-dock.has-back { gap: .28rem; }
 }
 
 /* ================= SHARED SLIDE-OUT TOC DRAWER ================= */
