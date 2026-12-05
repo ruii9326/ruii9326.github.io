@@ -3,7 +3,6 @@
 (function () {
   var page = window.RUII9326_PAGE || {};
   var root = document.documentElement;
-  root.classList.add('js');
 
   var langListeners = [];
   var closeSettingsMenu = null;
@@ -108,8 +107,7 @@
               '<li>' +
                 '<button class="music-track" type="button" role="option" aria-selected="false" data-track-idx="' + idx + '">' +
                   '<span class="music-track__idx" aria-hidden="true">' +
-                    '<span class="music-track__num">' + num + '</span>' +
-                    '<span class="music-track__bars"><span></span><span></span><span></span></span>' +
+                    num +
                   '</span>' +
                   '<span class="music-track__info">' +
                     '<span class="music-track__title">' + t.title + '</span>' +
@@ -136,7 +134,6 @@
         '<span class="music-fab__icon" aria-hidden="true">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>' +
         '</span>' +
-        '<span class="music-fab__bars" aria-hidden="true"><span></span><span></span><span></span></span>' +
         '<span class="music-fab__label" data-i18n data-vi="Nhạc" data-en="Music">Nhạc</span>' +
       '</button>';
     tools.insertBefore(dock, tools.querySelector('.menu-toggle'));
@@ -174,8 +171,6 @@
         button.classList.toggle('active', active);
         button.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
-
-      switcher.classList.toggle('en', lang === 'en');
 
       if (page.titleVi && page.titleEn) {
         document.title = lang === 'en' ? page.titleEn : page.titleVi;
@@ -217,7 +212,7 @@
     applyLanguage(saved === 'en' ? 'en' : 'vi', false);
   })();
 
-  // ===== THEME SWITCHER (light / dark) =====
+  // ===== CHẾ ĐỘ NỀN ĐỌC =====
   (function () {
     var switcher = document.getElementById('themeSwitcher');
     if (!switcher) return;
@@ -225,6 +220,7 @@
 
     var appearance = window.ruii9326Appearance;
     if (!appearance) return;
+    appearance.bindFontControls();
 
     function selectTheme(theme, save) {
       appearance.apply(theme, save);
@@ -251,7 +247,7 @@
     });
   })();
 
-  // ===== SETTINGS MENU (hamburger → popover with language + theme) =====
+  // ===== CÀI ĐẶT HIỂN THỊ =====
   (function () {
     var menu = document.getElementById('settingsMenu');
     var toggle = document.getElementById('settingsMenuToggle');
@@ -292,7 +288,6 @@
 // ===== "Quay lại" & "Trang Chủ" =====
 (function () {
   var backLink = document.getElementById('backLink');
-  var gateLink = document.getElementById('gateLink');
 
   // Ngăn xếp điều hướng tự quản lý (sessionStorage, theo từng tab) thay
   // vì dựa vào window.history.back() / document.referrer của trình
@@ -343,10 +338,7 @@
 
   if (backLink) {
     var backDock = backLink.closest && backLink.closest('.mast-dock');
-    // Ẩn nút "Quay lại" khi: không có nơi để quay về (truy cập trực tiếp
-    // qua link), HOẶC nơi quay về chính là Trang Chủ - xử lý giống hệt
-    // trường hợp truy cập trực tiếp, để nút "Trang Chủ" (gateLink, nếu
-    // trang có) đảm nhiệm thay vì hiện cả hai nút cùng trỏ về một chỗ.
+    // Nút Trang chủ đã đảm nhiệm đường về khi người đọc tới từ trang chủ hoặc mở liên kết trực tiếp.
     if (prevUrl && !goingHome) {
       if (backDock) backDock.classList.add('has-back');
       backLink.addEventListener('click', function (e) {
@@ -362,65 +354,12 @@
     }
   }
 
-  if (gateLink) {
-    var backLinkHidden = backLink && backLink.style.display === 'none';
-    if (goingHome && !backLinkHidden) {
-      gateLink.style.display = 'none';
-    }
-  }
 })();
 
 
-  // ===== CUỘN MƯỢT BẰNG JS =====
-  // Không dựa vào CSS scroll-behavior: nhiều máy Windows bật "giảm chuyển động" làm cuộn mượt
-  // của CSS bị tắt, trong khi đây là chuyển động do chính người dùng bấm nên vẫn cần chạy.
-  var rafId = null;
-  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-  function jump(y) {
-    try { window.scrollTo({ top: y, behavior: 'instant' }); } catch (e) { window.scrollTo(0, y); }
-  }
+  // ===== ĐI TỚI MỤC TRONG TRANG =====
   function currentY() { return window.pageYOffset || root.scrollTop || document.body.scrollTop || 0; }
-  function cancelScroll() {
-    if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
-    root.style.scrollBehavior = '';
-  }
-  function scrollToY(target, done) {
-    cancelScroll();
-    var start = currentY();
-    var max = Math.max(0, root.scrollHeight - window.innerHeight);
-    target = Math.max(0, Math.min(target, max));
-    var dist = target - start;
-    if (Math.abs(dist) < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      jump(target);
-      if (done) done();
-      return;
-    }
-    var dur = Math.min(1100, Math.max(450, Math.abs(dist) * 0.3));
-    var t0 = null;
-    root.style.scrollBehavior = 'auto';
-    function step(ts) {
-      if (t0 === null) t0 = ts;
-      var p = Math.min(1, (ts - t0) / dur);
-      jump(start + dist * ease(p));
-      if (p < 1) { rafId = requestAnimationFrame(step); return; }
-      rafId = null;
-      jump(target);
-      root.style.scrollBehavior = '';
-      if (done) done();
-    }
-    rafId = requestAnimationFrame(step);
-  }
-  ['wheel', 'touchmove'].forEach(function (ev) {
-    window.addEventListener(ev, function () { if (rafId !== null) cancelScroll(); }, { passive: true });
-  });
-  function setHash(hash) {
-    try { history.replaceState(null, '', hash || (location.pathname + location.search)); } catch (e) {}
-  }
-  window.RUII9326.scrollToY = scrollToY;
-  window.RUII9326.currentY = currentY;
-  window.RUII9326.setHash = setHash;
 
-  // mọi liên kết neo trong trang (thanh điều hướng, mục lục...) đều cuộn mượt, chừa chỗ cho điều hướng
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest && e.target.closest('a[href^="#"]');
@@ -430,8 +369,8 @@
     var el = document.getElementById(id);
     if (!el) return;
     e.preventDefault();
-    var offset = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
-    scrollToY(el.getBoundingClientRect().top + currentY() - offset, function () { setHash('#' + id); });
+    el.scrollIntoView({ block: 'start' });
+    try { history.replaceState(null, '', '#' + id); } catch (error) {}
   });
 
   // ===== ĐÁNH DẤU MỤC ĐANG ĐỌC =====
@@ -468,7 +407,7 @@
     updateActive();
   })();
 
-  // ===== TRÌNH PHÁT NHẠC NỀN & DANH SÁCH NHẠC GÓC PHẢI DƯỚI =====
+  // ===== TRÌNH PHÁT NHẠC NỀN =====
   (function () {
     var dock = document.getElementById('musicDock');
     var fab = document.getElementById('musicFab');
@@ -647,7 +586,6 @@
       var loading = activeAttempt && !playing;
       dock.classList.toggle('is-playing', playing);
       fab.classList.toggle('is-playing', playing);
-      fab.classList.toggle('is-armed', enabled && awaitingGesture && !playing);
 
       if (playIcon) playIcon.innerHTML = activeAttempt ? ICON_PAUSE : ICON_PLAY;
       if (playText) {
@@ -673,7 +611,6 @@
       trackBtns.forEach(function (btn, idx) {
         var sel = idx === currentIdx;
         btn.classList.toggle('is-selected', sel);
-        btn.classList.toggle('is-playing', sel && playing);
         btn.setAttribute('aria-selected', sel ? 'true' : 'false');
       });
 
@@ -992,7 +929,6 @@
     var triggers = Array.prototype.slice.call(document.querySelectorAll('#tocToggleBtn, [data-toc-open]'));
     if (!drawer || !backdrop) return;
 
-    var closeTimer = null;
     var lastTrigger = null;
     var isOpen = false;
     var tocLinks = Array.prototype.slice.call(drawer.querySelectorAll('.drawer-chapter-btn[href^="#"]'));
@@ -1007,31 +943,19 @@
       if (typeof closeSettingsMenu === 'function') closeSettingsMenu();
       if (typeof closeMusicMenu === 'function') closeMusicMenu();
       lastTrigger = triggerEl || document.activeElement;
-      if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
       backdrop.hidden = false;
       drawer.setAttribute('aria-hidden', 'false');
       isOpen = true;
       syncTriggerStates(true);
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-          backdrop.classList.add('is-open');
-          drawer.classList.add('is-open');
-        });
-      });
       if (closeBtn) closeBtn.focus();
     }
 
     function closeDrawer(restoreFocus) {
       if (!isOpen) return;
       isOpen = false;
-      backdrop.classList.remove('is-open');
-      drawer.classList.remove('is-open');
+      backdrop.hidden = true;
       drawer.setAttribute('aria-hidden', 'true');
       syncTriggerStates(false);
-      if (closeTimer) clearTimeout(closeTimer);
-      closeTimer = setTimeout(function () {
-        if (!isOpen) backdrop.hidden = true;
-      }, 280);
       if (restoreFocus && lastTrigger && typeof lastTrigger.focus === 'function') {
         lastTrigger.focus();
       }
@@ -1049,7 +973,7 @@
     if (closeBtn) {
       closeBtn.addEventListener('click', function () { closeDrawer(true); });
     }
-    backdrop.addEventListener('click', function () { closeDrawer(false); });
+    backdrop.addEventListener('click', function () { closeDrawer(true); });
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && isOpen) {

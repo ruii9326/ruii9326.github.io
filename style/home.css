@@ -40,21 +40,13 @@
   border: 1px solid var(--color-rule);
   border-radius: 1.05rem;
   background: var(--paper-raised);
-  box-shadow: var(--card-shadow);
-  transition: border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+  transition: border-color var(--dur-short) ease;
 }
-.split-row--featured {
-  background: linear-gradient(145deg, var(--paper-raised) 0%, color-mix(in srgb, var(--amber-soft-bg) 75%, var(--paper-raised)) 100%);
+.split-row--featured, .prequel-home {
   border-color: var(--amber-soft-border);
-}
-.prequel-home {
-  background: linear-gradient(135deg, var(--paper-raised) 0%, color-mix(in srgb, var(--amber-soft-bg) 55%, var(--paper-raised)) 100%);
-  border-color: var(--amber-soft-border);
-  box-shadow: inset 3px 0 0 var(--color-accent), var(--card-shadow);
 }
 .split-row__link:hover .split-row {
   border-color: var(--color-accent-border);
-  box-shadow: var(--card-shadow-hover);
 }
 .featured-grid {
   display: grid;
@@ -91,8 +83,7 @@
   color: var(--color-accent);
   font: 700 .79rem/1.4 var(--font-body);
 }
-.split-row__cta svg, .story-item__foot svg { width: .9rem; height: .9rem; flex: none; transition: transform var(--dur-short) ease; }
-:is(.split-row__link, .story-item):hover :is(.split-row__cta, .story-item__foot) svg { transform: translateX(3px); }
+.split-row__cta svg, .story-item__foot svg { width: .9rem; height: .9rem; flex: none; }
 .world-stats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -177,7 +168,6 @@
   border-radius: .9rem;
   border: 1px solid var(--color-rule);
   background: var(--paper-raised);
-  box-shadow: var(--card-shadow);
 }
 .log-list { display: grid; gap: .65rem; }
 .log-item {
@@ -188,7 +178,7 @@
 }
 .log-item--active {
   border-color: var(--amber-soft-border);
-  background: linear-gradient(135deg, var(--paper-raised), var(--amber-soft-bg));
+  background: var(--paper-raised);
 }
 .pillar__title { font: 700 1.42rem/1.25 var(--font-display); }
 .pillar__desc { margin: .25rem 0 0; color: var(--color-ink-soft); }
@@ -198,7 +188,6 @@
   border-radius: 1.05rem;
   border: 1px solid var(--color-rule);
   background: var(--paper-raised);
-  box-shadow: var(--card-shadow);
 }
 .now-card__title { font-size: clamp(1.85rem, 3.6vw, 2.55rem); }
 .log-content { display: grid; gap: .32rem; color: var(--color-ink-soft); }

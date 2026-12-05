@@ -10,9 +10,6 @@
 
   var STORAGE_KEY_PROGRESS = 'twonc-reader-progress-' + cfg.storyId;
   var STORAGE_KEY_THEME = 'twonc-reader-theme';
-  var STORAGE_KEY_FONT = 'twonc-reader-font-size';
-  var MIN_FONT = 15;
-  var MAX_FONT = 24;
 
   var root = document.documentElement;
   var progressBar = document.getElementById('readingProgressBar');
@@ -28,9 +25,6 @@
   var displayMenuWrap = document.getElementById('displayMenuWrap');
   var displayToggleBtn = document.getElementById('displayToggleBtn');
   var displayPopover = document.getElementById('displayPopover');
-  var fontDecBtn = document.getElementById('fontDecBtn');
-  var fontIncBtn = document.getElementById('fontIncBtn');
-  var fontSizeVal = document.getElementById('fontSizeVal');
   var themeButtons = Array.prototype.slice.call(document.querySelectorAll('[data-theme-opt]'));
 
   var preludeCard = document.getElementById('preludeCard');
@@ -54,7 +48,6 @@
     bookTitle: cfg.defaultTitle,
     chapters: [],
     currentIdx: 0,
-    fontSize: 18,
     theme: 'light',
     preludeExpandedByUser: null
   };
@@ -239,26 +232,10 @@
     }
   }
 
-  function applyFontSize(size, save) {
-    var clamped = Math.max(MIN_FONT, Math.min(MAX_FONT, size));
-    state.fontSize = clamped;
-    root.style.setProperty('--reader-font-size', clamped + 'px');
-    if (fontSizeVal) fontSizeVal.textContent = clamped + 'px';
-    if (fontDecBtn) fontDecBtn.disabled = clamped <= MIN_FONT;
-    if (fontIncBtn) fontIncBtn.disabled = clamped >= MAX_FONT;
-    if (save) {
-      try { localStorage.setItem(STORAGE_KEY_FONT, String(clamped)); } catch (e) {}
-    }
-    updateProgressBar();
-  }
-
   function initDisplayPrefs() {
     var savedTheme = root.getAttribute('data-reader-theme') || 'light';
     applyTheme(savedTheme, false);
-
-    var rawSize = parseInt(getComputedStyle(root).getPropertyValue('--reader-font-size'), 10);
-    if (isNaN(rawSize)) rawSize = 18;
-    applyFontSize(rawSize, false);
+    if (window.ruii9326Appearance) window.ruii9326Appearance.bindFontControls(updateProgressBar);
   }
 
   /* ================= THANH TIẾN ĐỘ ĐỌC ================= */
@@ -301,38 +278,26 @@
 
   /* ================= NGĂN KÉO MỤC LỤC ================= */
   function isDrawerOpen() {
-    return tocDrawer.classList.contains('is-open');
+    return tocDrawer.getAttribute('aria-hidden') === 'false';
   }
 
   function openDrawer() {
     drawerBackdrop.hidden = false;
-    requestAnimationFrame(function () {
-      drawerBackdrop.classList.add('is-open');
-      tocDrawer.classList.add('is-open');
-    });
     tocDrawer.setAttribute('aria-hidden', 'false');
     tocToggleBtn.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
 
     var activeItem = drawerChapterList.querySelector('.drawer-chapter-btn.is-active');
-    if (activeItem && typeof activeItem.scrollIntoView === 'function') {
-      setTimeout(function () {
-        activeItem.scrollIntoView({ block: 'center', behavior: 'smooth' });
-      }, 160);
-    }
+    if (activeItem) activeItem.scrollIntoView({ block: 'nearest' });
     if (tocCloseBtn) tocCloseBtn.focus();
   }
 
   function closeDrawer() {
     if (!isDrawerOpen()) return;
-    drawerBackdrop.classList.remove('is-open');
-    tocDrawer.classList.remove('is-open');
+    drawerBackdrop.hidden = true;
     tocDrawer.setAttribute('aria-hidden', 'true');
     tocToggleBtn.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
-    setTimeout(function () {
-      if (!isDrawerOpen()) drawerBackdrop.hidden = true;
-    }, 250);
     tocToggleBtn.focus();
   }
 
@@ -398,10 +363,6 @@
     chapterContent.innerHTML = renderBlocksToHtml(ch.blocks);
     topbarBadge.textContent = (safeIdx + 1) + '/' + total;
 
-    chapterShell.classList.remove('is-turning');
-    void chapterShell.offsetWidth;
-    chapterShell.classList.add('is-turning');
-
     prevButtons.forEach(function (btn) {
       btn.disabled = safeIdx === 0;
     });
@@ -437,7 +398,7 @@
       var topY = safeIdx === 0 && !preludeCard.classList.contains('is-collapsed')
         ? 0
         : Math.max(0, chapterShell.offsetTop - 68);
-      window.scrollTo({ top: topY, behavior: 'smooth' });
+      window.scrollTo({ top: topY });
       saveProgress(0);
     } else {
       updateProgressBar();
@@ -568,18 +529,6 @@
       applyTheme(btn.getAttribute('data-theme-opt'), true);
     });
   });
-
-  if (fontDecBtn) {
-    fontDecBtn.addEventListener('click', function () {
-      applyFontSize(state.fontSize - 1, true);
-    });
-  }
-
-  if (fontIncBtn) {
-    fontIncBtn.addEventListener('click', function () {
-      applyFontSize(state.fontSize + 1, true);
-    });
-  }
 
   if (tocToggleBtn) {
     tocToggleBtn.addEventListener('click', function () {

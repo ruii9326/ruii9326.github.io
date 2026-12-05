@@ -1,23 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<script>
-(function () {
-  try {
-    var theme = localStorage.getItem('twonc-reader-theme');
-    if (theme !== 'light' && theme !== 'sepia' && theme !== 'dark') {
-      theme = localStorage.getItem('ruii9326-theme') === 'dark' ? 'dark' : 'light';
-    }
-    var size = parseInt(localStorage.getItem('twonc-reader-font-size'), 10);
-    if (isNaN(size) || size < 15 || size > 24) size = 18;
-    document.documentElement.setAttribute('data-reader-theme', theme);
-    document.documentElement.style.setProperty('--reader-font-size', size + 'px');
-  } catch (e) {
-    document.documentElement.setAttribute('data-reader-theme', 'light');
-    document.documentElement.style.setProperty('--reader-font-size', '18px');
-  }
-})();
-</script>
+<script src="../../../script/appearance.js?v=20261205-10" data-reader></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Hành Trình Của Lyra: Dấu Chân Nơi Thời Gian Dừng Lại - The World of Nine Continents</title>
@@ -31,8 +15,8 @@
 <meta property="og:title" content="Hành Trình Của Lyra: Dấu Chân Nơi Thời Gian Dừng Lại">
 <meta property="og:description" content="Tiền truyện 18 chương thuộc Thời Đại Hải Trình trên đại lục Ecumenia - The World of Nine Continents.">
 <link rel="stylesheet" href="../../../style/fonts.css?v=20261205-4">
-<link rel="stylesheet" href="../../../tokens.css?v=20261130">
-<link rel="stylesheet" href="./reader.css?v=6">
+<link rel="stylesheet" href="../../../tokens.css?v=20261205-10">
+<link rel="stylesheet" href="./reader.css?v=8">
 </head>
 <body>
 
@@ -86,7 +70,7 @@
             <p class="display-popover__label">Cỡ chữ</p>
             <div class="font-control" role="group" aria-label="Cỡ chữ">
               <button class="reader-icon-btn" type="button" id="fontDecBtn" aria-label="Giảm cỡ chữ">A−</button>
-              <span class="font-control__val" id="fontSizeVal" aria-live="polite">18px</span>
+              <span class="font-control__val" id="fontSizeVal" aria-live="polite" aria-atomic="true">18px</span>
               <button class="reader-icon-btn" type="button" id="fontIncBtn" aria-label="Tăng cỡ chữ">A+</button>
             </div>
           </div>
@@ -218,6 +202,6 @@
     defaultTitle: 'Hành Trình Của Lyra: Dấu Chân Nơi Thời Gian Dừng Lại'
   };
 </script>
-<script src="./reader.js?v=4"></script>
+<script src="./reader.js?v=6"></script>
 </body>
 </html>

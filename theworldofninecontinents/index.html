@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<script src="../script/appearance.js?v=20261205-5"></script>
+<script src="../script/appearance.js?v=20261205-10"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ruii9326 - The World of Nine Continents</title>
 <meta name="description" content="The World of Nine Continents - tiểu thuyết giả tưởng dài kỳ của ruii9326: chín đại lục, bảy chủng tộc, mười bảy vương quốc cùng quy luật tuần hoàn của mana Tụ và mana Tán.">
@@ -20,8 +20,9 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style/fonts.css?v=20261205-4">
-<link rel="stylesheet" href="../style/site.css?v=20261205-8">
-<link rel="stylesheet" href="../style/world.css?v=20261205-8">
+<link rel="stylesheet" href="../tokens.css?v=20261205-10">
+<link rel="stylesheet" href="../style/site.css?v=20261205-10">
+<link rel="stylesheet" href="../style/world.css?v=20261205-10">
 </head>
 <body class="page-world">
 
@@ -60,6 +61,15 @@
           <button class="theme-btn" type="button" data-theme-choice="dark" aria-pressed="false">
             <span class="paper-swatch" aria-hidden="true"></span><span data-i18n data-vi="Tối" data-en="Dark">Tối</span>
           </button>
+        </div>
+      </div>
+      <div class="settings-divider" role="separator"></div>
+      <div class="settings-group">
+        <p class="settings-group-label" id="fontSizeLabel" data-i18n data-vi="Cỡ chữ" data-en="Text size">Cỡ chữ</p>
+        <div class="font-control" role="group" aria-labelledby="fontSizeLabel">
+          <button class="font-step" type="button" id="fontDecBtn" aria-label="Giảm cỡ chữ" data-aria-vi="Giảm cỡ chữ" data-aria-en="Decrease text size">A−</button>
+          <span class="font-control__val" id="fontSizeVal" aria-live="polite" aria-atomic="true">18px</span>
+          <button class="font-step" type="button" id="fontIncBtn" aria-label="Tăng cỡ chữ" data-aria-vi="Tăng cỡ chữ" data-aria-en="Increase text size">A+</button>
         </div>
       </div>
       <div class="settings-divider" role="separator"></div>
@@ -505,6 +515,6 @@
     audioBase: '../'
   };
 </script>
-<script src="../script/site.js?v=20261205-8"></script>
+<script src="../script/site.js?v=20261205-10"></script>
 </body>
 </html>

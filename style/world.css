@@ -24,7 +24,6 @@
   text-wrap: balance;
 }
 .hero-copy { margin: 0 0 .9rem; color: var(--color-ink-soft); text-align: start; }
-.hero-copy:first-of-type::first-letter { color: var(--color-accent); }
 .strip, .rank-row {
   display: flex;
   flex-wrap: wrap;
@@ -40,7 +39,6 @@
   border-radius: var(--radius-pill);
   border: 1px solid var(--color-rule);
   background: var(--paper-raised);
-  box-shadow: 0 2px 8px -5px rgb(42 26 8 / .18);
 }
 .hero-actions {
   display: flex;
@@ -70,43 +68,20 @@
 
 .prequel-wrap { width: min(100%, var(--reading-width)); margin: 0 auto 2.2rem; }
 .prequel-feature {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 1.5rem;
-  padding: clamp(1.25rem, 3vw, 1.7rem);
-  border-radius: 1.05rem;
-  border: 1px solid var(--amber-soft-border);
-  background: linear-gradient(135deg, var(--paper-raised) 0%, color-mix(in srgb, var(--amber-soft-bg) 82%, var(--paper-raised)) 100%);
-  box-shadow: inset 3px 0 0 var(--color-accent), var(--card-shadow);
-  transition: box-shadow var(--dur-short) ease, border-color var(--dur-short) ease;
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid var(--color-accent-gold-border);
 }
-.prequel-feature:hover {
-  border-color: var(--color-accent-border);
-  box-shadow: inset 3px 0 0 var(--color-accent), var(--card-shadow-hover);
+.prequel-feature__title {
+  font-size: clamp(1.65rem, 3.6vw, 2.2rem);
+  line-height: 1.15;
+  text-wrap: pretty;
 }
-.prequel-feature::before { display: none; }
-.prequel-feature__body { flex: 1 1 20rem; min-width: 0; }
-.prequel-feature__title { font-size: clamp(1.65rem, 3.6vw, 2.2rem); line-height: 1.15; text-wrap: pretty; }
-.prequel-feature__meta { margin: .35rem 0 0; color: var(--color-ink-soft); font: italic 600 1.12rem/1.35 var(--font-display); }
-.prequel-feature .book-link {
-  flex: none;
-  min-width: 8.6rem;
-  justify-content: center;
-  padding: .52rem 1.15rem;
-  border-radius: var(--radius-pill);
-  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-gold));
-  color: var(--accent-ink);
-  text-decoration: none;
-  box-shadow: 0 3px 10px -4px rgb(194 94 0 / .38);
-  transition: filter var(--dur-short) ease;
+.prequel-feature__meta {
+  margin: .35rem 0 0;
+  color: var(--color-ink-soft);
+  font: italic 600 1.12rem/1.35 var(--font-display);
 }
-.prequel-feature .book-link:hover {
-  filter: brightness(1.06);
-  text-decoration: none;
-}
+.prequel-feature .book-link { margin-block-start: .4rem; }
 
 .card-grid { display: grid; gap: 1.05rem; }
 @media (min-width: 46rem) {
@@ -119,32 +94,27 @@
   border-radius: .95rem;
   border: 1px solid var(--color-rule);
   background: var(--paper-raised);
-  box-shadow: var(--card-shadow);
 }
 .card-grid .now-card[id] { scroll-margin-top: calc(var(--nav-offset) + .6rem); }
 .card-title { margin-block-end: .4rem; font-size: clamp(1.65rem, 3vw, 2.08rem); text-wrap: pretty; }
 .card-text { margin: 0; color: var(--color-ink-soft); }
 .card-text + .card-text { margin-block-start: .55rem; }
 .facts, .term-list { padding-inline-start: 1.15rem; margin: .65rem 0 0; color: var(--color-ink-soft); }
-.facts { font-size: .9rem; }
+.facts { font-size: .9em; }
 .facts li + li, .term-list li + li { margin-block-start: .3rem; }
 .facts li::marker, .term-list li::marker { color: var(--color-accent); }
 .block-gap { margin-block-start: 1.85rem; }
 .timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: .95rem; }
 .timeline li {
   padding: 1.05rem 1.25rem;
-  position: relative;
   border-radius: .95rem;
   border: 1px solid var(--color-rule);
   border-inline-start: 3px solid var(--color-accent-gold-border);
   background: var(--paper-raised);
-  box-shadow: var(--card-shadow);
 }
-.timeline li::before { display: none; }
 .timeline li.tl-now {
   border-color: var(--amber-soft-border);
   border-inline-start-color: var(--color-accent);
-  background: linear-gradient(135deg, var(--paper-raised), var(--amber-soft-bg));
 }
 .tl-when { margin: 0 0 .18rem; color: var(--color-accent); font: 700 .74rem/1.4 var(--font-body); letter-spacing: .04em; text-transform: uppercase; }
 .tl-title { margin: 0; font: 700 1.55rem/1.18 var(--font-display); }

@@ -1,223 +1,52 @@
-/* ruii9326 · Liquid Glass
- * Kính lỏng kiểu iOS / ColorOS trên nền giấy da cũ: lớp kính mờ + bão hòa màu phía sau,
- * viền sáng gradient (sáng ở góc trên-trái và dưới-phải), ánh bóng bên trong, đổ bóng mềm.
- * Chuyển động: nhấn thì kính ép lại, thả ra thì nảy lò xo; rê chuột thì kính nhô lên.
- * KHÔNG có vệt sáng nào chạy theo con trỏ.
- *
- * display: Cormorant Garamond · body: Be Vietnam Pro · accent: rust oklch(53.9% 0.124 45) + gold
- */
-
 :root {
   color-scheme: light;
-
-  /* ---- paper / ink (giữ nguyên palette gắn với logo) ---- */
-  --color-paper:        oklch(97.4% 0.014 85);   /* #FBF6EC */
-  --color-paper-2:      oklch(94.3% 0.017 84);
-  --color-paper-edge:   oklch(88.4% 0.028 78);
-  --color-rule:         oklch(88.4% 0.028 78 / 0.6);
-  --color-ink:          oklch(25.5% 0.021 67);   /* #2A2118 */
-  --color-ink-soft:     oklch(41.2% 0.022 66);   /* #55493B */
-  --color-muted:        oklch(41.2% 0.022 66 / 0.8);
-
-  --color-accent:       oklch(53.9% 0.124 45);   /* #A8532A rust */
-  --color-accent-hex:   #A8532A;
-  --color-accent-gold:  oklch(71.4% 0.121 81);   /* #C99A3E */
-  --color-accent-soft:  oklch(82.3% 0.101 84);   /* #E4C077 */
-  --color-focus:        oklch(53.9% 0.124 45);
-  --color-accent-border:      oklch(53.9% 0.124 45 / 0.35);
-  --color-accent-gold-border: oklch(71.4% 0.121 81 / 0.5);
-  --color-icon-on-accent:     oklch(97.4% 0.014 85);
-
-  /* vòng tròn icon: mảng phẳng, không điểm sáng góc (giữ nguyên quyết định cũ) */
-  --icon-circle-bg:   linear-gradient(180deg, oklch(58% 0.126 48), oklch(51% 0.122 44));
-  --icon-circle-ring: transparent;
-
-  /* ---- nền: ánh sắc trong trẻo (nắng mai, ngọc lam, đào phấn trên nền giấy ngà) ---- */
-  --bg-base: oklch(98.2% 0.008 82);
-  --orb-a: oklch(87% 0.105 62 / 0.78);    /* hổ phách mai */
-  --orb-b: oklch(89% 0.085 28 / 0.62);    /* hồng đào phấn */
-  --orb-c: oklch(91% 0.075 185 / 0.58);   /* ngọc lam trong */
-  --orb-d: oklch(91% 0.095 85 / 0.68);    /* vàng nắng dịu */
-  --orb-ring: oklch(62% 0.095 65 / 0.24);
-
-  /* ---- kính (Liquid trong suốt như pha lê) ---- */
-  --glass-fill:        oklch(99% 0.008 85 / 0.025);
-  --glass-fill-strong: oklch(99% 0.008 85 / 0.08);   /* khối chữ dài: vẫn trong trẻo */
-  --glass-fill-lite:   oklch(99% 0.008 85 / 0.04);   /* kính lồng trong kính (không blur thêm) */
-  --glass-fill-hover:  oklch(99% 0.008 85 / 0.10);
-  --glass-tint:        oklch(49% 0.125 45 / 0.94);   /* kính nhuộm màu gỉ đồng (đủ đặc để chữ sáng đọc rõ) */
-  --glass-blur: 9px;
-  --glass-blur-sm: 5px;
-  --glass-sat: 1.9;
-  --glass-rim-hi:  oklch(100% 0 0 / 0.95);
-  --glass-rim-mid: oklch(100% 0 0 / 0.14);
-  --glass-rim-lo:  oklch(55% 0.07 65 / 0.28);
-  --glass-sheen:   oklch(100% 0 0 / 0.11);
-  --glass-shadow:  0 14px 34px -14px oklch(32% 0.06 50 / 0.30), 0 2px 8px oklch(32% 0.06 50 / 0.07);
-  --glass-shadow-hover: 0 22px 44px -14px oklch(32% 0.06 50 / 0.36), 0 3px 10px oklch(32% 0.06 50 / 0.09);
-  --glass-inner:   inset 0 1px 0 oklch(100% 0 0 / 0.78), inset 0 -1px 0 oklch(50% 0.06 60 / 0.12), inset 0 -8px 14px -10px oklch(50% 0.07 55 / 0.10);
-  --rim-o: 0.9;
-
-  /* ---- dark-mode anchors ---- */
-  --color-paper-dark:      oklch(15.8% 0.017 66);
-  --color-paper-2-dark:    oklch(19.6% 0.020 66);
-  --color-paper-edge-dark: oklch(28.9% 0.030 60);
-  --color-ink-dark:        oklch(92.9% 0.017 84);
-  --color-ink-soft-dark:   oklch(80.9% 0.023 78);
-  --color-accent-dark:     oklch(69.4% 0.114 61);
-  --color-accent-gold-dark:oklch(80.5% 0.106 78);
-  --color-accent-soft-dark:oklch(87.6% 0.084 82);
-
-  /* ---- type ---- */
-  --font-display: 'Cormorant Garamond', ui-serif, Georgia, serif;
-  --font-body:    'Be Vietnam Pro', -apple-system, ui-sans-serif, sans-serif;
-
-  --text-xs:   0.64rem;
-  --text-sm:   0.8rem;
-  --text-base: 1rem;
-  --text-md:   1.1rem;
-  --text-lg:   1.375rem;
-  --text-xl:   1.75rem;
-  --text-2xl:  2.2rem;
-  --text-3xl:  2.75rem;
-  --text-display:   clamp(2.5rem, 5.5vw + 1rem, 4.5rem);
-  --text-display-s: clamp(2rem, 4vw + 1rem, 3.3rem);
-
-  /* ---- spacing (4pt) ---- */
-  --space-3xs: 0.125rem;
-  --space-2xs: 0.25rem;
-  --space-xs:  0.5rem;
-  --space-sm:  0.75rem;
-  --space-md:  1rem;
-  --space-lg:  1.5rem;
-  --space-xl:  2.5rem;
-  --space-2xl: 4rem;
-  --space-3xl: 6rem;
-  --space-4xl: 9rem;
-
-  /* ---- chuyển động: lò xo cho kính ---- */
-  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in:     cubic-bezier(0.7, 0, 0.84, 0);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --spring:      cubic-bezier(0.34, 1.56, 0.64, 1);      /* dự phòng cho trình duyệt cũ */
-  --spring-soft: cubic-bezier(0.22, 1.2, 0.36, 1);
-  --dur-micro: 120ms;
-  --dur-short: 220ms;
-  --dur-long:  420ms;
-  --dur-spring: 750ms;
-  --dur-press: 150ms;
-
-  /* độ ép khi nhấn (thẻ lớn ép nhẹ, nút nhỏ ép sâu hơn) */
-  --press-card:  0.985;
-  --press-small: 0.93;
-  --hover-lift-card: -4px;
-
-  /* ---- misc ---- */
-  --rule-hair: 1px;
-  --radius-card: 28px;
-  --radius-md: 20px;
-  --radius-pill: 999px;
-  --page-gutter: 1.4rem;
-  --nav-offset: 2.25rem;
-
-  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --color-paper: #fbf6ea;
+  --paper-raised: #fffdf8;
+  --paper-tint: #f2e4c7;
+  --color-ink: #291f15;
+  --color-ink-soft: #5f4f3e;
+  --color-accent: #a34e00;
+  --color-accent-gold: #c98116;
+  --color-rule: #decba8;
+  --color-accent-border: #c9863b;
+  --color-accent-gold-border: #dfb364;
+  --amber-soft-bg: rgb(194 94 0 / .085);
+  --amber-soft-border: rgb(224 123 22 / .25);
+  --accent-ink: #fffaf0;
+  --reader-font-size: 18px;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-text: "Lora", Georgia, serif;
+  --font-body: "Be Vietnam Pro", system-ui, sans-serif;
 }
 
-/* lò xo thật (linear()) khi trình duyệt hỗ trợ */
-@supports (transition-timing-function: linear(0, 1)) {
-  :root {
-    --spring: linear(0, 0.018, 0.067, 0.139, 0.229, 0.329, 0.435, 0.542, 0.645, 0.743, 0.832, 0.911, 0.979, 1.036, 1.081, 1.116, 1.14, 1.155, 1.162, 1.162, 1.157, 1.147, 1.134, 1.118, 1.101, 1.084, 1.067, 1.05, 1.035, 1.021, 1.009, 0.999, 0.99, 0.984, 0.979, 0.976, 0.974, 0.973, 0.974, 0.975, 0.977, 0.979, 0.982, 0.985, 0.988, 0.99, 0.993, 0.995, 1);
-    --spring-soft: linear(0, 0.008, 0.031, 0.065, 0.108, 0.157, 0.211, 0.268, 0.326, 0.384, 0.441, 0.497, 0.551, 0.602, 0.65, 0.695, 0.737, 0.775, 0.81, 0.841, 0.869, 0.894, 0.917, 0.936, 0.953, 0.968, 0.98, 0.991, 0.999, 1.006, 1.012, 1.017, 1.02, 1.022, 1.024, 1.025, 1.025, 1.025, 1.025, 1.024, 1.023, 1.022, 1.02, 1.019, 1.017, 1.016, 1.015, 1.013, 1);
-  }
+:root:is([data-theme="sepia"], [data-reader-theme="sepia"]) {
+  --color-paper: #f1e2c5;
+  --paper-raised: #faefd9;
+  --paper-tint: #e4cfa7;
+  --color-ink: #332415;
+  --color-ink-soft: #634d37;
+  --color-accent: #9e4800;
+  --color-accent-gold: #b87a18;
+  --color-rule: #ceb78b;
+  --color-accent-border: #b87b39;
+  --color-accent-gold-border: #c8964a;
+  --amber-soft-bg: rgb(173 81 0 / .1);
+  --amber-soft-border: rgb(204 139 32 / .28);
 }
 
-html[data-theme="dark"] {
+:root:is([data-theme="dark"], [data-reader-theme="dark"]) {
   color-scheme: dark;
-
-  --color-paper:      var(--color-paper-dark);
-  --color-paper-2:    var(--color-paper-2-dark);
-  --color-paper-edge: var(--color-paper-edge-dark);
-  --color-rule:       oklch(28.9% 0.030 60 / 0.6);
-  --color-ink:        var(--color-ink-dark);
-  --color-ink-soft:   var(--color-ink-soft-dark);
-  --color-muted:      oklch(80.9% 0.023 78 / 0.8);
-
-  --color-accent:      var(--color-accent-dark);
-  --color-accent-gold: var(--color-accent-gold-dark);
-  --color-accent-soft: var(--color-accent-soft-dark);
-  --color-focus:       var(--color-accent-dark);
-  --color-accent-border:      oklch(69.4% 0.114 61 / 0.38);
-  --color-accent-gold-border: oklch(80.5% 0.106 78 / 0.38);
-
-  --color-icon-on-accent: oklch(88% 0.026 84);
-  --icon-circle-bg: linear-gradient(180deg, oklch(43% 0.086 52), oklch(37% 0.076 48));
-  --icon-circle-ring: transparent;
-
-  --bg-base: oklch(13.5% 0.016 255);
-  --orb-a: oklch(52% 0.145 55 / 0.42);    /* ánh đèn hổ phách */
-  --orb-b: oklch(42% 0.115 245 / 0.46);   /* đêm lam trong trẻo */
-  --orb-c: oklch(48% 0.11 190 / 0.34);    /* sương ngọc bích */
-  --orb-d: oklch(56% 0.125 78 / 0.36);    /* vàng đồng dịu */
-  --orb-ring: oklch(82% 0.085 78 / 0.22);
-
-  --glass-fill:        oklch(98% 0.01 85 / 0.015);
-  --glass-fill-strong: oklch(98% 0.01 85 / 0.035);
-  --glass-fill-lite:   oklch(98% 0.01 85 / 0.02);
-  --glass-fill-hover:  oklch(98% 0.01 85 / 0.055);
-  --glass-tint:        oklch(48% 0.11 62 / 0.92);
-  --glass-rim-hi:  oklch(100% 0 0 / 0.72);
-  --glass-rim-mid: oklch(100% 0 0 / 0.06);
-  --glass-rim-lo:  oklch(100% 0 0 / 0.20);
-  --glass-sheen:   oklch(100% 0 0 / 0.055);
-  --glass-shadow:  0 16px 36px -14px oklch(5% 0.01 60 / 0.65), 0 2px 8px oklch(5% 0.01 60 / 0.30);
-  --glass-shadow-hover: 0 24px 48px -14px oklch(5% 0.01 60 / 0.72), 0 3px 10px oklch(5% 0.01 60 / 0.34);
-  --glass-inner:   inset 0 1px 0 oklch(100% 0 0 / 0.24), inset 0 -1px 0 oklch(0% 0 0 / 0.28);
-  --rim-o: 0.85;
-}
-
-/* ---- chế độ Cổ điển (kính trong trẻo, giảm 70% độ mờ đục, sắc nét, tối ưu) ---- */
-html[data-glass-mode="classic"] {
-  --glass-fill:        oklch(99.2% 0.008 85 / 0.14);
-  --glass-fill-strong: oklch(99.2% 0.008 85 / 0.19);
-  --glass-fill-lite:   oklch(99.5% 0.006 85 / 0.11);
-  --glass-fill-hover:  oklch(99.5% 0.008 85 / 0.21);
-  --glass-blur: 4px;
-  --glass-blur-sm: 3px;
-  --glass-sat: 1.65;
-  --glass-rim-hi:  oklch(100% 0 0 / 0.94);
-  --glass-rim-mid: oklch(88% 0.05 80 / 0.28);
-  --glass-rim-lo:  oklch(68% 0.08 70 / 0.32);
-  --glass-sheen:   oklch(100% 0 0 / 0.30);
-  --glass-shadow:  0 10px 28px -10px oklch(32% 0.05 55 / 0.18), 0 2px 6px oklch(32% 0.05 55 / 0.06);
-  --glass-shadow-hover: 0 18px 38px -12px oklch(32% 0.06 50 / 0.24), 0 4px 12px oklch(32% 0.05 55 / 0.08);
-  --glass-inner:   inset 0 1px 0 oklch(100% 0 0 / 0.88), inset 0 -1px 0 oklch(65% 0.06 70 / 0.14), inset 0 0 0 1px oklch(100% 0 0 / 0.22);
-  --rim-o: 0.95;
-}
-html[data-glass-mode="classic"][data-theme="dark"] {
-  --glass-fill:        oklch(22% 0.022 68 / 0.15);
-  --glass-fill-strong: oklch(24% 0.024 68 / 0.21);
-  --glass-fill-lite:   oklch(26% 0.022 68 / 0.12);
-  --glass-fill-hover:  oklch(27% 0.026 68 / 0.22);
-  --glass-rim-hi:  oklch(92% 0.06 80 / 0.42);
-  --glass-rim-mid: oklch(80% 0.04 75 / 0.12);
-  --glass-rim-lo:  oklch(75% 0.05 70 / 0.20);
-  --glass-sheen:   oklch(95% 0.04 82 / 0.12);
-  --glass-shadow:  0 14px 32px -12px oklch(5% 0.01 60 / 0.55), 0 2px 8px oklch(5% 0.01 60 / 0.24);
-  --glass-shadow-hover: 0 22px 42px -12px oklch(5% 0.01 60 / 0.65), 0 4px 12px oklch(5% 0.01 60 / 0.30);
-  --glass-inner:   inset 0 1px 0 oklch(95% 0.05 82 / 0.24), inset 0 -1px 0 oklch(0% 0 0 / 0.35), inset 0 0 20px oklch(85% 0.06 80 / 0.04);
-}
-
-/* Kính Cổ điển giữ độ trong mờ đồng nhất giữa desktop và mobile (không chuyển sang nền đặc theo cài đặt transparency của Windows). */
-
-/* "giảm chuyển động": vẫn giữ phản hồi khi rê/nhấn (do chính người dùng kích hoạt)
-   nhưng bỏ nảy lò xo, ép nhẹ hơn, chuyển nhanh hơn. Chuyển động tự chạy thì tắt. */
-@media (prefers-reduced-motion: reduce) {
-  :root {
-    --spring: cubic-bezier(0.16, 1, 0.3, 1);
-    --spring-soft: cubic-bezier(0.16, 1, 0.3, 1);
-    --dur-spring: 260ms;
-    --press-card: 0.992;
-    --press-small: 0.96;
-    --hover-lift-card: -2px;
-  }
+  --color-paper: #191611;
+  --paper-raised: #231e17;
+  --paper-tint: #2d251b;
+  --color-ink: #efe3cf;
+  --color-ink-soft: #c1b096;
+  --color-accent: #f39c34;
+  --color-accent-gold: #e09124;
+  --color-rule: #463929;
+  --color-accent-border: #a66928;
+  --color-accent-gold-border: #825c28;
+  --amber-soft-bg: rgb(243 156 52 / .12);
+  --amber-soft-border: rgb(243 156 52 / .28);
+  --accent-ink: #1e1409;
 }
