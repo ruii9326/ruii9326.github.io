@@ -176,15 +176,15 @@ h1 {
 #ecumenia, #redivia, #era-voyages { scroll-margin-top: var(--nav-offset); }
 .prequel-wrap {
   max-width: 820px;
-  margin: 0 auto var(--space-xl);
+  margin: 0 auto var(--space-lg);
   padding: 0 var(--page-gutter);
 }
 .prequel-feature {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--space-md) var(--space-xl);
-  padding: clamp(1.3rem, 2.8vw, 1.75rem) clamp(1.35rem, 3.2vw, 2rem);
+  gap: var(--space-sm) var(--space-xl);
+  padding: 1.15rem clamp(1.25rem, 3vw, 1.85rem);
   background-color: var(--glass-fill-strong);
 }
 .prequel-feature:hover,
@@ -197,12 +197,15 @@ h1 {
 .prequel-feature__body {
   min-width: 0;
 }
+.prequel-feature .card-kicker {
+  margin-bottom: 0.28rem;
+}
 .prequel-feature__title {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(1.38rem, 2.2vw + 0.6rem, 1.82rem);
-  line-height: 1.15;
-  margin: 0 0 0.3rem;
+  font-size: clamp(1.32rem, 2vw + 0.55rem, 1.68rem);
+  line-height: 1.16;
+  margin: 0 0 0.25rem;
   color: var(--color-ink);
   text-wrap: balance;
 }
@@ -211,14 +214,7 @@ h1 {
   font-style: italic;
   font-size: var(--text-md);
   color: var(--color-ink-soft);
-  margin: 0 0 var(--space-xs);
-}
-.prequel-feature__desc {
-  font-size: var(--text-sm);
-  line-height: 1.62;
-  color: var(--color-ink-soft);
   margin: 0;
-  max-width: 56ch;
 }
 .prequel-cta {
   display: inline-flex;
@@ -311,7 +307,6 @@ h1 {
     <p class="hero-copy reveal" style="--i:4" data-i18n data-vi="Toàn bộ quy luật ma pháp, bản đồ địa chính trị và biên niên sử đã hoàn tất. Hiện tác phẩm đang trong giai đoạn hoàn thiện dàn nhân vật trước khi những chương truyện đầu tiên chính thức lên sóng." data-en="The laws of magic, geopolitical maps, and historical chronicles are complete. The ensemble cast is now being finalized before the first chapters are published.">Toàn bộ quy luật ma pháp, bản đồ địa chính trị và biên niên sử đã hoàn tất. Hiện tác phẩm đang trong giai đoạn hoàn thiện dàn nhân vật trước khi những chương truyện đầu tiên chính thức lên sóng.</p>
     <div class="strip reveal" style="--i:5" role="list" aria-label="Trạng thái" data-aria-vi="Trạng thái" data-aria-en="Status">
       <span class="mini-pill" role="listitem"><span class="dot dot--done" aria-hidden="true"></span><span data-i18n data-vi="Thế giới: Đã Hoàn Tất Nền Móng" data-en="World: Foundation Complete">Thế giới: Đã Hoàn Tất Nền Móng</span></span>
-      <span class="mini-pill" role="listitem"><span class="dot dot--done" aria-hidden="true"></span><span data-i18n data-vi="Tiền truyện: Đã Phát Hành" data-en="Prequel: Released">Tiền truyện: Đã Phát Hành</span></span>
       <span class="mini-pill" role="listitem"><span class="dot dot--active" aria-hidden="true"></span><span data-i18n data-vi="Nhân vật: Đang Hoàn Thiện" data-en="Cast: In Progress">Nhân vật: Đang Hoàn Thiện</span></span>
       <span class="mini-pill" role="listitem"><span class="dot dot--seed" aria-hidden="true"></span><span data-i18n data-vi="Chính văn: Chưa Đăng Tải" data-en="Chapters: Not Yet Posted">Chính văn: Chưa Đăng Tải</span></span>
     </div>
@@ -320,10 +315,9 @@ h1 {
   <div class="prequel-wrap reveal" style="--i:6">
     <article class="prequel-feature now-card" aria-labelledby="prequelTitle">
       <div class="prequel-feature__body">
-        <p class="card-kicker" data-i18n data-vi="Tiền truyện đã phát hành" data-en="Released Prequel">Tiền truyện đã phát hành</p>
+        <p class="card-kicker" data-i18n data-vi="Tiền truyện đã phát hành · 18 chương" data-en="Released Prequel · 18 chapters">Tiền truyện đã phát hành · 18 chương</p>
         <h2 class="prequel-feature__title" id="prequelTitle" data-i18n data-vi="Hành Trình Của Lyra: Dấu Chân Nơi Thời Gian Dừng Lại" data-en="The Journey of Lyra: Footsteps Where Time Stood Still">Hành Trình Của Lyra: Dấu Chân Nơi Thời Gian Dừng Lại</h2>
-        <p class="prequel-feature__meta" data-i18n data-vi="18 chương · Thời Đại Hải Trình · Vương quốc Clairmont, đại lục Ecumenia" data-en="18 chapters · Age of Great Voyages · Kingdom of Clairmont, Ecumenia">18 chương · Thời Đại Hải Trình · Vương quốc Clairmont, đại lục Ecumenia</p>
-        <p class="prequel-feature__desc" data-i18n data-vi="Theo chân cô gái mồ côi Lyra và chú cún nhỏ Pippi rời làng Oakhaven bên bìa rừng Rễ Bạc để lần theo dấu vết một cổ vật Redivia bị phong ấn." data-en="Follow orphan girl Lyra and her dog Pippi from Oakhaven village by the Silver-Root woods as they trace a sealed Redivia relic.">Theo chân cô gái mồ côi Lyra và chú cún nhỏ Pippi rời làng Oakhaven bên bìa rừng Rễ Bạc để lần theo dấu vết một cổ vật Redivia bị phong ấn.</p>
+        <p class="prequel-feature__meta" data-i18n data-vi="Thời Đại Hải Trình - Vương quốc Clairmont, đại lục Ecumenia" data-en="Age of Great Voyages - Kingdom of Clairmont, Ecumenia">Thời Đại Hải Trình - Vương quốc Clairmont, đại lục Ecumenia</p>
       </div>
       <a class="prequel-cta" href="./stories/lyra/">
         <span data-i18n data-vi="Đọc ngay" data-en="Read now">Đọc ngay</span>

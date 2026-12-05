@@ -186,7 +186,7 @@
           return '<blockquote><p>' + inner + '</p></blockquote>';
         }
         if (/^\*HẾT\*$/i.test(block.text)) {
-          return '<p class="story-the-end">— Hết —</p>';
+          return '<p class="story-the-end">- Hết -</p>';
         }
         var cls = '';
         if (!dropcapApplied) {
@@ -413,7 +413,7 @@
       setPreludeExpanded(safeIdx === 0);
     }
 
-    document.title = ch.label + ': ' + ch.title + ' — ' + cfg.defaultTitle;
+    document.title = ch.label + ': ' + ch.title + ' - ' + cfg.defaultTitle;
     syncDrawerActive();
 
     try {

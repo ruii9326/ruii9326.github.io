@@ -485,6 +485,41 @@ a.split-row__link.is-launch { transform: scale(1.025); }
   max-width: 56ch;
 }
 
+/* Tầng 1b: Tiền truyện The World of Nine Continents */
+.prequel-home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-md) var(--space-xl);
+  padding: var(--space-lg) var(--space-xl);
+}
+.prequel-home .split-row__meta {
+  font-size: var(--text-md);
+  margin-bottom: var(--space-2xs);
+}
+.prequel-home .split-row__blurb {
+  margin-bottom: 0;
+  max-width: 62ch;
+}
+.prequel-home .split-row__cta {
+  white-space: nowrap;
+}
+@media (max-width: 60rem) {
+  .prequel-home {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+  }
+}
+.log-link {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-accent-border);
+  transition: border-color var(--dur-short) var(--ease-out);
+}
+.log-link:hover, .log-link:focus-visible { border-color: var(--color-accent); }
+
 /* ================= NGƯỜI CHẤP BÚT ================= */
 .about {
   display: grid;
@@ -814,9 +849,30 @@ a.split-row__link.is-launch { transform: scale(1.025); }
                 <span class="stat-tile__num">2.550M km²</span>
                 <span class="stat-tile__label" data-i18n data-vi="Quy mô hành tinh" data-en="Planetary scale">Quy mô hành tinh</span>
               </div>
-              <p class="world-stats__note" data-i18n data-vi="Khung địa lý, lịch sử, đức tin và hệ thống ma pháp đã hoàn chỉnh." data-en="Geography, history, faiths, and magic laws are fully established.">Khung địa lý, lịch sử, đức tin và hệ thống ma pháp đã hoàn chỉnh.</p>
+              <p class="world-stats__note" data-i18n data-vi="Khung địa lý, lịch sử, đức tin, hệ thống ma pháp và tiền truyện 18 chương đã hoàn chỉnh." data-en="Geography, history, faiths, magic laws, and an 18-chapter prequel are fully complete.">Khung địa lý, lịch sử, đức tin, hệ thống ma pháp và tiền truyện 18 chương đã hoàn chỉnh.</p>
             </div>
           </div>
+        </div>
+      </a>
+
+      <!-- TẦNG 1B: Tiền truyện đã phát hành thuộc The World of Nine Continents -->
+      <a class="split-row__link" href="theworldofninecontinents/stories/lyra/">
+        <div class="split-row prequel-home">
+          <div class="split-row__body">
+            <div class="split-row__top">
+              <span class="split-row__figure" aria-hidden="true">
+                <svg class="icon-on-accent" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              </span>
+              <span class="split-row__tag tag-writing" data-i18n data-vi="Tiền truyện · 18 chương · Đọc ngay" data-en="Prequel · 18 chapters · Read now">Tiền truyện · 18 chương · Đọc ngay</span>
+            </div>
+            <h3 class="split-row__title" data-i18n data-vi="Hành Trình Của Lyra: Dấu Chân Nơi Thời Gian Dừng Lại" data-en="The Journey of Lyra: Footsteps Where Time Stood Still">Hành Trình Của Lyra: Dấu Chân Nơi Thời Gian Dừng Lại</h3>
+            <p class="split-row__meta" data-i18n data-vi="The World of Nine Continents - Thời Đại Hải Trình, đại lục Ecumenia" data-en="The World of Nine Continents - Age of Great Voyages, Ecumenia">The World of Nine Continents - Thời Đại Hải Trình, đại lục Ecumenia</p>
+            <p class="split-row__blurb" data-i18n data-vi="Tác phẩm tiền truyện đầu tiên mở màn cho thế giới: theo chân cô gái mồ côi Lyra và chú cún nhỏ Pippi rời làng Oakhaven lần theo dấu vết một cổ vật Redivia bị phong ấn." data-en="The inaugural prequel opening the universe: follow orphan girl Lyra and her dog Pippi from Oakhaven village as they trace a sealed Redivia relic.">Tác phẩm tiền truyện đầu tiên mở màn cho thế giới: theo chân cô gái mồ côi Lyra và chú cún nhỏ Pippi rời làng Oakhaven lần theo dấu vết một cổ vật Redivia bị phong ấn.</p>
+          </div>
+          <span class="split-row__cta">
+            <span data-i18n data-vi="Đọc tiền truyện" data-en="Read prequel">Đọc tiền truyện</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
         </div>
       </a>
 
@@ -939,6 +995,13 @@ a.split-row__link.is-launch { transform: scale(1.025); }
         <!-- Thêm mục mới: sao chép một .log-item, đặt lên đầu danh sách (mới nhất trước). -->
         <ul class="log-list">
           <li class="log-item log-item--active">
+            <span class="log-dot" aria-hidden="true"></span>
+            <div class="log-content">
+              <span class="log-stage" data-i18n data-vi="Mới phát hành" data-en="Newly Released">Mới phát hành</span>
+              <span class="log-text" data-i18n data-vi="Phát hành tác phẩm tiền truyện 18 chương &lt;a class=&quot;log-link&quot; href=&quot;theworldofninecontinents/stories/lyra/&quot;&gt;Hành Trình Của Lyra: Dấu Chân Nơi Thời Gian Dừng Lại&lt;/a&gt; thuộc Thời Đại Hải Trình của The World of Nine Continents." data-en="Released the 18-chapter prequel &lt;a class=&quot;log-link&quot; href=&quot;theworldofninecontinents/stories/lyra/&quot;&gt;The Journey of Lyra: Footsteps Where Time Stood Still&lt;/a&gt;, set in the Age of Great Voyages of The World of Nine Continents.">Phát hành tác phẩm tiền truyện 18 chương <a class="log-link" href="theworldofninecontinents/stories/lyra/">Hành Trình Của Lyra: Dấu Chân Nơi Thời Gian Dừng Lại</a> thuộc Thời Đại Hải Trình của The World of Nine Continents.</span>
+            </div>
+          </li>
+          <li class="log-item">
             <span class="log-dot" aria-hidden="true"></span>
             <div class="log-content">
               <span class="log-stage" data-i18n data-vi="Hiện tại" data-en="Now">Hiện tại</span>
