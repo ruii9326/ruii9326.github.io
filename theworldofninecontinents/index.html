@@ -172,6 +172,108 @@ h1 {
   box-shadow: 0 0 0 6px oklch(71.4% 0.121 81 / 0.36), 0 0 18px oklch(71.4% 0.121 81 / 0.55), inset 0 1px 0 oklch(100% 0 0 / 0.75);
 }
 
+/* ================= TIỀN TRUYỆN NỔI BẬT & LIÊN KẾT BIÊN NIÊN SỬ ================= */
+#ecumenia, #redivia, #era-voyages { scroll-margin-top: var(--nav-offset); }
+.prequel-feature {
+  max-width: 780px;
+  margin: var(--space-xl) auto 0;
+  padding: clamp(1.35rem, 3vw, 1.85rem);
+  text-align: left;
+  background-color: var(--glass-fill-strong);
+}
+.prequel-feature:hover,
+.prequel-feature.is-pressed {
+  transform: none;
+  background-color: var(--glass-fill-strong);
+  box-shadow: var(--focus-shadow), var(--focus-inner);
+  --rim-o: 1;
+}
+.prequel-feature__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-md);
+  margin-bottom: var(--space-sm);
+}
+.prequel-feature__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.45rem, 2.4vw + 0.65rem, 1.95rem);
+  line-height: 1.15;
+  margin: 0;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+.prequel-feature__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: 0 0 var(--space-md);
+}
+.prequel-feature__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--glass-rim-lo);
+}
+.prequel-feature__note {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-ink-soft);
+}
+.prequel-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.62rem 1.25rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #A8532A, #C99A3E);
+  color: #FFF9EE;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  box-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.45), 0 8px 20px -8px oklch(45% 0.12 45 / 0.5);
+  transition: transform var(--dur-spring) var(--spring), filter var(--dur-short) ease;
+}
+@media (hover: hover) {
+  .prequel-cta:hover { transform: translateY(-2px); filter: brightness(1.06); }
+  .prequel-cta:hover svg { transform: translateX(4px); }
+}
+.prequel-cta:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.prequel-cta svg { width: 16px; height: 16px; flex: none; transition: transform var(--dur-spring) var(--spring); }
+
+.tl-chronicle-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: var(--space-sm);
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-accent-gold-border);
+  background: var(--glass-fill-lite);
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  text-decoration: none;
+  transition: border-color var(--dur-short) ease, background-color var(--dur-short) ease, transform var(--dur-spring) var(--spring);
+}
+.tl-chronicle-link em { color: var(--color-accent); font-style: italic; font-weight: 600; }
+.tl-chronicle-link svg { width: 15px; height: 15px; flex: none; color: var(--color-accent); transition: transform var(--dur-spring) var(--spring); }
+@media (hover: hover) {
+  .tl-chronicle-link:hover {
+    background: var(--glass-fill-hover);
+    border-color: var(--color-accent-border);
+    transform: translateX(3px);
+  }
+  .tl-chronicle-link:hover svg { transform: translateX(3px); }
+}
+.tl-chronicle-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+
 /* ================= FOOTER ================= */
 .foot-letter { padding: var(--space-2xl) var(--page-gutter) var(--space-xl); max-width: 1180px; margin: 0 auto; display: grid; gap: var(--space-lg); text-align: center; }
 .foot-letter__close { font-family: var(--font-display); font-style: italic; font-size: var(--text-lg); line-height: 1.4; margin: 0 auto; max-width: 60ch; }
@@ -203,9 +305,32 @@ h1 {
     <p class="hero-copy reveal" style="--i:4" data-i18n data-vi="Toàn bộ quy luật ma pháp, bản đồ địa chính trị và biên niên sử đã hoàn tất. Hiện tác phẩm đang trong giai đoạn hoàn thiện dàn nhân vật trước khi những chương truyện đầu tiên chính thức lên sóng." data-en="The laws of magic, geopolitical maps, and historical chronicles are complete. The ensemble cast is now being finalized before the first chapters are published.">Toàn bộ quy luật ma pháp, bản đồ địa chính trị và biên niên sử đã hoàn tất. Hiện tác phẩm đang trong giai đoạn hoàn thiện dàn nhân vật trước khi những chương truyện đầu tiên chính thức lên sóng.</p>
     <div class="strip reveal" style="--i:5" role="list" aria-label="Trạng thái" data-aria-vi="Trạng thái" data-aria-en="Status">
       <span class="mini-pill" role="listitem"><span class="dot dot--done" aria-hidden="true"></span><span data-i18n data-vi="Thế giới: Đã Hoàn Tất Nền Móng" data-en="World: Foundation Complete">Thế giới: Đã Hoàn Tất Nền Móng</span></span>
+      <span class="mini-pill" role="listitem"><span class="dot dot--done" aria-hidden="true"></span><span data-i18n data-vi="Tiền truyện: Đã Phát Hành (18 Chương)" data-en="Prequel: Released (18 Chapters)">Tiền truyện: Đã Phát Hành (18 Chương)</span></span>
       <span class="mini-pill" role="listitem"><span class="dot dot--active" aria-hidden="true"></span><span data-i18n data-vi="Nhân vật: Đang Hoàn Thiện" data-en="Cast: In Progress">Nhân vật: Đang Hoàn Thiện</span></span>
       <span class="mini-pill" role="listitem"><span class="dot dot--seed" aria-hidden="true"></span><span data-i18n data-vi="Chính văn: Chưa Đăng Tải" data-en="Chapters: Not Yet Posted">Chính văn: Chưa Đăng Tải</span></span>
     </div>
+
+    <article class="prequel-feature now-card glass-focus reveal" style="--i:6" aria-labelledby="prequelTitle">
+      <div class="prequel-feature__head">
+        <div>
+          <p class="card-kicker" data-i18n data-vi="Tiền truyện đã phát hành · Tác phẩm đầu tiên" data-en="Released Prequel · Inaugural Work">Tiền truyện đã phát hành · Tác phẩm đầu tiên</p>
+          <h2 class="prequel-feature__title" id="prequelTitle" data-i18n data-vi="Hành Trình Của Lyra: Dấu Chân Nơi Thời Gian Dừng Lại" data-en="The Journey of Lyra: Footsteps Where Time Stood Still">Hành Trình Của Lyra: Dấu Chân Nơi Thời Gian Dừng Lại</h2>
+        </div>
+      </div>
+      <div class="prequel-feature__meta">
+        <span class="mini-pill"><span class="dot dot--done" aria-hidden="true"></span><span data-i18n data-vi="18 Chương · Hoàn Chỉnh" data-en="18 Chapters · Complete">18 Chương · Hoàn Chỉnh</span></span>
+        <span class="mini-pill" data-i18n data-vi="Thời Đại Hải Trình" data-en="Age of Great Voyages">Thời Đại Hải Trình</span>
+        <span class="mini-pill" data-i18n data-vi="Vương quốc Clairmont · Ecumenia" data-en="Kingdom of Clairmont · Ecumenia">Vương quốc Clairmont · Ecumenia</span>
+      </div>
+      <p class="card-text" data-i18n data-vi="Theo chân cô gái mồ côi Lyra và chú cún nhỏ Pippi rời ngôi làng Oakhaven bên bìa rừng Rễ Bạc để lần theo dấu vết cổ vật Redivia bị phong ấn — câu chuyện mở màn về quy luật hoàn trả của Mana Tụ, Mana Tán và những dấu chân còn lưu lại giữa dòng chảy thời gian." data-en="Follow orphan girl Lyra and her little dog Pippi as they leave Oakhaven village by the Silver-Root woods to trace a sealed Redivia relic — an opening tale of Condensed and Dispersed Mana, reciprocity, and footsteps preserved where time stood still.">Theo chân cô gái mồ côi Lyra và chú cún nhỏ Pippi rời ngôi làng Oakhaven bên bìa rừng Rễ Bạc để lần theo dấu vết cổ vật Redivia bị phong ấn — câu chuyện mở màn về quy luật hoàn trả của Mana Tụ, Mana Tán và những dấu chân còn lưu lại giữa dòng chảy thời gian.</p>
+      <div class="prequel-feature__foot">
+        <p class="prequel-feature__note" data-i18n data-vi="Trình đọc tiểu thuyết trực tiếp · Lưu tiến độ tự động" data-en="Built-in novel reader · Auto-saves reading progress">Trình đọc tiểu thuyết trực tiếp · Lưu tiến độ tự động</p>
+        <a class="prequel-cta" href="./stories/lyra/">
+          <span data-i18n data-vi="Đọc ngay" data-en="Read now">Đọc ngay</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </article>
   </section>
 
   <nav class="toc" id="toc" aria-label="Mục lục" data-aria-vi="Mục lục" data-aria-en="Contents">
@@ -282,7 +407,7 @@ h1 {
         <p class="card-text" data-i18n data-vi="Miền Linh Địa của núi cao sương phủ và những cánh rừng nguyên sinh đại ngàn, mang đậm hơi thở văn hóa Tày, Thái, Mường cùng âm hưởng truyền thuyết Con Rồng cháu Tiên. Với tiên tộc, việc gìn giữ từng tán rừng già và chăm sóc các địa mạch dưới lòng đất không chỉ là sinh kế, mà là bổn phận thiêng liêng trước Đấng Sáng Thế." data-en="A misty Hallowed Land of high peaks, terraced valleys, and primeval forests, steeped in highland folklore and the ancient myth of the Dragon and the Immortal. To the Feyfolk, tending the old-growth woods and the subterranean ley lines is not merely a livelihood, but a sacred duty before the Creator.">Miền Linh Địa của núi cao sương phủ và những cánh rừng nguyên sinh đại ngàn, mang đậm hơi thở văn hóa Tày, Thái, Mường cùng âm hưởng truyền thuyết Con Rồng cháu Tiên. Với tiên tộc, việc gìn giữ từng tán rừng già và chăm sóc các địa mạch dưới lòng đất không chỉ là sinh kế, mà là bổn phận thiêng liêng trước Đấng Sáng Thế.</p>
         <ul class="facts"><li><strong data-i18n data-vi="Vương quốc" data-en="Kingdoms">Vương quốc</strong>: <span data-i18n data-vi="Mường Vân, Mường Tùng (liên minh gắn kết)" data-en="Muong Van, Muong Tung (allied realms)">Mường Vân, Mường Tùng (liên minh gắn kết)</span></li><li><strong data-i18n data-vi="Tuổi thọ trung bình" data-en="Average lifespan">Tuổi thọ trung bình</strong>: <span data-i18n data-vi="250 năm" data-en="250 years">250 năm</span></li><li><strong data-i18n data-vi="Diện tích" data-en="Area">Diện tích</strong>: <span data-i18n data-vi="38 triệu km²" data-en="38 million km²">38 triệu km²</span></li></ul>
       </article>
-      <article class="now-card">
+      <article class="now-card" id="ecumenia">
         <p class="card-kicker" data-i18n data-vi="Nhân tộc" data-en="Humanity">Nhân tộc</p>
         <h3 class="card-title">Ecumenia</h3>
         <p class="card-text" data-i18n data-vi="Đại lục đông đúc và nhộn nhịp nhất hành tinh. Không sở hữu thể chất vượt trội hay nguồn mana thiên phú, nhân tộc bù đắp bằng sức thích nghi bền bỉ và khả năng lĩnh hội mọi trường phái ma pháp. Năm vương quốc lớn trên đại lục vừa cầm gươm đối đầu ở biên giới, vừa bắt tay giao thương, trong khi những đoàn người di cư đã mang dấu chân nhân tộc đi khắp các vùng biển." data-en="The most populous and restless continent on the planet. Lacking innate physical supremacy or specialized mana channels, Humans compensate through unmatched adaptability and the capacity to master every school of magic. Five great kingdoms clash along their borders while trading across the plains, even as human settlers spread to distant shores.">Đại lục đông đúc và nhộn nhịp nhất hành tinh. Không sở hữu thể chất vượt trội hay nguồn mana thiên phú, nhân tộc bù đắp bằng sức thích nghi bền bỉ và khả năng lĩnh hội mọi trường phái ma pháp. Năm vương quốc lớn trên đại lục vừa cầm gươm đối đầu ở biên giới, vừa bắt tay giao thương, trong khi những đoàn người di cư đã mang dấu chân nhân tộc đi khắp các vùng biển.</p>
@@ -407,7 +532,7 @@ h1 {
         <h3 class="card-title">Vocaria</h3>
         <p class="card-text" data-i18n data-vi="Triệu hồi vạn vật xuyên qua không gian bằng ngôn ngữ ma pháp và sự hình dung chuẩn xác trên ma pháp trận, hoặc gọi thẳng sinh vật đã lập khế ước mà không cần ma pháp trận. Tuy nhiên, triệu hồi một sinh vật vượt quá thực lực luôn đi kèm nguy cơ bị chính nó phản phệ." data-en="Summons objects or beings across space through the language of magic and precise visualization upon a magic circle, or calls contracted creatures directly without a magic circle. Yet summoning a beast beyond one's rank carries the deadly risk of betrayal.">Triệu hồi vạn vật xuyên qua không gian bằng ngôn ngữ ma pháp và sự hình dung chuẩn xác trên ma pháp trận, hoặc gọi thẳng sinh vật đã lập khế ước mà không cần ma pháp trận. Tuy nhiên, triệu hồi một sinh vật vượt quá thực lực luôn đi kèm nguy cơ bị chính nó phản phệ.</p>
       </article>
-      <article class="now-card now-card--span2 glass-focus">
+      <article class="now-card now-card--span2 glass-focus" id="redivia">
         <p class="card-kicker" data-i18n data-vi="Trường phái" data-en="School">Trường phái</p>
         <h3 class="card-title">Redivia</h3>
         <p class="card-text" data-i18n data-vi="Trường phái hiếm hoi và trân quý nhất thế giới: không tấn công cũng chẳng phòng ngự, mà tác động trực tiếp lên thiên nhiên để mở rộng phạm vi dẫn truyền và thúc đẩy quá trình cô đặc mana Tán trở lại thành mana Tụ. Muốn bước chân vào Redivia chỉ có hai con đường: mang huyết mạch bẩm sinh, hoặc miệt mài tu luyện suốt năm mươi năm ròng rã. Dù chỉ dừng lại ở trần cấp Đế, mỗi người theo Redivia đều là quốc bảo được các vương quốc và Giáo hội trọng vọng." data-en="The rarest and most revered school in the world: neither blade nor shield, Redivia acts upon nature itself to widen absorption reach and accelerate the condensation of Dispersed Mana back into Condensed Mana. Only two paths lead to it: innate bloodline, or fifty years of unbroken study. Though capped at Emperor rank, every Redivia practitioner is treasured by kingdoms and Church alike.">Trường phái hiếm hoi và trân quý nhất thế giới: không tấn công cũng chẳng phòng ngự, mà tác động trực tiếp lên thiên nhiên để mở rộng phạm vi dẫn truyền và thúc đẩy quá trình cô đặc mana Tán trở lại thành mana Tụ. Muốn bước chân vào Redivia chỉ có hai con đường: mang huyết mạch bẩm sinh, hoặc miệt mài tu luyện suốt năm mươi năm ròng rã. Dù chỉ dừng lại ở trần cấp Đế, mỗi người theo Redivia đều là quốc bảo được các vương quốc và Giáo hội trọng vọng.</p>
@@ -506,10 +631,14 @@ h1 {
         <h3 class="tl-title" data-i18n data-vi="Kỷ Nguyên Ngăn Cách" data-en="The Age of Isolation">Kỷ Nguyên Ngăn Cách</h3>
         <p class="tl-text" data-i18n data-vi="Ngăn cách bởi những đại dương mênh mông rộng hơn năm ngàn cây số, bảy chủng tộc lớn lên như những ốc đảo cô độc trên bảy đại lục, tự hình thành ngôn ngữ, văn hóa và tín ngưỡng riêng mà chưa từng biết đến sự tồn tại của nhau dưới cùng một vòm trời." data-en="Divided by oceans more than five thousand kilometers wide, the seven races grew in isolation upon their own continents, shaping their own tongues, cultures, and faiths without ever knowing others shared their sky.">Ngăn cách bởi những đại dương mênh mông rộng hơn năm ngàn cây số, bảy chủng tộc lớn lên như những ốc đảo cô độc trên bảy đại lục, tự hình thành ngôn ngữ, văn hóa và tín ngưỡng riêng mà chưa từng biết đến sự tồn tại của nhau dưới cùng một vòm trời.</p>
       </li>
-      <li>
+      <li id="era-voyages">
         <p class="tl-when" data-i18n data-vi="TL −700 đến −120" data-en="SC −700 to −120">TL −700 đến −120</p>
         <h3 class="tl-title" data-i18n data-vi="Thời Đại Hải Trình" data-en="The Age of Great Voyages">Thời Đại Hải Trình</h3>
         <p class="tl-text" data-i18n data-vi="Những hoa tiêu giao nhân tộc nương theo dòng hải lưu dẫn lối cho đội thuyền buồm của nhân tộc vượt biển lớn, nối liền các đại lục và mở màn cho những cuộc di cư đầu tiên. Thế nhưng biển mở cũng là lúc tai họa thức giấc: từng đàn ma thú hung hãn từ rừng già Sachamayu bắt đầu vượt đại dương, tràn vào bờ cõi Ecumenia, Đại Chiêm và Altaryn." data-en="Aquatic Merfolk navigators guided human sailing fleets along deep ocean currents, linking the continents and sparking the first migrations. Yet open seas also brought calamity: packs of fierce Mana Beasts from the jungles of Sachamayu began crossing the waters to prey upon Ecumenia, Tidecrown, and Altaryn.">Những hoa tiêu giao nhân tộc nương theo dòng hải lưu dẫn lối cho đội thuyền buồm của nhân tộc vượt biển lớn, nối liền các đại lục và mở màn cho những cuộc di cư đầu tiên. Thế nhưng biển mở cũng là lúc tai họa thức giấc: từng đàn ma thú hung hãn từ rừng già Sachamayu bắt đầu vượt đại dương, tràn vào bờ cõi Ecumenia, Đại Chiêm và Altaryn.</p>
+        <a class="tl-chronicle-link" href="./stories/lyra/">
+          <span data-i18n data-vi="Ghi chép dân gian cùng thời kỳ: &lt;em&gt;Hành Trình Của Lyra: Dấu Chân Nơi Thời Gian Dừng Lại&lt;/em&gt;" data-en="Folklore record of this era: &lt;em&gt;The Journey of Lyra: Footsteps Where Time Stood Still&lt;/em&gt;">Ghi chép dân gian cùng thời kỳ: <em>Hành Trình Của Lyra: Dấu Chân Nơi Thời Gian Dừng Lại</em></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
       </li>
       <li>
         <p class="tl-when" data-i18n data-vi="TL −120 đến −1" data-en="SC −120 to −1">TL −120 đến −1</p>
