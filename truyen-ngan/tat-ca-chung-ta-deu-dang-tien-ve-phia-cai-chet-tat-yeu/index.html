@@ -1,23 +1,8 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<script>
-(function () {
-  try {
-    var saved = localStorage.getItem('ruii9326-theme');
-    var theme = saved === 'dark' ? 'dark' : 'light';
-    var canLiquid = /Chrome\/\d+/.test(navigator.userAgent);
-    if (canLiquid) document.documentElement.classList.add('lg-can');
-    var glass = canLiquid && localStorage.getItem('ruii9326-glass') === 'liquid' ? 'liquid' : 'classic';
-    document.documentElement.setAttribute('data-theme', theme);
-    document.documentElement.setAttribute('data-glass-mode', glass);
-  } catch (e) {
-    document.documentElement.setAttribute('data-theme', 'light');
-    document.documentElement.setAttribute('data-glass-mode', 'classic');
-  }
-})();
-</script>
 <meta charset="UTF-8">
+<script src="../../script/appearance.js?v=20261205-5"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ruii9326 - Tất cả chúng ta đều đang tiến về phía cái chết tất yếu</title>
 <meta name="description" content="Truyện ngắn Tất cả chúng ta đều đang tiến về phía cái chết tất yếu của ruii9326.">
@@ -35,137 +20,133 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../../tokens.css?v=20261130">
-<link rel="stylesheet" href="../../style/site.css?v=20261201-3">
-<link rel="stylesheet" href="../../style/story.css?v=20261130">
+<link rel="stylesheet" href="../../style/fonts.css?v=20261205-4">
+<link rel="stylesheet" href="../../style/site.css?v=20261205-8">
+<link rel="stylesheet" href="../../style/story.css?v=20261205-8">
 </head>
-<body>
+<body class="page-story">
 
-<main id="main">
+<a class="skip-link" href="#main" data-i18n data-vi="Đến nội dung" data-en="Skip to content">Đến nội dung</a>
+
+<header class="mast">
+  <div class="mast-dock" id="settingsMenu">
+    <a href="#" id="backLink" class="back-link-icon" data-fallback="../../" aria-label="Quay lại" data-aria-vi="Quay lại" data-aria-en="Go back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+    </a>
+    <div class="mast-pill mast-pill--sub">
+      <p class="mast-line">
+        <a href="../../" data-i18n data-vi="Trang chủ" data-en="Home">Trang chủ</a>
+      </p>
+      <p class="mast-name" data-i18n data-vi="Truyện ngắn" data-en="Short Story">Truyện ngắn</p>
+      <div class="mast-tools" id="mastTools">
+        <button class="mast-contents" type="button" id="tocToggleBtn" aria-expanded="false" aria-controls="tocDrawer">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M3 5h14M3 10h11M3 15h8"/></svg>
+          <span data-i18n data-vi="Mục lục" data-en="Contents">Mục lục</span>
+        </button>
+        <button class="menu-toggle" type="button" id="settingsMenuToggle" aria-expanded="false" aria-controls="settingsPopover">
+          <span class="type-mark" aria-hidden="true">Aa</span><span data-i18n data-vi="Hiển thị" data-en="Display">Hiển thị</span>
+        </button>
+      </div>
+    </div>
+    <div class="settings-popover" id="settingsPopover">
+      <div class="settings-group">
+        <p class="settings-group-label" id="paperLabel" data-i18n data-vi="Chế độ nền" data-en="Page color">Chế độ nền</p>
+        <div class="theme-switcher" id="themeSwitcher" role="group" aria-labelledby="paperLabel">
+          <button class="theme-btn active" type="button" data-theme-choice="light" aria-pressed="true">
+            <span class="paper-swatch" aria-hidden="true"></span><span data-i18n data-vi="Sáng" data-en="Light">Sáng</span>
+          </button>
+          <button class="theme-btn" type="button" data-theme-choice="sepia" aria-pressed="false">
+            <span class="paper-swatch" aria-hidden="true"></span><span data-i18n data-vi="Sepia" data-en="Sepia">Sepia</span>
+          </button>
+          <button class="theme-btn" type="button" data-theme-choice="dark" aria-pressed="false">
+            <span class="paper-swatch" aria-hidden="true"></span><span data-i18n data-vi="Tối" data-en="Dark">Tối</span>
+          </button>
+        </div>
+      </div>
+      <div class="settings-divider" role="separator"></div>
+      <div class="settings-group">
+        <p class="settings-group-label" data-i18n data-vi="Ngôn ngữ" data-en="Language">Ngôn ngữ</p>
+        <div class="language-switcher" id="languageSwitcher" role="group" aria-label="Ngôn ngữ / Language">
+          <button class="lang-btn active" type="button" data-lang="vi" aria-pressed="true">VI</button>
+          <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<aside class="toc-drawer" id="tocDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div class="toc-drawer__head">
+    <div>
+      <p class="toc-drawer__eyebrow" data-i18n data-vi="Truyện ngắn - ruii9326" data-en="Short Story - ruii9326">Truyện ngắn - ruii9326</p>
+      <h2 class="toc-drawer__title" id="drawerTitle">Tất cả chúng ta đều đang tiến về phía cái chết tất yếu</h2>
+    </div>
+    <button class="drawer-close-btn" type="button" id="tocCloseBtn" aria-label="Đóng mục lục" data-aria-vi="Đóng mục lục" data-aria-en="Close contents">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <div class="toc-drawer__lore">
+    <p class="toc-drawer__section-label" data-i18n data-vi="Điều hướng nhanh" data-en="Quick Links">Điều hướng nhanh</p>
+    <div class="lore-tags--compact">
+      <a class="lore-tag" href="../../#truyenngan" data-i18n data-vi="Tất cả truyện ngắn" data-en="All Short Stories">Tất cả truyện ngắn</a>
+      <a class="lore-tag" href="../ngon-hai-dang-cuoi-cung/" data-i18n data-vi="Đọc Ngọn hải đăng cuối cùng" data-en="Read The Last Lighthouse">Đọc Ngọn hải đăng cuối cùng</a>
+    </div>
+  </div>
+
+  <div class="toc-drawer__list-wrap">
+    <p class="toc-drawer__section-label" data-i18n data-vi="15 phần truyện" data-en="15 story parts">15 phần truyện</p>
+    <ol class="drawer-chapters">
+      <li><a class="drawer-chapter-btn" href="#part-1"><span class="drawer-chapter-btn__num" aria-hidden="true">I.</span><span class="drawer-chapter-btn__name" lang="vi">Mười bảy (Việt Nam)</span></a></li>
+      <li><a class="drawer-chapter-btn" href="#part-2"><span class="drawer-chapter-btn__num" aria-hidden="true">II.</span><span class="drawer-chapter-btn__name" lang="vi">Bão cát trên quốc lộ 15 (Jordan)</span></a></li>
+      <li><a class="drawer-chapter-btn" href="#part-3"><span class="drawer-chapter-btn__num" aria-hidden="true">III.</span><span class="drawer-chapter-btn__name" lang="vi">Ván mạt chược dưới tầng hầm (Trùng Khánh, Trung Quốc)</span></a></li>
+      <li><a class="drawer-chapter-btn" href="#part-4"><span class="drawer-chapter-btn__num" aria-hidden="true">IV.</span><span class="drawer-chapter-btn__name" lang="vi">Chuyến tàu bị tuyết chặn ở Hokkaido (Nhật Bản)</span></a></li>
+      <li><a class="drawer-chapter-btn" href="#part-5"><span class="drawer-chapter-btn__num" aria-hidden="true">V.</span><span class="drawer-chapter-btn__name" lang="vi">Đám cưới đêm mất điện ở Old Delhi (Ấn Độ)</span></a></li>
+      <li><a class="drawer-chapter-btn" href="#part-6"><span class="drawer-chapter-btn__num" aria-hidden="true">VI.</span><span class="drawer-chapter-btn__name" lang="vi">Trạm gác ghi giữa rừng taiga (Nga)</span></a></li>
+      <li><a class="drawer-chapter-btn" href="#part-7"><span class="drawer-chapter-btn__num" aria-hidden="true">VII.</span><span class="drawer-chapter-btn__name" lang="vi">Hiệp thứ tư ở khu South Side (Mỹ)</span></a></li>
+      <li><a class="drawer-chapter-btn" href="#part-8"><span class="drawer-chapter-btn__num" aria-hidden="true">VIII.</span><span class="drawer-chapter-btn__name" lang="vi">Phiên hòa giải mùi bánh cháy ở Marseille (Pháp)</span></a></li>
+      <li><a class="drawer-chapter-btn" href="#part-9"><span class="drawer-chapter-btn__num" aria-hidden="true">IX.</span><span class="drawer-chapter-btn__name" lang="vi">Mâm cơm ngày thất đầu (Thành Đô, Trung Quốc)</span></a></li>
+      <li><a class="drawer-chapter-btn" href="#part-10"><span class="drawer-chapter-btn__num" aria-hidden="true">X.</span><span class="drawer-chapter-btn__name" lang="vi">Gói bưu kiện ở Thành phố Người Chết (Cairo, Ai Cập)</span></a></li>
+      <li><a class="drawer-chapter-btn" href="#part-11"><span class="drawer-chapter-btn__num" aria-hidden="true">XI.</span><span class="drawer-chapter-btn__name" lang="vi">Giá củi ở bến Manikarnika (Ấn Độ)</span></a></li>
+      <li><a class="drawer-chapter-btn" href="#part-12"><span class="drawer-chapter-btn__num" aria-hidden="true">XII.</span><span class="drawer-chapter-btn__name" lang="vi">Con tàu chết máy ngoài khơi Cornwall (Anh Quốc)</span></a></li>
+      <li><a class="drawer-chapter-btn" href="#part-13"><span class="drawer-chapter-btn__num" aria-hidden="true">XIII.</span><span class="drawer-chapter-btn__name" lang="vi">Đêm mất điện trên sân thượng Tehran (Iran)</span></a></li>
+      <li><a class="drawer-chapter-btn" href="#part-14"><span class="drawer-chapter-btn__num" aria-hidden="true">XIV.</span><span class="drawer-chapter-btn__name" lang="vi">Con mèo mù ở bảo tàng Kyoto (Nhật Bản)</span></a></li>
+      <li><a class="drawer-chapter-btn" href="#part-15"><span class="drawer-chapter-btn__num" aria-hidden="true">XV.</span><span class="drawer-chapter-btn__name" lang="vi">Ba giờ lẻ bảy (Việt Nam)</span></a></li>
+    </ol>
+  </div>
+</aside>
+
+<main id="main" tabindex="-1">
 
   <header class="story-hero">
-    <div class="reveal" style="--i:0">
+    <div>
       <p class="story-eyebrow" data-i18n data-vi="Truyện ngắn · ruii9326" data-en="Short Story · ruii9326">Truyện ngắn · ruii9326</p>
-      <h1>Tất cả chúng ta đều đang tiến về phía cái chết tất yếu</h1>
+      <h1 lang="vi">Tất cả chúng ta đều đang tiến về phía cái chết tất yếu</h1>
       <p class="story-tagline" data-i18n data-vi="Mười lăm lát cắt phận người trên cùng một chuyến hành trình không thể tránh khỏi." data-en="Fifteen human portraits along the same inevitable journey.">Mười lăm lát cắt phận người trên cùng một chuyến hành trình không thể tránh khỏi.</p>
     </div>
-    <div class="story-meta reveal" style="--i:1">
+    <div class="story-meta">
       <span class="mini-pill"><span class="dot" aria-hidden="true"></span><span data-i18n data-vi="15 phần" data-en="15 parts">15 phần</span></span>
       <span class="mini-pill"><span data-i18n data-vi="Hoàn chỉnh" data-en="Complete">Hoàn chỉnh</span></span>
     </div>
     <p class="story-lang-note" data-i18n data-vi="Tác phẩm được viết nguyên bản bằng tiếng Việt." data-en="This short story is presented in its original Vietnamese prose."></p>
-  </header>
-
-  <nav class="toc" id="toc" aria-label="Mục lục truyện" data-aria-vi="Mục lục truyện" data-aria-en="Story contents">
-    <div class="toc-card glass-focus">
-      <h2 class="toc-title" data-i18n data-vi="Mục Lục" data-en="Contents">Mục Lục</h2>
-      <span class="toc-fleuron" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1z"/></svg>
-      </span>
-      <ol class="toc-list">
-        <li>
-          <a class="toc-link" href="#part-1">
-            <span class="toc-num" aria-hidden="true">I.</span>
-            <span class="toc-label">Mười bảy (Việt Nam)</span>
-          </a>
-        </li>
-        <li>
-          <a class="toc-link" href="#part-2">
-            <span class="toc-num" aria-hidden="true">II.</span>
-            <span class="toc-label">Bão cát trên quốc lộ 15 (Jordan)</span>
-          </a>
-        </li>
-        <li>
-          <a class="toc-link" href="#part-3">
-            <span class="toc-num" aria-hidden="true">III.</span>
-            <span class="toc-label">Ván mạt chược dưới tầng hầm (Trùng Khánh, Trung Quốc)</span>
-          </a>
-        </li>
-        <li>
-          <a class="toc-link" href="#part-4">
-            <span class="toc-num" aria-hidden="true">IV.</span>
-            <span class="toc-label">Chuyến tàu bị tuyết chặn ở Hokkaido (Nhật Bản)</span>
-          </a>
-        </li>
-        <li>
-          <a class="toc-link" href="#part-5">
-            <span class="toc-num" aria-hidden="true">V.</span>
-            <span class="toc-label">Đám cưới đêm mất điện ở Old Delhi (Ấn Độ)</span>
-          </a>
-        </li>
-        <li>
-          <a class="toc-link" href="#part-6">
-            <span class="toc-num" aria-hidden="true">VI.</span>
-            <span class="toc-label">Trạm gác ghi giữa rừng taiga (Nga)</span>
-          </a>
-        </li>
-        <li>
-          <a class="toc-link" href="#part-7">
-            <span class="toc-num" aria-hidden="true">VII.</span>
-            <span class="toc-label">Hiệp thứ tư ở khu South Side (Mỹ)</span>
-          </a>
-        </li>
-        <li>
-          <a class="toc-link" href="#part-8">
-            <span class="toc-num" aria-hidden="true">VIII.</span>
-            <span class="toc-label">Phiên hòa giải mùi bánh cháy ở Marseille (Pháp)</span>
-          </a>
-        </li>
-        <li>
-          <a class="toc-link" href="#part-9">
-            <span class="toc-num" aria-hidden="true">IX.</span>
-            <span class="toc-label">Mâm cơm ngày thất đầu (Thành Đô, Trung Quốc)</span>
-          </a>
-        </li>
-        <li>
-          <a class="toc-link" href="#part-10">
-            <span class="toc-num" aria-hidden="true">X.</span>
-            <span class="toc-label">Gói bưu kiện ở Thành phố Người Chết (Cairo, Ai Cập)</span>
-          </a>
-        </li>
-        <li>
-          <a class="toc-link" href="#part-11">
-            <span class="toc-num" aria-hidden="true">XI.</span>
-            <span class="toc-label">Giá củi ở bến Manikarnika (Ấn Độ)</span>
-          </a>
-        </li>
-        <li>
-          <a class="toc-link" href="#part-12">
-            <span class="toc-num" aria-hidden="true">XII.</span>
-            <span class="toc-label">Con tàu chết máy ngoài khơi Cornwall (Anh Quốc)</span>
-          </a>
-        </li>
-        <li>
-          <a class="toc-link" href="#part-13">
-            <span class="toc-num" aria-hidden="true">XIII.</span>
-            <span class="toc-label">Đêm mất điện trên sân thượng Tehran (Iran)</span>
-          </a>
-        </li>
-        <li>
-          <a class="toc-link" href="#part-14">
-            <span class="toc-num" aria-hidden="true">XIV.</span>
-            <span class="toc-label">Con mèo mù ở bảo tàng Kyoto (Nhật Bản)</span>
-          </a>
-        </li>
-        <li>
-          <a class="toc-link" href="#part-15">
-            <span class="toc-num" aria-hidden="true">XV.</span>
-            <span class="toc-label">Ba giờ lẻ bảy (Việt Nam)</span>
-          </a>
-        </li>
-      </ol>
-      <span class="toc-colophon" aria-hidden="true"><i></i></span>
+    <div class="book-ornament" aria-hidden="true"><span></span></div>
+    <div class="story-hero__actions">
+      <a class="book-link story-start" href="#part-1"><span data-i18n data-vi="Bắt đầu đọc" data-en="Start reading">Bắt đầu đọc</span><span aria-hidden="true">↓</span></a>
+      <button class="toc-open-btn" type="button" data-toc-open aria-expanded="false" aria-controls="tocDrawer">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M3 5h14M3 10h11M3 15h8"/></svg>
+        <span data-i18n data-vi="Mục lục (15 phần)" data-en="Contents (15 parts)">Mục lục (15 phần)</span>
+      </button>
     </div>
-  </nav>
+  </header>
 
   <section class="story-body" aria-label="Nội dung truyện" data-aria-vi="Nội dung truyện" data-aria-en="Story text">
     <article class="now-card story-part" id="part-1">
       <header class="story-part__head">
         <p class="story-part__kicker"><span data-i18n data-vi="Phần I" data-en="Part I">Phần I</span></p>
-        <h2 class="story-part__title">Mười bảy (Việt Nam)</h2>
+        <h2 class="story-part__title" lang="vi">Mười bảy (Việt Nam)</h2>
       </header>
-      <div class="story-prose">
+      <div class="story-prose" lang="vi">
         <p>Chị đếm lần thứ hai, con số vẫn cứng đầu dừng lại ở mười bảy.</p>
         <p>Đứng giữa lối đi hẹp chạy dọc suốt chiều dài toa, chị giơ ngón trỏ chấm vào khoảng không trước từng ô kính chữ nhật gắn trên cánh cửa. Sau mỗi ô kính là ba chiếc giường thấp kê sát vách, đèn ngủ hắt ra thứ ánh sáng vàng vọt như màu nước chè đặc. Người nằm nghiêng co ro, người nằm ngửa há miệng thở nặng nhọc, có người trùm chăn kín mít chỉ thò một bàn chân trắng bệch ra ngoài. Chị đếm kỹ từng giường, soi cả những góc khuất sát tường. Vẫn mười bảy.</p>
         <p>Chị dùng tay trái đẩy chiếc giá đèn inox lăn thêm vài bước. Bốn bánh xe nhỏ trượt êm trên mặt sàn phẳng lì, chỉ khẽ khấc nhẹ mỗi lần đi qua một đường mạch gạch. Bóng chị đổ dài ra phía sau, loang trên nền gạch lạnh rồi gập khúc ở chân vách.</p>
@@ -215,9 +196,9 @@
     <article class="now-card story-part" id="part-2">
       <header class="story-part__head">
         <p class="story-part__kicker"><span data-i18n data-vi="Phần II" data-en="Part II">Phần II</span></p>
-        <h2 class="story-part__title">Bão cát trên quốc lộ 15 (Jordan)</h2>
+        <h2 class="story-part__title" lang="vi">Bão cát trên quốc lộ 15 (Jordan)</h2>
       </header>
-      <div class="story-prose">
+      <div class="story-prose" lang="vi">
         <p>Bầu trời phía đông sa mạc Wadi Rum chuyển sang màu vàng nghệ lúc hai giờ chiều, thứ màu báo hiệu cơn gió <em>khamsin</em> sắp nuốt trọn con đường cao tốc nối Amman xuống cảng Aqaba.</p>
         <p>Chiếc xe tải cũ hiệu Mercedes của Tariq gầm lên một tiếng chói tai rồi khựng lại giữa dải nhựa đường nóng chảy, mùi cao su cháy khét lẹt xộc vào khoang lái. Gã đập mạnh lòng bàn tay xuống vô lăng, chửi thề một câu tục tĩu bằng tiếng Ả Rập. Ở ghế phụ, thằng Rami mười bảy tuổi vừa kịp giật mình tỉnh ngủ, mặt mũi còn dính đầy mồ hôi trộn bụi cát.</p>
         <p>"Gãy trục láp rồi", Tariq gằn giọng sau khi chui từ gầm xe lên, mặt đen nhẻm dầu mỡ. "Chết tiệt thật."</p>
@@ -241,9 +222,9 @@
     <article class="now-card story-part" id="part-3">
       <header class="story-part__head">
         <p class="story-part__kicker"><span data-i18n data-vi="Phần III" data-en="Part III">Phần III</span></p>
-        <h2 class="story-part__title">Ván mạt chược dưới tầng hầm (Trùng Khánh, Trung Quốc)</h2>
+        <h2 class="story-part__title" lang="vi">Ván mạt chược dưới tầng hầm (Trùng Khánh, Trung Quốc)</h2>
       </header>
-      <div class="story-prose">
+      <div class="story-prose" lang="vi">
         <p>Căn phòng mạt chược nằm sâu dưới tầng hầm khu tập thể cũ ở Du Trung quanh năm không thấy ánh mặt trời, chỉ có mùi khói thuốc lá rẻ tiền quyện với mùi dầu ớt lẩu bò từ quán ăn tầng trên rỉ xuống qua ống thông gió.</p>
         <p>Lão Triệu năm mươi tám tuổi ngồi ở cửa Đông, cổ áo sơ mi mở bung hai khuy, tay trái kẹp điếu thuốc cháy gần tới đầu lọc, tay phải gõ lách tách viên quân bài xuống mặt bàn bọc nỉ xanh đã sờn rách. Trong túi áo ngực lão vẫn còn tờ giấy xét nghiệm ung thư gan giai đoạn cuối nhàu nhĩ mới lấy sáng nay ở bệnh viện thành phố. Bác sĩ bảo nhiều nhất là ba tháng. Lão nghe xong chỉ gật đầu, chẳng báo cho vợ cũ lẫn thằng con trai đang đi làm ở Quảng Châu, mà đi thẳng ra ngân hàng rút sạch mười hai vạn tệ tiền mặt nhét vào cái túi vải đen, rồi phi thẳng xuống sới bạc này.</p>
         <p>Ngồi đối diện lão là Mã Còi, chồng của bà chị gái mà hai mươi năm trước lão từng lừa sạch vốn liếng để mở xưởng gạch rồi phá sản. Hai mươi năm nay, Mã Còi còng lưng chạy xe ba gác nuôi vợ ốm, nhưng lạ thay gã chưa từng từ mặt thằng em vợ khốn nạn, thi thoảng cuối tuần vẫn xuống tầng hầm đánh mấy ván cỏn con giải sầu. Hai cửa còn lại là Hùng Đầu Trọc và mụ Béo chủ tiệm cắt tóc đầu ngõ.</p>
@@ -265,9 +246,9 @@
     <article class="now-card story-part" id="part-4">
       <header class="story-part__head">
         <p class="story-part__kicker"><span data-i18n data-vi="Phần IV" data-en="Part IV">Phần IV</span></p>
-        <h2 class="story-part__title">Chuyến tàu bị tuyết chặn ở Hokkaido (Nhật Bản)</h2>
+        <h2 class="story-part__title" lang="vi">Chuyến tàu bị tuyết chặn ở Hokkaido (Nhật Bản)</h2>
       </header>
-      <div class="story-prose">
+      <div class="story-prose" lang="vi">
         <p>Con tàu địa phương hai toa màu xanh bạc chạy tuyến đi mũi đất cực Bắc dừng hẳn giữa cánh đồng tuyết trắng mênh mông lúc chín giờ tối. Loa trong toa thông báo bão tuyết làm đổ cột điện phía trước, tàu phải chờ ít nhất ba tiếng để đội cứu hộ thông đường.</p>
         <p>Toa tàu gần như trống trơn. Chỉ có Kenji, hai mươi chín tuổi, mặc nguyên bộ vest đen công sở ngồi thu lu bên cửa sổ, và một bà già khoảng ngoài sáu mươi mặc chiếc áo phao màu mận chín phai màu ngồi chéo đối diện.</p>
         <p>Kenji vừa nộp đơn từ chức buổi sáng, sau khi trưởng phòng khéo léo đẩy toàn bộ lỗi sai số liệu dự án sang đầu cậu. Cậu không về căn hộ thuê chật hẹp ở Sapporo mà mua thẳng một tấm vé một chiều ra thị trấn ven biển phía Bắc, trong chiếc cặp da chỉ có một chai whisky rẻ tiền và đôi găng tay len. Cậu muốn đi bộ ra bãi đá đen ngoài bờ vịnh, uống cạn chai rượu rồi mặc kệ cơn lạnh âm mười lăm độ làm phần việc còn lại.</p>
@@ -295,9 +276,9 @@
     <article class="now-card story-part" id="part-5">
       <header class="story-part__head">
         <p class="story-part__kicker"><span data-i18n data-vi="Phần V" data-en="Part V">Phần V</span></p>
-        <h2 class="story-part__title">Đám cưới đêm mất điện ở Old Delhi (Ấn Độ)</h2>
+        <h2 class="story-part__title" lang="vi">Đám cưới đêm mất điện ở Old Delhi (Ấn Độ)</h2>
       </header>
-      <div class="story-prose">
+      <div class="story-prose" lang="vi">
         <p>Nhiệt độ ở khu phố cổ Chandni Chowk lúc chín giờ tối vẫn giữ nguyên ở mức bốn mươi độ. Con ngõ hẹp chật cứng người qua lại, dây đèn trang trí màu hồng rực giăng chằng chịt bên dưới mớ dây điện đen kịt rối như tổ quạ, mùi thịt cừu nướng gia vị <em>garam masala</em> quyện chặt với mùi mồ hôi và khói dầu diesel từ chiếc máy phát điện đặt ngoài đầu ngõ.</p>
         <p>Vikram, bốn mươi hai tuổi, mồ hôi ướt đẫm lưng chiếc áo lễ <em>kurta</em> màu kem đắt tiền, đang gào lên chửi bới tay thầu dựng rạp ngay trước cửa nhà. Cả tháng nay anh chạy vạy vay mượn khắp nơi để tổ chức một đám cưới thật rình rang cho cô em gái út, cốt để nhà thông gia giàu có ở Nam Delhi không khinh thường gia đình anh.</p>
         <p>Ngồi thu lu trên bậc thềm đá góc sân là chú Omprakash, bảy mươi tuổi, người chú ruột không vợ con sống ăn nhờ nhà anh suốt mười năm nay. Ông gầy quắt queo, miệng bỏm bẻm nhai trầu đỏ choét, trên đùi ôm cây kèn <em>shehnai</em> bằng gỗ mun nạm đồng đã xỉn màu. Ngày xưa ông là nhạc công nổi tiếng khắp vùng, nhưng từ ngày hai lá phổi hỏng nặng vì bệnh bụi phổi, ông chỉ còn là cái bóng lầm lũi bị cả nhà coi là kẻ ăn bám.</p>
@@ -316,9 +297,9 @@
     <article class="now-card story-part" id="part-6">
       <header class="story-part__head">
         <p class="story-part__kicker"><span data-i18n data-vi="Phần VI" data-en="Part VI">Phần VI</span></p>
-        <h2 class="story-part__title">Trạm gác ghi giữa rừng taiga (Nga)</h2>
+        <h2 class="story-part__title" lang="vi">Trạm gác ghi giữa rừng taiga (Nga)</h2>
       </header>
-      <div class="story-prose">
+      <div class="story-prose" lang="vi">
         <p>Âm ba mươi lăm độ. Ở ngã ba đường sắt hoang vu cách Irkutsk gần bốn trăm cây số về phía Bắc, cái lạnh không chỉ làm đông cứng hơi thở mà còn khiến những thanh ray thép phát ra tiếng rạn nứt <em>tách, tách</em> sắc lạnh trong đêm tối.</p>
         <p>Sergey, bốn mươi bảy tuổi, cựu lính công binh bị chấn thương cột sống sau một vụ nổ mìn công trường nên bị đẩy lên làm gác ghi tại trạm phụ số 14, đang ngồi gọt củ khoai tây bên bếp lò gang đỏ rực. Ngoài kia chỉ có rừng thông phủ tuyết dày ngang ngực và đường ray đơn vắt ngang bóng đêm.</p>
         <p>Cánh cửa gỗ dày bất ngờ bật tung. Gió tuyết ùa vào làm ngọn đèn dầu treo tường chao đảo dữ dội. Một gã đàn ông trẻ mặt mày đóng băng, râu ria xồm xoàm trong bộ áo bông rách tả tơi lao vào, tiện tay đóng sầm cửa lại rồi chĩa thẳng con dao rọc bao tải dính đầy gỉ sét vào cổ Sergey.</p>
@@ -343,9 +324,9 @@
     <article class="now-card story-part" id="part-7">
       <header class="story-part__head">
         <p class="story-part__kicker"><span data-i18n data-vi="Phần VII" data-en="Part VII">Phần VII</span></p>
-        <h2 class="story-part__title">Hiệp thứ tư ở khu South Side (Mỹ)</h2>
+        <h2 class="story-part__title" lang="vi">Hiệp thứ tư ở khu South Side (Mỹ)</h2>
       </header>
-      <div class="story-prose">
+      <div class="story-prose" lang="vi">
         <p>Phòng tập quyền anh của lão Frankie nằm trên tầng hai một xưởng sửa ô tô bỏ hoang ở khu South Side, Chicago, sặc mùi mồ hôi chua loét, mùi da thuộc mục nát và dầu xoa bóp cay nồng. Dưới ánh đèn tuýp cũ nhấp nháy, khoảng ba chục gã đàn ông đứng vây quanh chiếc võ đài rách bươm dây thừng, tay cầm những cọc tiền mặt nhàu nhĩ hò hét chói tai.</p>
         <p>Marcus Vance, ba mươi tám tuổi, ngồi trong góc võ đài, để mặc lão Frankie bôi lớp mỡ dày lên hai bên chân mày đã đầy sẹo. Tám năm trước, người ta từng gọi gã là "Búa Tạ" với chuỗi mười bốn trận thắng knock out liên tiếp, trước khi khớp gối trái vỡ nát và bác sĩ cảnh báo gã có dấu hiệu tổn thương não nếu còn tiếp tục ăn đấm. Bây giờ gã là một gã bảo vệ quán bar nói năng hơi lắp bắp mỗi khi mệt, và đêm nay gã nhận kèo đấu chui lấy năm nghìn đô tiền mặt với một thằng nhóc hăm hai tuổi hung hãn tên Darius.</p>
         <p>Cánh cửa sắt cuối phòng bật mở. Maya, con gái mười sáu tuổi của Marcus, xông thẳng qua đám đông đang hò hét, mặc nguyên chiếc áo khoác trường trung học, mắt đỏ hoe chạy tới bám chặt lấy dây thừng góc đài.</p>
@@ -367,9 +348,9 @@
     <article class="now-card story-part" id="part-8">
       <header class="story-part__head">
         <p class="story-part__kicker"><span data-i18n data-vi="Phần VIII" data-en="Part VIII">Phần VIII</span></p>
-        <h2 class="story-part__title">Phiên hòa giải mùi bánh cháy ở Marseille (Pháp)</h2>
+        <h2 class="story-part__title" lang="vi">Phiên hòa giải mùi bánh cháy ở Marseille (Pháp)</h2>
       </header>
-      <div class="story-prose">
+      <div class="story-prose" lang="vi">
         <p>Gió <em>mistral</em> từ Địa Trung Hải thổi lồng lộng dọc khu cảng cũ Marseille, cuốn theo mùi muối biển, mùi cá nướng và mùi bột mì cháy khét mỗi sáng từ tiệm bánh của Karim.</p>
         <p>Trong phòng xử hòa giải số 3 của tòa án dân sự địa phương, thẩm phán Moreau, một ông già hói đầu đã mệt mỏi đến tận xương tủy, đang day thái dương nhìn tập hồ sơ dày cộp trước mặt. Đứng hai bên bục là hai kẻ thù truyền kiếp của con phố Rue des Consuls: bà Colette sáu mươi tám tuổi, chủ tiệm tạp hóa khó tính nổi tiếng khắp khu phố, và Karim bốn mươi tuổi, thợ làm bánh gốc Algeria mới mở lò nướng ngay đối diện nhà bà bảy năm trước.</p>
         <p>"Tôi nhắc lại lần cuối, thưa bà Colette", thẩm phán thở dài. "Đây là đơn kiện thứ mười một của bà trong vòng năm năm qua."</p>
@@ -389,9 +370,9 @@
     <article class="now-card story-part" id="part-9">
       <header class="story-part__head">
         <p class="story-part__kicker"><span data-i18n data-vi="Phần IX" data-en="Part IX">Phần IX</span></p>
-        <h2 class="story-part__title">Mâm cơm ngày thất đầu (Thành Đô, Trung Quốc)</h2>
+        <h2 class="story-part__title" lang="vi">Mâm cơm ngày thất đầu (Thành Đô, Trung Quốc)</h2>
       </header>
-      <div class="story-prose">
+      <div class="story-prose" lang="vi">
         <p>Bảy ngày sau đám tang bà Chu, trong căn hộ tập thể cũ kỹ xây từ thập niên tám mươi ở quận Vũ Hầu, ba anh em nhà họ Chu ngồi quây quanh chiếc bàn tròn đầy ắp món ăn Tứ Xuyên đỏ rực ớt tiêu. Ngoài cửa sổ, trời Thành Đô đổ mưa dầm dề, thứ mưa lạnh thấm qua khung cửa sắt gỉ sét.</p>
         <p>Ở đầu bàn, ông Chu bảy mươi sáu tuổi ngồi lom khom trên chiếc ghế đẩu, đôi mắt mờ đục cúi xuống bát cháo trắng loãng, tai đeo chiếc máy trợ thính cũ cứ thỉnh thoảng lại rè lên một tiếng rít nhỏ. Cả ba đứa con đều mặc định từ ngày mẹ mất, bố chúng vừa lẫn vừa điếc đặc nên chẳng buồn hạ giọng.</p>
         <p>"Em nói thẳng luôn", anh cả Chu Minh đặt đôi đũa xuống đánh <em>cạch</em>, gõ ngón tay lên tờ thông báo quy hoạch giải tỏa khu tập thể đặt ngay cạnh đĩa đậu phụ cay. "Tiền đền bù căn này ít nhất cũng hai triệu rưỡi tệ. Em là con trai trưởng, trước giờ lo hương khói tổ tiên, phần em phải là một nửa. Còn lại anh hai với cô út chia nhau."</p>
@@ -411,9 +392,9 @@
     <article class="now-card story-part" id="part-10">
       <header class="story-part__head">
         <p class="story-part__kicker"><span data-i18n data-vi="Phần X" data-en="Part X">Phần X</span></p>
-        <h2 class="story-part__title">Gói bưu kiện ở Thành phố Người Chết (Cairo, Ai Cập)</h2>
+        <h2 class="story-part__title" lang="vi">Gói bưu kiện ở Thành phố Người Chết (Cairo, Ai Cập)</h2>
       </header>
-      <div class="story-prose">
+      <div class="story-prose" lang="vi">
         <p>Hoàng hôn buông xuống Cairo trong tiếng còi xe điếc tai và lớp bụi vàng quẩn quanh những cây cầu vượt bằng bê tông chật cứng ô tô.</p>
         <p>Youssef, hai mươi sáu tuổi, vừa tắt máy chiếc xe gắn máy Trung Quốc cũ kỹ bên lề cầu 6 Tháng Mười, mặt xám ngoét vì mệt và tuyệt vọng. Buổi sáng, nhà vợ sắp cưới vừa gọi điện tuyên bố hủy hôn vì hai năm đi giao hàng cậu vẫn không gom đủ tiền đặt cọc thuê một căn hộ tử tế. Bây giờ thì ông chủ kho hàng lại gọi điện chửi rủa, dọa cắt sạch tiền lương tháng này nếu cậu không giao xong gói bưu kiện cuối cùng còn sót lại trong thùng xe.</p>
         <p>Đó là một hộp giấy bọc vải thô đã ngả vàng, dán tem cũ từ tận Alexandria gửi lên, ghi địa chỉ một tòa nhà ở khu trung tâm gần quảng trường Tahrir. Khốn nỗi, lúc cậu chạy tới nơi thì tòa nhà ấy đã bị phá dỡ xây bãi đỗ xe từ mấy năm trước, còn số điện thoại người nhận đã bị khóa từ đời nào.</p>
@@ -433,9 +414,9 @@
     <article class="now-card story-part" id="part-11">
       <header class="story-part__head">
         <p class="story-part__kicker"><span data-i18n data-vi="Phần XI" data-en="Part XI">Phần XI</span></p>
-        <h2 class="story-part__title">Giá củi ở bến Manikarnika (Ấn Độ)</h2>
+        <h2 class="story-part__title" lang="vi">Giá củi ở bến Manikarnika (Ấn Độ)</h2>
       </header>
-      <div class="story-prose">
+      <div class="story-prose" lang="vi">
         <p>Bến hỏa táng Manikarnika bên bờ sông Hằng không bao giờ tắt lửa, và càng không bao giờ thơ mộng như trong mấy cuốn sách du lịch của khách phương Tây.</p>
         <p>Không khí ở đây đặc quánh mùi khói gỗ cháy, mùi bơ lỏng, mùi tro bụi nóng rực và thứ mùi khét lẹt trần trụi của thịt da hóa thành cát bụi. Bò hoang đi lang thang gặm mấy vòng hoa cúc vạn thọ héo úa vứt ngổn ngang trên bậc đá dính đầy bồ hóng. Tiếng tụng kinh hòa lẫn với tiếng mặc cả giá củi khô khốc vang lên suốt ngày đêm.</p>
         <p>Dev, mười chín tuổi, mình trần bóng nhẫy mồ hôi trộn muội than, đang vác từng khúc củi xoài nặng trịch chất lên giàn thiêu. Sinh ra trong đẳng cấp <em>Dom</em> chuyên gác lửa cho người chết, từ năm mười hai tuổi cậu đã quen nhìn xác người cháy rụi dưới chân mình. Dev căm ghét công việc này, căm ghét mùi tro bám chặt trong từng kẽ móng tay không xà phòng nào rửa sạch. Cậu đã lén giấu tiền dưới nền đất suốt hai năm để tháng sau bỏ trốn lên Bangalore học nghề sửa điện thoại.</p>
@@ -454,9 +435,9 @@
     <article class="now-card story-part" id="part-12">
       <header class="story-part__head">
         <p class="story-part__kicker"><span data-i18n data-vi="Phần XII" data-en="Part XII">Phần XII</span></p>
-        <h2 class="story-part__title">Con tàu chết máy ngoài khơi Cornwall (Anh Quốc)</h2>
+        <h2 class="story-part__title" lang="vi">Con tàu chết máy ngoài khơi Cornwall (Anh Quốc)</h2>
       </header>
-      <div class="story-prose">
+      <div class="story-prose" lang="vi">
         <p>Biển ngoài khơi Cornwall vào tháng Mười mang màu xám chì nặng nề, sóng không dựng đứng mà cuộn lên từng đợt dài lạnh buốt, sẵn sàng nhấn chìm bất cứ con tàu gỗ nhỏ nào liều lĩnh rời bến lúc trời chuyển bão.</p>
         <p>Owen, sáu mươi bốn tuổi, một tay ghì chặt bánh lái con tàu đánh cá cũ tên <em>Bà Sarah</em>, tay kia châm tẩu thuốc bất chấp gió biển tạt muối rát mặt. Hai tuần trước, bác sĩ ở Truro đã chỉ thẳng vào phim chụp động mạch chủ của ông và tuyên bố nó đã phình to như một quả bóng cao su sắp nổ: chỉ cần một cơn gắng sức mạnh hay một cú sốc nhiệt, ông sẽ chết ngay tại chỗ trước khi kịp gọi trực thăng cứu hộ.</p>
         <p>Ông giấu kết quả chụp chiếu, lén nhổ neo ra khơi lúc năm giờ sáng. Nhưng ngay khi con tàu vừa rời cầu cảng, Liam, thằng con trai ba mươi lăm tuổi đang làm luật sư tận London vừa về nhà tối qua, đã lao ra nhảy phắt lên boong tàu trong bộ áo khoác văn phòng mỏng manh.</p>
@@ -476,9 +457,9 @@
     <article class="now-card story-part" id="part-13">
       <header class="story-part__head">
         <p class="story-part__kicker"><span data-i18n data-vi="Phần XIII" data-en="Part XIII">Phần XIII</span></p>
-        <h2 class="story-part__title">Đêm mất điện trên sân thượng Tehran (Iran)</h2>
+        <h2 class="story-part__title" lang="vi">Đêm mất điện trên sân thượng Tehran (Iran)</h2>
       </header>
-      <div class="story-prose">
+      <div class="story-prose" lang="vi">
         <p>Thành phố Tehran rơi vào bóng tối lúc mười giờ tối vì sự cố cắt điện luân phiên giữa mùa thu khô lạnh. Từ sân thượng tầng năm khu chung cư cũ nằm gần chân dãy núi Alborz, hàng triệu ô cửa sổ đen ngòm trải dài tít tắp, chỉ còn vệt đèn pha ô tô loang loáng chạy dọc đường cao tốc phía dưới như một dòng sông lửa mỏng manh.</p>
         <p>Mina, hai mươi ba tuổi, sinh viên kiến trúc năm cuối, ngồi bó gối tựa lưng vào chiếc bồn nước inox lạnh ngắt. Ngồi cạnh cô là Farhad, hai mươi lăm tuổi, tay ôm cây đàn guitar thùng cũ kỹ đã cạo sạch sơn. Mùi khói thuốc lá lẫn mùi không khí khô lạnh từ sườn núi thổi xuống làm tóc Mina bay lòa xòa trước trán.</p>
         <p>Sáu giờ sáng mai, Farhad sẽ lên chuyến xe khách đi về phía biên giới Thổ Nhĩ Kỳ để rời khỏi đất nước bằng hộ chiếu vừa xin được sau hai năm chật vật. Ban nhạc ngầm của anh đã bị giải tán từ mùa xuân, và anh không thể chịu nổi cảm giác mỗi ngày mở mắt ra đều phải thu mình lại nhỏ hơn hôm qua.</p>
@@ -495,9 +476,9 @@
     <article class="now-card story-part" id="part-14">
       <header class="story-part__head">
         <p class="story-part__kicker"><span data-i18n data-vi="Phần XIV" data-en="Part XIV">Phần XIV</span></p>
-        <h2 class="story-part__title">Con mèo mù ở bảo tàng Kyoto (Nhật Bản)</h2>
+        <h2 class="story-part__title" lang="vi">Con mèo mù ở bảo tàng Kyoto (Nhật Bản)</h2>
       </header>
-      <div class="story-prose">
+      <div class="story-prose" lang="vi">
         <p>Hai giờ sáng trong khu trưng bày tượng cổ của bảo tàng tư nhân ở quận Higashiyama, Kyoto, nhiệt độ luôn được giữ cố định ở mười chín độ để bảo quản gỗ sơn mài. Không gian im ắng đến mức nghe rõ cả tiếng rè điện mờ nhạt từ hệ thống cảm biến chống trộm gắn trên trần cao.</p>
         <p>Sato, năm mươi mốt tuổi, mặc bộ đồng phục bảo vệ màu xanh đen phẳng phiu, rọi tia đèn pin nhỏ dọc theo dãy tượng gỗ thời Kamakura. Ba năm trước, sau vụ ly hôn kéo dài và khoản nợ thua lỗ chứng khoán, vợ ông đưa con trai chuyển hẳn sang Osaka cắt đứt liên lạc. Từ đó, Sato nhận ca trực đêm ở đây để khỏi phải đối diện với ánh nắng ban ngày và những câu hỏi xã giao. Ông mắc chứng mất ngủ kinh niên, sống đều đặn, chính xác và vô hồn chẳng khác gì một pho tượng gỗ biết đi tuần.</p>
         <p>Khi tia đèn pin quét ngang qua bệ đá của pho tượng Địa Tạng gỗ cổ nhất phòng, một tiếng động khẽ vang lên. Ngay sát góc tối chân bệ, một con mèo mướp gầy nhom, bộ lông ướt sũng nước mưa và mất hẳn một bên mắt trái đang cuộn tròn run rẩy. Chắc nó đã chui qua khe cửa thông gió bị hở ngoài vườn sỏi để tránh cơn mưa băng đang trút xuống Kyoto.</p>
@@ -512,9 +493,9 @@
     <article class="now-card story-part" id="part-15">
       <header class="story-part__head">
         <p class="story-part__kicker"><span data-i18n data-vi="Phần XV" data-en="Part XV">Phần XV</span></p>
-        <h2 class="story-part__title">Ba giờ lẻ bảy (Việt Nam)</h2>
+        <h2 class="story-part__title" lang="vi">Ba giờ lẻ bảy (Việt Nam)</h2>
       </header>
-      <div class="story-prose">
+      <div class="story-prose" lang="vi">
         <p>Đồng hồ treo tường phía trên bàn trực y tá chỉ ba giờ lẻ năm phút thì cơn ho khan từ cuối dãy hành lang dứt hẳn, trả lại cái im lặng đặc quánh của giờ giao canh trước sáng.</p>
         <p>Giờ này là giờ nặng nhất trên tàu, chị Diệp vẫn nghĩ thế. Khách ngủ say thì ít mà trằn trọc trở mình thì nhiều; mùi nước lau sàn loãng bớt nhưng mùi mồ hôi lạnh, mùi dầu gió và mùi vải ẩm lại đọng dày hơn dưới chân vách. Quá nửa đêm chị không tài nào chợp mắt nổi. Lúc đẩy giá đèn đi ngang qua khoang bốn, thấy ánh sáng xanh nhạt từ màn hình máy tính bảng hắt qua khe cửa kính hẹp lên gò má gầy hốc hác của Quân, chị đứng tần ngần vài giây rồi lại đẩy xe đi thẳng tới cuối dãy. Sườn ngực trái cứ trở trời mưa là nhói âm ỉ như có ai châm kim, khiến chị phải ôm chặt chiếc hộp bánh quy thiếc trước ngực mới thấy đỡ trống trải.</p>
         <p>Bên ô cửa sổ cuối hành lang, chị kéo nhẹ chốt nhôm, đẩy cánh kính hé ra chừng hai đốt ngón tay cho bớt ngộp. Luồng gió đêm từ ngoài luồn qua khe hẹp phả thẳng vào mặt chị: lạnh buốt, nồng mùi bùn ướt, mùi cỏ dại mọc ven tường rào và thoang thoảng vị khói than ẩm. Trên bậu cửa xi măng, cốc nước lọc ai bỏ quên còn quá nửa, mặt nước phẳng lì soi mờ mờ bóng đèn tuýp xanh xao trên trần.</p>
@@ -585,7 +566,7 @@
   <aside class="story-next" aria-label="Đọc tiếp" data-aria-vi="Đọc tiếp" data-aria-en="Read next">
     <p class="story-next__label" data-i18n data-vi="Đọc tiếp truyện ngắn khác" data-en="Read another short story">Đọc tiếp truyện ngắn khác</p>
     <a class="split-row__link" href="../ngon-hai-dang-cuoi-cung/">
-      <div class="split-row glass-focus">
+      <div class="split-row">
         <div class="split-row__body">
           <h3 class="split-row__title" data-i18n data-vi="Ngọn hải đăng cuối cùng" data-en="The Last Lighthouse">Ngọn hải đăng cuối cùng</h3>
           <p class="split-row__blurb" data-i18n data-vi="Gần nửa thế kỷ ông Tư leo bốn mươi hai bậc thang đá ong thắp đèn ở Mũi Đá Dựng, cho đến ngày cơn bão số Chín ập xuống." data-en="For nearly half a century, Old Tu has climbed forty-two laterite steps to light Mũi Đá Dựng, until Typhoon Nine strikes.">Gần nửa thế kỷ ông Tư leo bốn mươi hai bậc thang đá ong thắp đèn ở Mũi Đá Dựng, cho đến ngày cơn bão số Chín ập xuống.</p>
@@ -625,65 +606,6 @@
 
 </main>
 
-<div class="mast">
-  <div class="mast-dock" id="settingsMenu">
-    <a href="#" id="backLink" class="back-link-icon" data-fallback="../../" aria-label="Quay lại" data-aria-vi="Quay lại" data-aria-en="Go back">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
-    </a>
-    <div class="mast-pill mast-pill--sub">
-      <p class="mast-line">
-        <a href="../../" data-i18n data-vi="← Về Trang Chủ ruii9326" data-en="← Back to ruii9326 Home">← Về Trang Chủ ruii9326</a>
-      </p>
-      <p class="mast-name" data-i18n data-vi="Truyện ngắn" data-en="Short Story">Truyện ngắn</p>
-      <span class="mast-sep" aria-hidden="true"></span>
-      <button class="menu-toggle" type="button" id="settingsMenuToggle" aria-haspopup="true" aria-expanded="false" aria-controls="settingsPopover" aria-label="Cài đặt" data-aria-vi="Cài đặt" data-aria-en="Settings">
-        <span class="menu-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
-      </button>
-    </div>
-    <div class="settings-popover" id="settingsPopover" role="menu">
-      <div class="settings-group">
-        <p class="settings-group-label" data-i18n data-vi="Ngôn ngữ" data-en="Language">Ngôn ngữ</p>
-        <div class="language-switcher" id="languageSwitcher" role="group" aria-label="Ngôn ngữ / Language">
-          <button class="lang-btn active" type="button" data-lang="vi" aria-pressed="true">VI</button>
-          <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
-        </div>
-      </div>
-      <div class="settings-divider" role="separator"></div>
-      <div class="settings-group">
-        <p class="settings-group-label" data-i18n data-vi="Giao diện" data-en="Theme">Giao diện</p>
-        <div class="theme-switcher" id="themeSwitcher" role="group" aria-label="Giao diện sáng / tối" data-aria-vi="Giao diện sáng / tối" data-aria-en="Light / dark theme">
-          <button class="theme-btn active" type="button" data-theme-choice="light" aria-pressed="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-            <span data-i18n data-vi="Sáng" data-en="Light">Sáng</span>
-          </button>
-          <button class="theme-btn" type="button" data-theme-choice="dark" aria-pressed="false">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
-            <span data-i18n data-vi="Tối" data-en="Dark">Tối</span>
-          </button>
-        </div>
-      </div>
-      <div class="settings-divider glass-opt" role="separator"></div>
-      <div class="settings-group glass-opt">
-        <p class="settings-group-label" data-i18n data-vi="Hiệu ứng kính" data-en="Glass effect">Hiệu ứng kính</p>
-        <div class="glass-switcher classic" id="glassSwitcher" role="group" aria-label="Hiệu ứng kính" data-aria-vi="Hiệu ứng kính" data-aria-en="Glass effect">
-          <span class="lg-thumb" aria-hidden="true"></span>
-          <button class="glass-btn" type="button" data-glass-choice="liquid" aria-pressed="false">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5s6 6.2 6 10.5a6 6 0 0 1-12 0C6 8.7 12 2.5 12 2.5Z"/></svg>
-            <span data-i18n data-vi="Liquid" data-en="Liquid">Liquid</span>
-          </button>
-          <button class="glass-btn active" type="button" data-glass-choice="classic" aria-pressed="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/></svg>
-            <span data-i18n data-vi="Cổ điển" data-en="Classic">Cổ điển</span>
-          </button>
-        </div>
-      </div>
-    </div>
-    <button class="to-top" id="toTop" type="button" aria-label="Về mục lục" data-aria-vi="Về mục lục" data-aria-en="Back to contents">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
-    </button>
-  </div>
-</div>
-
 <script>
   window.RUII9326_PAGE = {
     titleVi: 'ruii9326 - Tất cả chúng ta đều đang tiến về phía cái chết tất yếu',
@@ -694,6 +616,6 @@
     audioBase: '../../'
   };
 </script>
-<script src="../../script/site.js?v=20261201-4"></script>
+<script src="../../script/site.js?v=20261205-8"></script>
 </body>
 </html>

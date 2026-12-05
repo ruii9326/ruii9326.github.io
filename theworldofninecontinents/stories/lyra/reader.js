@@ -480,6 +480,54 @@
     retryBtn.hidden = false;
   }
 
+  function applyLoadedMarkdown(text) {
+    var parsed = parseMarkdownStory(text);
+    if (!parsed.chapters.length) {
+      throw new Error('Không tìm thấy tiêu đề chương (## Chương ...) trong tệp Markdown.');
+    }
+
+    state.bookTitle = parsed.bookTitle;
+    state.chapters = parsed.chapters;
+
+    if (storyBookTitle && parsed.bookTitle) {
+      storyBookTitle.textContent = formatBookTitle(parsed.bookTitle);
+    }
+    if (drawerTitleEl && parsed.bookTitle) {
+      drawerTitleEl.textContent = formatBookTitle(parsed.bookTitle).split(':')[0];
+    }
+
+    buildDrawerList();
+
+    var initPos = resolveInitialPosition(parsed.chapters.length);
+    goToChapter(initPos.idx, {
+      restoreRatio: initPos.restoreRatio,
+      skipSave: false
+    });
+  }
+
+  function loadOfflineFallback() {
+    return new Promise(function (resolve, reject) {
+      if (typeof window.__LYRA_MD__ === 'string' && window.__LYRA_MD__.length) {
+        resolve(window.__LYRA_MD__);
+        return;
+      }
+      var s = document.createElement('script');
+      s.src = './lyra-offline.js';
+      s.async = true;
+      s.onload = function () {
+        if (typeof window.__LYRA_MD__ === 'string' && window.__LYRA_MD__.length) {
+          resolve(window.__LYRA_MD__);
+        } else {
+          reject(new Error('Bản dự phòng cục bộ không hợp lệ.'));
+        }
+      };
+      s.onerror = function () {
+        reject(new Error('Không thể tải tệp dự phòng cục bộ.'));
+      };
+      document.head.appendChild(s);
+    });
+  }
+
   function loadStory() {
     readerStatus.hidden = false;
     chapterShell.hidden = true;
@@ -492,35 +540,16 @@
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.text();
       })
-      .then(function (text) {
-        var parsed = parseMarkdownStory(text);
-        if (!parsed.chapters.length) {
-          throw new Error('Không tìm thấy tiêu đề chương (## Chương ...) trong tệp Markdown.');
-        }
-
-        state.bookTitle = parsed.bookTitle;
-        state.chapters = parsed.chapters;
-
-        if (storyBookTitle && parsed.bookTitle) {
-          storyBookTitle.textContent = formatBookTitle(parsed.bookTitle);
-        }
-        if (drawerTitleEl && parsed.bookTitle) {
-          drawerTitleEl.textContent = formatBookTitle(parsed.bookTitle).split(':')[0];
-        }
-
-        buildDrawerList();
-
-        var initPos = resolveInitialPosition(parsed.chapters.length);
-        goToChapter(initPos.idx, {
-          restoreRatio: initPos.restoreRatio,
-          skipSave: false
-        });
-      })
+      .then(applyLoadedMarkdown)
       .catch(function (err) {
-        var isFileProto = window.location.protocol === 'file:';
-        var msg = isFileProto
-          ? 'Trình duyệt chặn tải file cục bộ qua giao thức file://. Hãy mở trang qua GitHub Pages hoặc một máy chủ HTTP cục bộ (ví dụ python -m http.server).'
-          : 'Đã xảy ra lỗi khi đọc tệp Markdown (' + (err && err.message ? err.message : 'không xác định') + ').';
+        if (window.location.protocol === 'file:') {
+          return loadOfflineFallback()
+            .then(applyLoadedMarkdown)
+            .catch(function () {
+              showLoadError('Trình duyệt chặn tải file cục bộ qua giao thức file://. Hãy mở trang qua GitHub Pages hoặc một máy chủ HTTP cục bộ.');
+            });
+        }
+        var msg = 'Đã xảy ra lỗi khi đọc tệp Markdown (' + (err && err.message ? err.message : 'không xác định') + ').';
         showLoadError(msg);
       });
   }

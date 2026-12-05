@@ -1,23 +1,8 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<script>
-(function () {
-  try {
-    var saved = localStorage.getItem('ruii9326-theme');
-    var theme = saved === 'dark' ? 'dark' : 'light';
-    var canLiquid = /Chrome\/\d+/.test(navigator.userAgent);
-    if (canLiquid) document.documentElement.classList.add('lg-can');
-    var glass = canLiquid && localStorage.getItem('ruii9326-glass') === 'liquid' ? 'liquid' : 'classic';
-    document.documentElement.setAttribute('data-theme', theme);
-    document.documentElement.setAttribute('data-glass-mode', glass);
-  } catch (e) {
-    document.documentElement.setAttribute('data-theme', 'light');
-    document.documentElement.setAttribute('data-glass-mode', 'classic');
-  }
-})();
-</script>
 <meta charset="UTF-8">
+<script src="../script/appearance.js?v=20261205-5"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ruii9326 - The World of Nine Continents</title>
 <meta name="description" content="The World of Nine Continents - tiểu thuyết giả tưởng dài kỳ của ruii9326: chín đại lục, bảy chủng tộc, mười bảy vương quốc cùng quy luật tuần hoàn của mana Tụ và mana Tán.">
@@ -34,351 +19,168 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../tokens.css?v=20261130">
-<link rel="stylesheet" href="../style/site.css?v=20261201-3">
-<style>
-html, body { overflow-x: clip; }
-main { display: block; position: relative; }
-
-/* ================= HERO ================= */
-.hero {
-  max-width: 880px;
-  margin: 0 auto;
-  padding: var(--space-2xl) var(--page-gutter) var(--space-xl);
-  text-align: center;
-}
-.eyebrow {
-  font-size: var(--text-xs);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.24em;
-  color: var(--color-accent);
-  margin: 0 0 var(--space-sm);
-}
-h1 {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: var(--text-display);
-  line-height: 1.05;
-  margin: 0 0 var(--space-xs);
-  overflow-wrap: anywhere;
-  min-width: 0;
-  text-wrap: balance;
-}
-.tagline { font-family: var(--font-display); font-size: var(--text-lg); color: var(--color-ink-soft); margin: 0 0 var(--space-lg); }
-.hero-copy { font-size: var(--text-base); line-height: 1.7; color: var(--color-ink-soft); max-width: 62ch; margin: 0 auto var(--space-md); text-wrap: pretty; }
-.strip { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-xs); margin: var(--space-lg) 0 0; }
-.mini-pill .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
-.dot--done { background: var(--color-accent); }
-.dot--active { background: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-border); }
-.dot--seed { background: transparent; border: 1.5px solid var(--color-accent-gold); }
-
-/* ================= SECTIONS ================= */
-.section {
-  padding: var(--space-2xl) var(--page-gutter);
-  max-width: 1180px;
-  margin: 0 auto;
-  scroll-margin-top: var(--nav-offset);
-}
-.section-head { max-width: 62ch; margin: 0 0 var(--space-xl); }
-.section-head h2 {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: var(--text-display-s);
-  line-height: 1.08;
-  margin: 0 0 var(--space-sm);
-  overflow-wrap: anywhere;
-  min-width: 0;
-  text-wrap: balance;
-}
-.section-head p { font-size: var(--text-base); line-height: 1.7; color: var(--color-ink-soft); margin: 0 0 var(--space-sm); text-wrap: pretty; }
-.section-head p:last-child { margin-bottom: 0; }
-
-/* ================= THẺ KÍNH ================= */
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-  gap: var(--space-lg);
-  align-items: stretch;
-}
-.card-grid .now-card:hover,
-.card-grid .now-card.is-pressed {
-  transform: none;
-  background-color: var(--glass-fill);
-  box-shadow: var(--glass-shadow), var(--glass-inner);
-  --rim-o: 0.9;
-}
-.card-grid .now-card.glass-focus:hover,
-.card-grid .now-card.glass-focus.is-pressed {
-  transform: none;
-  background-color: var(--glass-fill);
-  box-shadow: var(--focus-shadow), var(--focus-inner);
-  --rim-o: 1;
-}
-.now-card--full { grid-column: 1 / -1; }
-@media (min-width: 64rem) { .now-card--span2 { grid-column: span 2; } }
-.card-kicker { font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; color: var(--color-accent); margin: 0 0 var(--space-xs); }
-.card-title { font-family: var(--font-display); font-weight: 600; font-size: var(--text-xl); line-height: 1.15; margin: 0 0 var(--space-sm); overflow-wrap: anywhere; min-width: 0; }
-.card-text { font-size: var(--text-base); line-height: 1.62; color: var(--color-ink-soft); margin: 0 0 var(--space-md); }
-.card-text:last-child { margin-bottom: 0; }
-.facts {
-  list-style: none;
-  margin: var(--space-md) 0 0;
-  padding: var(--space-sm) 0 0;
-  border-top: 1px solid var(--glass-rim-lo);
-  display: grid;
-  gap: var(--space-2xs);
-  font-size: var(--text-sm);
-  line-height: 1.55;
-  color: var(--color-ink-soft);
-}
-.facts strong { color: var(--color-ink); font-weight: 600; }
-.term-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-sm); font-size: var(--text-base); line-height: 1.6; color: var(--color-ink-soft); }
-.term-list strong { color: var(--color-ink); font-weight: 600; }
-.block-gap { margin-top: var(--space-lg); }
-.rank-row { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin: var(--space-sm) 0 var(--space-md); padding: 0; list-style: none; }
-
-/* ================= MỤC LỤC & CẤP BẬC: neo cuộn ================= */
-#ranks { scroll-margin-top: var(--nav-offset); }
-
-/* ================= TIMELINE ================= */
-.timeline {
-  list-style: none;
-  margin: 0;
-  padding: 0 0 0 var(--space-lg);
-  border-left: 2px solid var(--color-accent-gold-border);
-  display: grid;
-  gap: var(--space-lg);
-  max-width: 70ch;
-}
-.timeline li { position: relative; }
-.timeline li::before {
-  content: "";
-  position: absolute;
-  left: calc(-1 * var(--space-lg) - 7px);
-  top: 0.45rem;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--color-accent-gold);
-  box-shadow: 0 0 0 4px oklch(71.4% 0.121 81 / 0.25), inset 0 1px 0 oklch(100% 0 0 / 0.6);
-}
-.tl-when { font-size: var(--text-sm); font-weight: 700; letter-spacing: 0.06em; color: var(--color-accent); margin: 0 0 var(--space-3xs); }
-.tl-title { font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); line-height: 1.2; margin: 0 0 var(--space-2xs); }
-.tl-text { font-size: var(--text-base); line-height: 1.62; color: var(--color-ink-soft); margin: 0; }
-.timeline li.tl-now::before {
-  background: var(--color-accent);
-  box-shadow: 0 0 0 6px oklch(71.4% 0.121 81 / 0.36), 0 0 18px oklch(71.4% 0.121 81 / 0.55), inset 0 1px 0 oklch(100% 0 0 / 0.75);
-}
-
-/* ================= TIỀN TRUYỆN NỔI BẬT & LIÊN KẾT BIÊN NIÊN SỬ ================= */
-#ecumenia, #redivia, #era-voyages { scroll-margin-top: var(--nav-offset); }
-.prequel-wrap {
-  max-width: 820px;
-  margin: 0 auto var(--space-lg);
-  padding: 0 var(--page-gutter);
-}
-.prequel-feature {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--space-sm) var(--space-xl);
-  padding: 1.15rem clamp(1.25rem, 3vw, 1.85rem);
-  background-color: var(--glass-fill-strong);
-}
-.prequel-feature:hover,
-.prequel-feature.is-pressed {
-  transform: none;
-  background-color: var(--glass-fill-strong);
-  box-shadow: var(--glass-shadow), var(--glass-inner);
-  --rim-o: 0.9;
-}
-.prequel-feature__body {
-  min-width: 0;
-}
-.prequel-feature .card-kicker {
-  margin-bottom: 0.28rem;
-}
-.prequel-feature__title {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(1.32rem, 2vw + 0.55rem, 1.68rem);
-  line-height: 1.16;
-  margin: 0 0 0.25rem;
-  color: var(--color-ink);
-  text-wrap: balance;
-}
-.prequel-feature__meta {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: var(--text-md);
-  color: var(--color-ink-soft);
-  margin: 0;
-}
-.prequel-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  padding: 0.68rem 1.35rem;
-  border-radius: var(--radius-pill);
-  background: linear-gradient(135deg, #A8532A, #C99A3E);
-  color: #FFF9EE;
-  font-size: var(--text-sm);
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  text-decoration: none;
-  white-space: nowrap;
-  box-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.45), 0 8px 20px -8px oklch(45% 0.12 45 / 0.5);
-  transition: transform var(--dur-spring) var(--spring), filter var(--dur-short) ease;
-}
-@media (hover: hover) {
-  .prequel-cta:hover { transform: translateY(-2px); filter: brightness(1.06); }
-  .prequel-cta:hover svg { transform: translateX(4px); }
-}
-.prequel-cta:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
-.prequel-cta svg { width: 16px; height: 16px; flex: none; transition: transform var(--dur-spring) var(--spring); }
-@media (max-width: 44rem) {
-  .prequel-feature {
-    grid-template-columns: 1fr;
-    gap: var(--space-md);
-  }
-  .prequel-cta {
-    justify-self: start;
-  }
-}
-
-.tl-chronicle-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin-top: var(--space-sm);
-  padding: 0.48rem 0.88rem;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--color-accent-gold-border);
-  background: var(--glass-fill-lite);
-  color: var(--color-ink);
-  font-size: var(--text-sm);
-  line-height: 1.45;
-  text-decoration: none;
-  transition: border-color var(--dur-short) ease, background-color var(--dur-short) ease, transform var(--dur-spring) var(--spring);
-}
-.tl-chronicle-link em { color: var(--color-accent); font-style: italic; font-weight: 600; }
-.tl-chronicle-link svg { width: 15px; height: 15px; flex: none; color: var(--color-accent); transition: transform var(--dur-spring) var(--spring); }
-@media (hover: hover) {
-  .tl-chronicle-link:hover {
-    background: var(--glass-fill-hover);
-    border-color: var(--color-accent-border);
-    transform: translateX(3px);
-  }
-  .tl-chronicle-link:hover svg { transform: translateX(3px); }
-}
-.tl-chronicle-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
-
-/* ================= FOOTER ================= */
-.foot-letter { padding: var(--space-2xl) var(--page-gutter) var(--space-xl); max-width: 1180px; margin: 0 auto; display: grid; gap: var(--space-lg); text-align: center; }
-.foot-letter__close { font-family: var(--font-display); font-style: italic; font-size: var(--text-lg); line-height: 1.4; margin: 0 auto; max-width: 60ch; }
-.foot-letter__sign { font-style: normal; font-weight: 600; }
-.foot-letter__row { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-md); align-items: center; font-size: var(--text-sm); }
-.foot-letter__row a { text-decoration: none; color: var(--color-ink-soft); display: flex; align-items: center; gap: var(--space-2xs); transition: color var(--dur-short) var(--ease-out), transform var(--dur-spring) var(--spring); }
-@media (hover: hover) { .foot-letter__row a:hover { color: var(--color-accent); transform: translateY(-3px) scale(1.12); } }
-.foot-letter__row a:focus-visible { color: var(--color-accent); outline: 2px solid var(--color-focus); outline-offset: 3px; border-radius: 4px; }
-.foot-letter__row svg { width: 16px; height: 16px; }
-.foot-letter__row .sep { color: var(--glass-rim-lo); }
-.foot-letter__copyright { text-align: center; font-size: var(--text-xs); line-height: 1.5; color: var(--color-ink-soft); opacity: 0.75; }
-
-@media (max-width: 30rem) {
-  .section { padding: var(--space-xl) var(--page-gutter); }
-  .hero { padding-top: var(--space-xl); }
-}
-</style>
+<link rel="stylesheet" href="../style/fonts.css?v=20261205-4">
+<link rel="stylesheet" href="../style/site.css?v=20261205-8">
+<link rel="stylesheet" href="../style/world.css?v=20261205-8">
 </head>
-<body>
+<body class="page-world">
 
+<a class="skip-link" href="#main" data-i18n data-vi="Đến nội dung" data-en="Skip to content">Đến nội dung</a>
 
-<main id="main">
+<header class="mast">
+  <div class="mast-dock" id="settingsMenu">
+    <a href="#" id="backLink" class="back-link-icon" data-fallback="../" aria-label="Quay lại" data-aria-vi="Quay lại" data-aria-en="Go back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+    </a>
+    <div class="mast-pill mast-pill--sub">
+      <p class="mast-line">
+        <a href="../" data-i18n data-vi="Trang chủ" data-en="Home">Trang chủ</a>
+      </p>
+      <p class="mast-name">The World of Nine Continents</p>
+      <div class="mast-tools" id="mastTools">
+        <button class="mast-contents" type="button" id="tocToggleBtn" aria-expanded="false" aria-controls="tocDrawer">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M3 5h14M3 10h11M3 15h8"/></svg>
+          <span data-i18n data-vi="Mục lục" data-en="Contents">Mục lục</span>
+        </button>
+        <button class="menu-toggle" type="button" id="settingsMenuToggle" aria-expanded="false" aria-controls="settingsPopover">
+          <span class="type-mark" aria-hidden="true">Aa</span><span data-i18n data-vi="Hiển thị" data-en="Display">Hiển thị</span>
+        </button>
+      </div>
+    </div>
+    <div class="settings-popover" id="settingsPopover">
+      <div class="settings-group">
+        <p class="settings-group-label" id="paperLabel" data-i18n data-vi="Chế độ nền" data-en="Page color">Chế độ nền</p>
+        <div class="theme-switcher" id="themeSwitcher" role="group" aria-labelledby="paperLabel">
+          <button class="theme-btn active" type="button" data-theme-choice="light" aria-pressed="true">
+            <span class="paper-swatch" aria-hidden="true"></span><span data-i18n data-vi="Sáng" data-en="Light">Sáng</span>
+          </button>
+          <button class="theme-btn" type="button" data-theme-choice="sepia" aria-pressed="false">
+            <span class="paper-swatch" aria-hidden="true"></span><span data-i18n data-vi="Sepia" data-en="Sepia">Sepia</span>
+          </button>
+          <button class="theme-btn" type="button" data-theme-choice="dark" aria-pressed="false">
+            <span class="paper-swatch" aria-hidden="true"></span><span data-i18n data-vi="Tối" data-en="Dark">Tối</span>
+          </button>
+        </div>
+      </div>
+      <div class="settings-divider" role="separator"></div>
+      <div class="settings-group">
+        <p class="settings-group-label" data-i18n data-vi="Ngôn ngữ" data-en="Language">Ngôn ngữ</p>
+        <div class="language-switcher" id="languageSwitcher" role="group" aria-label="Ngôn ngữ / Language">
+          <button class="lang-btn active" type="button" data-lang="vi" aria-pressed="true">VI</button>
+          <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<aside class="toc-drawer" id="tocDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div class="toc-drawer__head">
+    <div>
+      <p class="toc-drawer__eyebrow" data-i18n data-vi="The World of Nine Continents - Hồ sơ thế giới" data-en="The World of Nine Continents - World Lore">The World of Nine Continents - Hồ sơ thế giới</p>
+      <h2 class="toc-drawer__title" id="drawerTitle" data-i18n data-vi="Mục lục" data-en="Contents">Mục lục</h2>
+    </div>
+    <button class="drawer-close-btn" type="button" id="tocCloseBtn" aria-label="Đóng mục lục" data-aria-vi="Đóng mục lục" data-aria-en="Close contents">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <div class="toc-drawer__lore">
+    <p class="toc-drawer__section-label" data-i18n data-vi="Tiền truyện &amp; Điểm nhấn" data-en="Prequel &amp; Highlights">Tiền truyện &amp; Điểm nhấn</p>
+    <div class="lore-tags--compact">
+      <a class="lore-tag" href="./stories/lyra/" data-i18n data-vi="Hành Trình Của Lyra (18 chương)" data-en="The Journey of Lyra (18 ch.)">Hành Trình Của Lyra (18 chương)</a>
+      <a class="lore-tag" href="#ecumenia">Ecumenia</a>
+      <a class="lore-tag" href="#redivia">Redivia</a>
+      <a class="lore-tag" href="#era-voyages" data-i18n data-vi="Thời Đại Hải Trình" data-en="Age of Great Voyages">Thời Đại Hải Trình</a>
+    </div>
+  </div>
+
+  <div class="toc-drawer__list-wrap">
+    <p class="toc-drawer__section-label" data-i18n data-vi="7 chương mục hồ sơ" data-en="7 lore sections">7 chương mục hồ sơ</p>
+    <ol class="drawer-chapters">
+      <li>
+        <a class="drawer-chapter-btn" href="#continents">
+          <span class="drawer-chapter-btn__num" aria-hidden="true">I.</span>
+          <span class="drawer-chapter-btn__name" data-i18n data-vi="Chín Đại Lục" data-en="Nine Continents">Chín Đại Lục</span>
+        </a>
+      </li>
+      <li>
+        <a class="drawer-chapter-btn" href="#magic">
+          <span class="drawer-chapter-btn__num" aria-hidden="true">II.</span>
+          <span class="drawer-chapter-btn__name" data-i18n data-vi="Ma Pháp" data-en="Magic">Ma Pháp</span>
+        </a>
+      </li>
+      <li>
+        <a class="drawer-chapter-btn" href="#schools">
+          <span class="drawer-chapter-btn__num" aria-hidden="true">III.</span>
+          <span class="drawer-chapter-btn__name" data-i18n data-vi="Năm Trường Phái" data-en="Five Schools">Năm Trường Phái</span>
+        </a>
+      </li>
+      <li>
+        <a class="drawer-chapter-btn" href="#ranks">
+          <span class="drawer-chapter-btn__num" aria-hidden="true">IV.</span>
+          <span class="drawer-chapter-btn__name" data-i18n data-vi="Cấp bậc" data-en="Ranks">Cấp bậc</span>
+        </a>
+      </li>
+      <li>
+        <a class="drawer-chapter-btn" href="#tools">
+          <span class="drawer-chapter-btn__num" aria-hidden="true">V.</span>
+          <span class="drawer-chapter-btn__name" data-i18n data-vi="Khí Cụ Và Chiến Trận" data-en="Tools and Warfare">Khí Cụ Và Chiến Trận</span>
+        </a>
+      </li>
+      <li>
+        <a class="drawer-chapter-btn" href="#faith">
+          <span class="drawer-chapter-btn__num" aria-hidden="true">VI.</span>
+          <span class="drawer-chapter-btn__name" data-i18n data-vi="Đức Tin Và Thế Lực" data-en="Faith and Powers">Đức Tin Và Thế Lực</span>
+        </a>
+      </li>
+      <li>
+        <a class="drawer-chapter-btn" href="#history">
+          <span class="drawer-chapter-btn__num" aria-hidden="true">VII.</span>
+          <span class="drawer-chapter-btn__name" data-i18n data-vi="Biên Niên Sử" data-en="Chronicle">Biên Niên Sử</span>
+        </a>
+      </li>
+    </ol>
+  </div>
+</aside>
+
+<main id="main" tabindex="-1">
 
   <section class="hero" aria-labelledby="pageTitle">
-    <p class="eyebrow reveal" style="--i:0" data-i18n data-vi="Tiểu thuyết giả tưởng dài kỳ" data-en="A long-form fantasy novel">Tiểu thuyết giả tưởng dài kỳ</p>
-    <h1 id="pageTitle" class="reveal" style="--i:1">The World of Nine Continents</h1>
-    <p class="tagline reveal" style="--i:2" data-i18n data-vi="Chín đại lục, bảy chủng tộc, một thế giới nguyên bản tách biệt với Trái Đất" data-en="Nine continents, seven races, an original world apart from Earth">Chín đại lục, bảy chủng tộc, một thế giới nguyên bản tách biệt với Trái Đất</p>
-    <p class="hero-copy reveal" style="--i:3" data-i18n data-vi="Trên một hành tinh rộng 2.550 triệu km² với chu vi gần 89.500 km, năng lượng, hay còn được gọi là mana, ẩn mình trong từng thớ gỗ, làn gió, dòng nước và tầng đất sâu. Bảy chủng tộc định cư trên bảy đại lục riêng biệt, cùng ngước nhìn về một Đấng Sáng Thế duy nhất nhưng lại chia rẽ bởi giáo lý và cơn khát tài nguyên. Câu chuyện theo chân nhiều số phận song song khắp các vùng đất, để rồi từng bước hội tụ giữa vòng xoáy của thời đại." data-en="On a planet spanning 2,550 million km² with a circumference of nearly 89,500 km, energy, also known as mana, courses through timber, wind, water, and deep stone. Seven races dwell upon seven distinct continents, looking up to a single Creator yet divided by doctrine and the thirst for resources. The narrative follows parallel lives across distant lands, steadily converging into the tempest of their age.">Trên một hành tinh rộng 2.550 triệu km² với chu vi gần 89.500 km, năng lượng, hay còn được gọi là mana, ẩn mình trong từng thớ gỗ, làn gió, dòng nước và tầng đất sâu. Bảy chủng tộc định cư trên bảy đại lục riêng biệt, cùng ngước nhìn về một Đấng Sáng Thế duy nhất nhưng lại chia rẽ bởi giáo lý và cơn khát tài nguyên. Câu chuyện theo chân nhiều số phận song song khắp các vùng đất, để rồi từng bước hội tụ giữa vòng xoáy của thời đại.</p>
-    <p class="hero-copy reveal" style="--i:4" data-i18n data-vi="Toàn bộ quy luật ma pháp, bản đồ địa chính trị và biên niên sử đã hoàn tất. Hiện tác phẩm đang trong giai đoạn hoàn thiện dàn nhân vật trước khi những chương truyện đầu tiên chính thức lên sóng." data-en="The laws of magic, geopolitical maps, and historical chronicles are complete. The ensemble cast is now being finalized before the first chapters are published.">Toàn bộ quy luật ma pháp, bản đồ địa chính trị và biên niên sử đã hoàn tất. Hiện tác phẩm đang trong giai đoạn hoàn thiện dàn nhân vật trước khi những chương truyện đầu tiên chính thức lên sóng.</p>
-    <div class="strip reveal" style="--i:5" role="list" aria-label="Trạng thái" data-aria-vi="Trạng thái" data-aria-en="Status">
+    <img class="world-emblem" src="../assets/nine-continents.svg" width="400" height="400" alt="">
+    <p class="eyebrow" data-i18n data-vi="Tiểu thuyết giả tưởng dài kỳ" data-en="A long-form fantasy novel">Tiểu thuyết giả tưởng dài kỳ</p>
+    <h1 id="pageTitle">The World of Nine Continents</h1>
+    <p class="tagline" data-i18n data-vi="Chín đại lục, bảy chủng tộc, một thế giới nguyên bản tách biệt với Trái Đất" data-en="Nine continents, seven races, an original world apart from Earth">Chín đại lục, bảy chủng tộc, một thế giới nguyên bản tách biệt với Trái Đất</p>
+    <p class="hero-copy" data-i18n data-vi="Trên một hành tinh rộng 2.550 triệu km² với chu vi gần 89.500 km, năng lượng, hay còn được gọi là mana, ẩn mình trong từng thớ gỗ, làn gió, dòng nước và tầng đất sâu. Bảy chủng tộc định cư trên bảy đại lục riêng biệt, cùng ngước nhìn về một Đấng Sáng Thế duy nhất nhưng lại chia rẽ bởi giáo lý và cơn khát tài nguyên. Câu chuyện theo chân nhiều số phận song song khắp các vùng đất, để rồi từng bước hội tụ giữa vòng xoáy của thời đại." data-en="On a planet spanning 2,550 million km² with a circumference of nearly 89,500 km, energy, also known as mana, courses through timber, wind, water, and deep stone. Seven races dwell upon seven distinct continents, looking up to a single Creator yet divided by doctrine and the thirst for resources. The narrative follows parallel lives across distant lands, steadily converging into the tempest of their age.">Trên một hành tinh rộng 2.550 triệu km² với chu vi gần 89.500 km, năng lượng, hay còn được gọi là mana, ẩn mình trong từng thớ gỗ, làn gió, dòng nước và tầng đất sâu. Bảy chủng tộc định cư trên bảy đại lục riêng biệt, cùng ngước nhìn về một Đấng Sáng Thế duy nhất nhưng lại chia rẽ bởi giáo lý và cơn khát tài nguyên. Câu chuyện theo chân nhiều số phận song song khắp các vùng đất, để rồi từng bước hội tụ giữa vòng xoáy của thời đại.</p>
+    <p class="hero-copy" data-i18n data-vi="Toàn bộ quy luật ma pháp, bản đồ địa chính trị và biên niên sử đã hoàn tất. Hiện tác phẩm đang trong giai đoạn hoàn thiện dàn nhân vật trước khi những chương truyện đầu tiên chính thức lên sóng." data-en="The laws of magic, geopolitical maps, and historical chronicles are complete. The ensemble cast is now being finalized before the first chapters are published.">Toàn bộ quy luật ma pháp, bản đồ địa chính trị và biên niên sử đã hoàn tất. Hiện tác phẩm đang trong giai đoạn hoàn thiện dàn nhân vật trước khi những chương truyện đầu tiên chính thức lên sóng.</p>
+    <div class="strip" role="list" aria-label="Trạng thái" data-aria-vi="Trạng thái" data-aria-en="Status">
       <span class="mini-pill" role="listitem"><span class="dot dot--done" aria-hidden="true"></span><span data-i18n data-vi="Thế giới: Đã Hoàn Tất Nền Móng" data-en="World: Foundation Complete">Thế giới: Đã Hoàn Tất Nền Móng</span></span>
       <span class="mini-pill" role="listitem"><span class="dot dot--active" aria-hidden="true"></span><span data-i18n data-vi="Nhân vật: Đang Hoàn Thiện" data-en="Cast: In Progress">Nhân vật: Đang Hoàn Thiện</span></span>
       <span class="mini-pill" role="listitem"><span class="dot dot--seed" aria-hidden="true"></span><span data-i18n data-vi="Chính văn: Chưa Đăng Tải" data-en="Chapters: Not Yet Posted">Chính văn: Chưa Đăng Tải</span></span>
     </div>
+    <div class="hero-actions">
+      <button class="toc-open-btn" type="button" data-toc-open aria-expanded="false" aria-controls="tocDrawer">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M3 5h14M3 10h11M3 15h8"/></svg>
+        <span data-i18n data-vi="Mở mục lục hồ sơ (7 phần)" data-en="Open lore contents (7 parts)">Mở mục lục hồ sơ (7 phần)</span>
+      </button>
+    </div>
+    <div class="book-ornament" aria-hidden="true"><span></span></div>
   </section>
 
-  <div class="prequel-wrap reveal" style="--i:6">
+  <div class="prequel-wrap">
     <article class="prequel-feature now-card" aria-labelledby="prequelTitle">
       <div class="prequel-feature__body">
         <p class="card-kicker" data-i18n data-vi="Tiền truyện đã phát hành · 18 chương" data-en="Released Prequel · 18 chapters">Tiền truyện đã phát hành · 18 chương</p>
         <h2 class="prequel-feature__title" id="prequelTitle" data-i18n data-vi="Hành Trình Của Lyra: Dấu Chân Nơi Thời Gian Dừng Lại" data-en="The Journey of Lyra: Footsteps Where Time Stood Still">Hành Trình Của Lyra: Dấu Chân Nơi Thời Gian Dừng Lại</h2>
         <p class="prequel-feature__meta" data-i18n data-vi="Thời Đại Hải Trình - Vương quốc Clairmont, đại lục Ecumenia" data-en="Age of Great Voyages - Kingdom of Clairmont, Ecumenia">Thời Đại Hải Trình - Vương quốc Clairmont, đại lục Ecumenia</p>
       </div>
-      <a class="prequel-cta" href="./stories/lyra/">
+      <a class="book-link" href="./stories/lyra/">
         <span data-i18n data-vi="Đọc ngay" data-en="Read now">Đọc ngay</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
     </article>
   </div>
-
-  <nav class="toc" id="toc" aria-label="Mục lục" data-aria-vi="Mục lục" data-aria-en="Contents">
-    <div class="toc-card glass-focus">
-      <h2 class="toc-title" data-i18n data-vi="Mục lục" data-en="Contents">Mục lục</h2>
-      <span class="toc-fleuron" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1z"/></svg>
-      </span>
-      <ol class="toc-list">
-        <li>
-          <a class="toc-link" href="#continents">
-            <span class="toc-num" aria-hidden="true">I.</span>
-            <span class="toc-label" data-i18n data-vi="Chín Đại Lục" data-en="Nine Continents">Chín Đại Lục</span>
-          </a>
-        </li>
-        <li>
-          <a class="toc-link" href="#magic">
-            <span class="toc-num" aria-hidden="true">II.</span>
-            <span class="toc-label" data-i18n data-vi="Ma Pháp" data-en="Magic">Ma Pháp</span>
-          </a>
-        </li>
-        <li>
-          <a class="toc-link" href="#schools">
-            <span class="toc-num" aria-hidden="true">III.</span>
-            <span class="toc-label" data-i18n data-vi="Năm Trường Phái" data-en="Five Schools">Năm Trường Phái</span>
-          </a>
-        </li>
-        <li>
-          <a class="toc-link" href="#ranks">
-            <span class="toc-num" aria-hidden="true">IV.</span>
-            <span class="toc-label" data-i18n data-vi="Cấp bậc" data-en="Ranks">Cấp bậc</span>
-          </a>
-        </li>
-        <li>
-          <a class="toc-link" href="#tools">
-            <span class="toc-num" aria-hidden="true">V.</span>
-            <span class="toc-label" data-i18n data-vi="Khí Cụ Và Chiến Trận" data-en="Tools and Warfare">Khí Cụ Và Chiến Trận</span>
-          </a>
-        </li>
-        <li>
-          <a class="toc-link" href="#faith">
-            <span class="toc-num" aria-hidden="true">VI.</span>
-            <span class="toc-label" data-i18n data-vi="Đức Tin Và Thế Lực" data-en="Faith and Powers">Đức Tin Và Thế Lực</span>
-          </a>
-        </li>
-        <li>
-          <a class="toc-link" href="#history">
-            <span class="toc-num" aria-hidden="true">VII.</span>
-            <span class="toc-label" data-i18n data-vi="Biên Niên Sử" data-en="Chronicle">Biên Niên Sử</span>
-          </a>
-        </li>
-      </ol>
-      <span class="toc-colophon" aria-hidden="true"><i></i></span>
-    </div>
-  </nav>
 
   <section class="section" id="continents" aria-labelledby="continentsHeading">
     <div class="section-head">
@@ -525,7 +327,7 @@ h1 {
         <h3 class="card-title">Vocaria</h3>
         <p class="card-text" data-i18n data-vi="Triệu hồi vạn vật xuyên qua không gian bằng ngôn ngữ ma pháp và sự hình dung chuẩn xác trên ma pháp trận, hoặc gọi thẳng sinh vật đã lập khế ước mà không cần ma pháp trận. Tuy nhiên, triệu hồi một sinh vật vượt quá thực lực luôn đi kèm nguy cơ bị chính nó phản phệ." data-en="Summons objects or beings across space through the language of magic and precise visualization upon a magic circle, or calls contracted creatures directly without a magic circle. Yet summoning a beast beyond one's rank carries the deadly risk of betrayal.">Triệu hồi vạn vật xuyên qua không gian bằng ngôn ngữ ma pháp và sự hình dung chuẩn xác trên ma pháp trận, hoặc gọi thẳng sinh vật đã lập khế ước mà không cần ma pháp trận. Tuy nhiên, triệu hồi một sinh vật vượt quá thực lực luôn đi kèm nguy cơ bị chính nó phản phệ.</p>
       </article>
-      <article class="now-card now-card--span2 glass-focus" id="redivia">
+      <article class="now-card now-card--span2" id="redivia">
         <p class="card-kicker" data-i18n data-vi="Trường phái" data-en="School">Trường phái</p>
         <h3 class="card-title">Redivia</h3>
         <p class="card-text" data-i18n data-vi="Trường phái hiếm hoi và trân quý nhất thế giới: không tấn công cũng chẳng phòng ngự, mà tác động trực tiếp lên thiên nhiên để mở rộng phạm vi dẫn truyền và thúc đẩy quá trình cô đặc mana Tán trở lại thành mana Tụ. Muốn bước chân vào Redivia chỉ có hai con đường: mang huyết mạch bẩm sinh, hoặc miệt mài tu luyện suốt năm mươi năm ròng rã. Dù chỉ dừng lại ở trần cấp Đế, mỗi người theo Redivia đều là quốc bảo được các vương quốc và Giáo hội trọng vọng." data-en="The rarest and most revered school in the world: neither blade nor shield, Redivia acts upon nature itself to widen absorption reach and accelerate the condensation of Dispersed Mana back into Condensed Mana. Only two paths lead to it: innate bloodline, or fifty years of unbroken study. Though capped at Emperor rank, every Redivia practitioner is treasured by kingdoms and Church alike.">Trường phái hiếm hoi và trân quý nhất thế giới: không tấn công cũng chẳng phòng ngự, mà tác động trực tiếp lên thiên nhiên để mở rộng phạm vi dẫn truyền và thúc đẩy quá trình cô đặc mana Tán trở lại thành mana Tụ. Muốn bước chân vào Redivia chỉ có hai con đường: mang huyết mạch bẩm sinh, hoặc miệt mài tu luyện suốt năm mươi năm ròng rã. Dù chỉ dừng lại ở trần cấp Đế, mỗi người theo Redivia đều là quốc bảo được các vương quốc và Giáo hội trọng vọng.</p>
@@ -588,7 +390,7 @@ h1 {
       <p data-i18n data-vi="Khắp bảy đại lục, mọi chủng tộc đều hướng lòng thành về một vị thần duy nhất - Đấng Sáng Thế. Thế nhưng từ cùng một đức tin, mỗi vùng đất lại diễn giải ý chí của Ngài theo một cách khác nhau. Bởi vậy, những cuộc chiến đẫm máu trên thế giới này chưa bao giờ là cuộc đối đầu đơn giản giữa cái thiện và cái ác, mà là bi kịch của những giáo lý va chạm nhau giữa cơn khát tài nguyên mana." data-en="Across all seven continents, every race reveres a single deity - the Creator. Yet from one shared faith spring vastly different interpretations of divine will. Wars in this world are never simple clashes of good against evil, but tragedies born of conflicting doctrines and the struggle for mana.">Khắp bảy đại lục, mọi chủng tộc đều hướng lòng thành về một vị thần duy nhất - Đấng Sáng Thế. Thế nhưng từ cùng một đức tin, mỗi vùng đất lại diễn giải ý chí của Ngài theo một cách khác nhau. Bởi vậy, những cuộc chiến đẫm máu trên thế giới này chưa bao giờ là cuộc đối đầu đơn giản giữa cái thiện và cái ác, mà là bi kịch của những giáo lý va chạm nhau giữa cơn khát tài nguyên mana.</p>
     </div>
     <div class="card-grid">
-      <article class="now-card now-card--full glass-focus">
+      <article class="now-card now-card--full">
         <p class="card-kicker" data-i18n data-vi="Tôn giáo lớn nhất" data-en="The largest religion">Tôn giáo lớn nhất</p>
         <h3 class="card-title" data-i18n data-vi="Sáng Thế Giáo" data-en="The Church of Genesis">Sáng Thế Giáo</h3>
         <p class="card-text" data-i18n data-vi="Đặt tòa thánh tại thủ đô Aracaelum trên đại lục Sanctaria, Sáng Thế Giáo do Giáo Hoàng đứng đầu - một vị được hội đồng cha sứ bầu chọn từ năm gia tộc Caelari chứ không truyền ngôi theo huyết thống. Trong mắt tín đồ, người Caelari không phải là thần linh để thờ phụng, mà là những người giữ đạo và phụng sự ý chí của Đấng Sáng Thế." data-en="Centered at the holy see of Aracaelum on Sanctaria, the Church of Genesis is led by a Pope elected by a council of priests from the five Caelari houses rather than by blood succession. The Caelari are not worshipped as gods, but revered as stewards and shepherds of the Creator's law.">Đặt tòa thánh tại thủ đô Aracaelum trên đại lục Sanctaria, Sáng Thế Giáo do Giáo Hoàng đứng đầu - một vị được hội đồng cha sứ bầu chọn từ năm gia tộc Caelari chứ không truyền ngôi theo huyết thống. Trong mắt tín đồ, người Caelari không phải là thần linh để thờ phụng, mà là những người giữ đạo và phụng sự ý chí của Đấng Sáng Thế.</p>
@@ -693,65 +495,6 @@ h1 {
 
 </main>
 
-<div class="mast">
-  <div class="mast-dock" id="settingsMenu">
-    <a href="#" id="backLink" class="back-link-icon" data-fallback="https://ruii9326.github.io/" aria-label="Quay lại" data-aria-vi="Quay lại" data-aria-en="Go back">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
-    </a>
-    <div class="mast-pill mast-pill--sub">
-      <p class="mast-line">
-        <a href="https://ruii9326.github.io/" data-i18n data-vi="← Về Trang Chủ ruii9326" data-en="← Back to ruii9326 Home">← Về Trang Chủ ruii9326</a>
-      </p>
-      <p class="mast-name">The World of Nine Continents</p>
-      <span class="mast-sep" aria-hidden="true"></span>
-      <button class="menu-toggle" type="button" id="settingsMenuToggle" aria-haspopup="true" aria-expanded="false" aria-controls="settingsPopover" aria-label="Cài đặt" data-aria-vi="Cài đặt" data-aria-en="Settings">
-        <span class="menu-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
-      </button>
-    </div>
-    <div class="settings-popover" id="settingsPopover" role="menu">
-      <div class="settings-group">
-        <p class="settings-group-label" data-i18n data-vi="Ngôn ngữ" data-en="Language">Ngôn ngữ</p>
-        <div class="language-switcher" id="languageSwitcher" role="group" aria-label="Ngôn ngữ / Language">
-          <button class="lang-btn active" type="button" data-lang="vi" aria-pressed="true">VI</button>
-          <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
-        </div>
-      </div>
-      <div class="settings-divider" role="separator"></div>
-      <div class="settings-group">
-        <p class="settings-group-label" data-i18n data-vi="Giao diện" data-en="Theme">Giao diện</p>
-        <div class="theme-switcher" id="themeSwitcher" role="group" aria-label="Giao diện sáng / tối" data-aria-vi="Giao diện sáng / tối" data-aria-en="Light / dark theme">
-          <button class="theme-btn active" type="button" data-theme-choice="light" aria-pressed="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-            <span data-i18n data-vi="Sáng" data-en="Light">Sáng</span>
-          </button>
-          <button class="theme-btn" type="button" data-theme-choice="dark" aria-pressed="false">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
-            <span data-i18n data-vi="Tối" data-en="Dark">Tối</span>
-          </button>
-        </div>
-      </div>
-      <div class="settings-divider glass-opt" role="separator"></div>
-      <div class="settings-group glass-opt">
-        <p class="settings-group-label" data-i18n data-vi="Hiệu ứng kính" data-en="Glass effect">Hiệu ứng kính</p>
-        <div class="glass-switcher classic" id="glassSwitcher" role="group" aria-label="Hiệu ứng kính" data-aria-vi="Hiệu ứng kính" data-aria-en="Glass effect">
-          <span class="lg-thumb" aria-hidden="true"></span>
-          <button class="glass-btn" type="button" data-glass-choice="liquid" aria-pressed="false">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5s6 6.2 6 10.5a6 6 0 0 1-12 0C6 8.7 12 2.5 12 2.5Z"/></svg>
-            <span data-i18n data-vi="Liquid" data-en="Liquid">Liquid</span>
-          </button>
-          <button class="glass-btn active" type="button" data-glass-choice="classic" aria-pressed="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/></svg>
-            <span data-i18n data-vi="Cổ điển" data-en="Classic">Cổ điển</span>
-          </button>
-        </div>
-      </div>
-    </div>
-    <button class="to-top" id="toTop" type="button" aria-label="Về mục lục" data-aria-vi="Về mục lục" data-aria-en="Back to contents">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
-    </button>
-  </div>
-</div>
-
 <script>
   window.RUII9326_PAGE = {
     titleVi: 'ruii9326 - The World of Nine Continents',
@@ -762,6 +505,6 @@ h1 {
     audioBase: '../'
   };
 </script>
-<script src="../script/site.js?v=20261201-4"></script>
+<script src="../script/site.js?v=20261205-8"></script>
 </body>
-  </html>
+</html>

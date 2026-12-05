@@ -1,23 +1,8 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<script>
-(function () {
-  try {
-    var saved = localStorage.getItem('ruii9326-theme');
-    var theme = saved === 'dark' ? 'dark' : 'light';
-    var canLiquid = /Chrome\/\d+/.test(navigator.userAgent);
-    if (canLiquid) document.documentElement.classList.add('lg-can');
-    var glass = canLiquid && localStorage.getItem('ruii9326-glass') === 'liquid' ? 'liquid' : 'classic';
-    document.documentElement.setAttribute('data-theme', theme);
-    document.documentElement.setAttribute('data-glass-mode', glass);
-  } catch (e) {
-    document.documentElement.setAttribute('data-theme', 'light');
-    document.documentElement.setAttribute('data-glass-mode', 'classic');
-  }
-})();
-</script>
 <meta charset="UTF-8">
+<script src="../../script/appearance.js?v=20261205-5"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ruii9326 - Ngọn hải đăng cuối cùng</title>
 <meta name="description" content="Truyện ngắn Ngọn hải đăng cuối cùng của ruii9326.">
@@ -35,101 +20,127 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../../tokens.css?v=20261130">
-<link rel="stylesheet" href="../../style/site.css?v=20261201-3">
-<link rel="stylesheet" href="../../style/story.css?v=20261130">
+<link rel="stylesheet" href="../../style/fonts.css?v=20261205-4">
+<link rel="stylesheet" href="../../style/site.css?v=20261205-8">
+<link rel="stylesheet" href="../../style/story.css?v=20261205-8">
 </head>
-<body>
+<body class="page-story">
 
-<main id="main">
+<a class="skip-link" href="#main" data-i18n data-vi="Đến nội dung" data-en="Skip to content">Đến nội dung</a>
+
+<header class="mast">
+  <div class="mast-dock" id="settingsMenu">
+    <a href="#" id="backLink" class="back-link-icon" data-fallback="../../" aria-label="Quay lại" data-aria-vi="Quay lại" data-aria-en="Go back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+    </a>
+    <div class="mast-pill mast-pill--sub">
+      <p class="mast-line">
+        <a href="../../" data-i18n data-vi="Trang chủ" data-en="Home">Trang chủ</a>
+      </p>
+      <p class="mast-name" data-i18n data-vi="Truyện ngắn" data-en="Short Story">Truyện ngắn</p>
+      <div class="mast-tools" id="mastTools">
+        <button class="mast-contents" type="button" id="tocToggleBtn" aria-expanded="false" aria-controls="tocDrawer">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M3 5h14M3 10h11M3 15h8"/></svg>
+          <span data-i18n data-vi="Mục lục" data-en="Contents">Mục lục</span>
+        </button>
+        <button class="menu-toggle" type="button" id="settingsMenuToggle" aria-expanded="false" aria-controls="settingsPopover">
+          <span class="type-mark" aria-hidden="true">Aa</span><span data-i18n data-vi="Hiển thị" data-en="Display">Hiển thị</span>
+        </button>
+      </div>
+    </div>
+    <div class="settings-popover" id="settingsPopover">
+      <div class="settings-group">
+        <p class="settings-group-label" id="paperLabel" data-i18n data-vi="Chế độ nền" data-en="Page color">Chế độ nền</p>
+        <div class="theme-switcher" id="themeSwitcher" role="group" aria-labelledby="paperLabel">
+          <button class="theme-btn active" type="button" data-theme-choice="light" aria-pressed="true">
+            <span class="paper-swatch" aria-hidden="true"></span><span data-i18n data-vi="Sáng" data-en="Light">Sáng</span>
+          </button>
+          <button class="theme-btn" type="button" data-theme-choice="sepia" aria-pressed="false">
+            <span class="paper-swatch" aria-hidden="true"></span><span data-i18n data-vi="Sepia" data-en="Sepia">Sepia</span>
+          </button>
+          <button class="theme-btn" type="button" data-theme-choice="dark" aria-pressed="false">
+            <span class="paper-swatch" aria-hidden="true"></span><span data-i18n data-vi="Tối" data-en="Dark">Tối</span>
+          </button>
+        </div>
+      </div>
+      <div class="settings-divider" role="separator"></div>
+      <div class="settings-group">
+        <p class="settings-group-label" data-i18n data-vi="Ngôn ngữ" data-en="Language">Ngôn ngữ</p>
+        <div class="language-switcher" id="languageSwitcher" role="group" aria-label="Ngôn ngữ / Language">
+          <button class="lang-btn active" type="button" data-lang="vi" aria-pressed="true">VI</button>
+          <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<aside class="toc-drawer" id="tocDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div class="toc-drawer__head">
+    <div>
+      <p class="toc-drawer__eyebrow" data-i18n data-vi="Truyện ngắn - ruii9326" data-en="Short Story - ruii9326">Truyện ngắn - ruii9326</p>
+      <h2 class="toc-drawer__title" id="drawerTitle">Ngọn hải đăng cuối cùng</h2>
+    </div>
+    <button class="drawer-close-btn" type="button" id="tocCloseBtn" aria-label="Đóng mục lục" data-aria-vi="Đóng mục lục" data-aria-en="Close contents">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <div class="toc-drawer__lore">
+    <p class="toc-drawer__section-label" data-i18n data-vi="Điều hướng nhanh" data-en="Quick Links">Điều hướng nhanh</p>
+    <div class="lore-tags--compact">
+      <a class="lore-tag" href="../../#truyenngan" data-i18n data-vi="Tất cả truyện ngắn" data-en="All Short Stories">Tất cả truyện ngắn</a>
+      <a class="lore-tag" href="../tat-ca-chung-ta-deu-dang-tien-ve-phia-cai-chet-tat-yeu/" data-i18n data-vi="Đọc truyện tiếp theo" data-en="Next short story">Đọc truyện tiếp theo</a>
+    </div>
+  </div>
+
+  <div class="toc-drawer__list-wrap">
+    <p class="toc-drawer__section-label" data-i18n data-vi="9 phần truyện" data-en="9 story parts">9 phần truyện</p>
+    <ol class="drawer-chapters">
+      <li><a class="drawer-chapter-btn" href="#part-1"><span class="drawer-chapter-btn__num" aria-hidden="true">I.</span><span class="drawer-chapter-btn__name" lang="vi">Mũi Đá Dựng</span></a></li>
+      <li><a class="drawer-chapter-btn" href="#part-2"><span class="drawer-chapter-btn__num" aria-hidden="true">II.</span><span class="drawer-chapter-btn__name" lang="vi">Nguyệt</span></a></li>
+      <li><a class="drawer-chapter-btn" href="#part-3"><span class="drawer-chapter-btn__num" aria-hidden="true">III.</span><span class="drawer-chapter-btn__name" lang="vi">Người đi xa</span></a></li>
+      <li><a class="drawer-chapter-btn" href="#part-4"><span class="drawer-chapter-btn__num" aria-hidden="true">IV.</span><span class="drawer-chapter-btn__name" lang="vi">Chuyến đi bất đắc dĩ</span></a></li>
+      <li><a class="drawer-chapter-btn" href="#part-5"><span class="drawer-chapter-btn__num" aria-hidden="true">V.</span><span class="drawer-chapter-btn__name" lang="vi">Đêm bên phòng đèn</span></a></li>
+      <li><a class="drawer-chapter-btn" href="#part-6"><span class="drawer-chapter-btn__num" aria-hidden="true">VI.</span><span class="drawer-chapter-btn__name" lang="vi">Vết rạn</span></a></li>
+      <li><a class="drawer-chapter-btn" href="#part-7"><span class="drawer-chapter-btn__num" aria-hidden="true">VII.</span><span class="drawer-chapter-btn__name" lang="vi">Cha và con</span></a></li>
+      <li><a class="drawer-chapter-btn" href="#part-8"><span class="drawer-chapter-btn__num" aria-hidden="true">VIII.</span><span class="drawer-chapter-btn__name" lang="vi">Cơn bão số Chín</span></a></li>
+      <li><a class="drawer-chapter-btn" href="#part-9"><span class="drawer-chapter-btn__num" aria-hidden="true">IX.</span><span class="drawer-chapter-btn__name" lang="vi">Sau cơn bão</span></a></li>
+    </ol>
+  </div>
+</aside>
+
+<main id="main" tabindex="-1">
 
   <header class="story-hero">
-    <div class="reveal" style="--i:0">
+    <div>
       <p class="story-eyebrow" data-i18n data-vi="Truyện ngắn · ruii9326" data-en="Short Story · ruii9326">Truyện ngắn · ruii9326</p>
-      <h1>Ngọn hải đăng cuối cùng</h1>
+      <h1 lang="vi">Ngọn hải đăng cuối cùng</h1>
       <p class="story-tagline" data-i18n data-vi="Bốn mươi hai bậc thang đá ong, một ngọn đèn cũ và sợi dây nối lại hai cha con giữa đêm bão." data-en="Forty-two laterite steps, an old lamp, and a storm that reunites father and son.">Bốn mươi hai bậc thang đá ong, một ngọn đèn cũ và sợi dây nối lại hai cha con giữa đêm bão.</p>
     </div>
-    <div class="story-meta reveal" style="--i:1">
+    <div class="story-meta">
       <span class="mini-pill"><span class="dot" aria-hidden="true"></span><span data-i18n data-vi="9 phần" data-en="9 parts">9 phần</span></span>
       <span class="mini-pill"><span data-i18n data-vi="Hoàn chỉnh" data-en="Complete">Hoàn chỉnh</span></span>
     </div>
     <p class="story-lang-note" data-i18n data-vi="Tác phẩm được viết nguyên bản bằng tiếng Việt." data-en="This short story is presented in its original Vietnamese prose."></p>
-  </header>
-
-  <nav class="toc" id="toc" aria-label="Mục lục truyện" data-aria-vi="Mục lục truyện" data-aria-en="Story contents">
-    <div class="toc-card glass-focus">
-      <h2 class="toc-title" data-i18n data-vi="Mục Lục" data-en="Contents">Mục Lục</h2>
-      <span class="toc-fleuron" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1z"/></svg>
-      </span>
-      <ol class="toc-list">
-        <li>
-          <a class="toc-link" href="#part-1">
-            <span class="toc-num" aria-hidden="true">I.</span>
-            <span class="toc-label">Mũi Đá Dựng</span>
-          </a>
-        </li>
-        <li>
-          <a class="toc-link" href="#part-2">
-            <span class="toc-num" aria-hidden="true">II.</span>
-            <span class="toc-label">Nguyệt</span>
-          </a>
-        </li>
-        <li>
-          <a class="toc-link" href="#part-3">
-            <span class="toc-num" aria-hidden="true">III.</span>
-            <span class="toc-label">Người đi xa</span>
-          </a>
-        </li>
-        <li>
-          <a class="toc-link" href="#part-4">
-            <span class="toc-num" aria-hidden="true">IV.</span>
-            <span class="toc-label">Chuyến đi bất đắc dĩ</span>
-          </a>
-        </li>
-        <li>
-          <a class="toc-link" href="#part-5">
-            <span class="toc-num" aria-hidden="true">V.</span>
-            <span class="toc-label">Đêm bên phòng đèn</span>
-          </a>
-        </li>
-        <li>
-          <a class="toc-link" href="#part-6">
-            <span class="toc-num" aria-hidden="true">VI.</span>
-            <span class="toc-label">Vết rạn</span>
-          </a>
-        </li>
-        <li>
-          <a class="toc-link" href="#part-7">
-            <span class="toc-num" aria-hidden="true">VII.</span>
-            <span class="toc-label">Cha và con</span>
-          </a>
-        </li>
-        <li>
-          <a class="toc-link" href="#part-8">
-            <span class="toc-num" aria-hidden="true">VIII.</span>
-            <span class="toc-label">Cơn bão số Chín</span>
-          </a>
-        </li>
-        <li>
-          <a class="toc-link" href="#part-9">
-            <span class="toc-num" aria-hidden="true">IX.</span>
-            <span class="toc-label">Sau cơn bão</span>
-          </a>
-        </li>
-      </ol>
-      <span class="toc-colophon" aria-hidden="true"><i></i></span>
+    <div class="book-ornament" aria-hidden="true"><span></span></div>
+    <div class="story-hero__actions">
+      <a class="book-link story-start" href="#part-1"><span data-i18n data-vi="Bắt đầu đọc" data-en="Start reading">Bắt đầu đọc</span><span aria-hidden="true">↓</span></a>
+      <button class="toc-open-btn" type="button" data-toc-open aria-expanded="false" aria-controls="tocDrawer">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M3 5h14M3 10h11M3 15h8"/></svg>
+        <span data-i18n data-vi="Mục lục (9 phần)" data-en="Contents (9 parts)">Mục lục (9 phần)</span>
+      </button>
     </div>
-  </nav>
+  </header>
 
   <section class="story-body" aria-label="Nội dung truyện" data-aria-vi="Nội dung truyện" data-aria-en="Story text">
     <article class="now-card story-part" id="part-1">
       <header class="story-part__head">
         <p class="story-part__kicker"><span data-i18n data-vi="Phần I" data-en="Part I">Phần I</span></p>
-        <h2 class="story-part__title">Mũi Đá Dựng</h2>
+        <h2 class="story-part__title" lang="vi">Mũi Đá Dựng</h2>
       </header>
-      <div class="story-prose">
+      <div class="story-prose" lang="vi">
         <p>Chiều nào nắng xiên qua rặng phi lao phía tây xóm Gành, ông Tư cũng xách can dầu nhớt đi qua bốn mươi hai bậc đá ong.</p>
         <p>Cầu thang chạy xoắn sát vách trong thân tháp, hẹp vừa một sải vai người. Đá ong lâu năm bị nước muối ăn lở, riêng khoảng giữa mỗi bậc lõm xuống thành hình lòng máng theo vết chân hai đời cha con ông bước lên bước xuống suốt từ hồi sau tiếp quản. Tới bậc thứ hai mươi bảy, chỗ góc đá bị mẻ một mảng từ trận bão năm chín bảy, khớp gối phải của ông Tư bao giờ cũng khựng lại, kêu <em>rắc</em> một tiếng khô khốc trong ống quần vải sờn rồi mới chịu nhấc tiếp.</p>
         <p>Đặt can dầu xuống sàn sắt, ông đứng thở hắt ra vài nhịp cho bớt tức ngực rồi mới rút giẻ lau chùi từng múi kính Fresnel. Lồng đèn này người Pháp lắp từ đầu thế kỷ trước, tám mặt kính xếp tầng nặng trịch, nằm trên dàn vòng bi đồng thau ngâm dầu đặc quánh. Dưới sàn phòng đèn có một cái ống sắt thông thẳng xuống lòng tháp: bên trong treo cục tạ gang sáu mươi ký bằng sợi cáp thép. Cứ trước khi bật đèn và mỗi bốn tiếng trong đêm, ông lại phải tra tay quay sắt vào trục tời, gồng lưng quay ngược sợi cáp kéo cục tạ lên sát trần cho tới khi nghe tiếng lẫy cóc ăn khớp <em>cạch, cạch</em> từng nấc. Trọng lượng cục tạ kéo hệ bánh răng đồng xoay chậm rãi, đều tăm tắp, không cần tới một mét dây điện từ đất liền.</p>
@@ -147,9 +158,9 @@
     <article class="now-card story-part" id="part-2">
       <header class="story-part__head">
         <p class="story-part__kicker"><span data-i18n data-vi="Phần II" data-en="Part II">Phần II</span></p>
-        <h2 class="story-part__title">Nguyệt</h2>
+        <h2 class="story-part__title" lang="vi">Nguyệt</h2>
       </header>
-      <div class="story-prose">
+      <div class="story-prose" lang="vi">
         <p>"Ba hả? Con Sơn đây."</p>
         <p>Giọng nó qua đường dây bị nhiễu nhẹ tiếng xe cộ ngoài phố, nhanh gọn và rành mạch hệt như người ta gọi chốt lịch hẹn với bạn làm ăn. Ông Tư kéo chiếc ghế gỗ thấp lại gần bàn, đặt khuỷu tay lên mép gỗ sứt góc rồi mới đáp:</p>
         <p>"Ừ, ba nghe."</p>
@@ -174,9 +185,9 @@
     <article class="now-card story-part" id="part-3">
       <header class="story-part__head">
         <p class="story-part__kicker"><span data-i18n data-vi="Phần III" data-en="Part III">Phần III</span></p>
-        <h2 class="story-part__title">Người đi xa</h2>
+        <h2 class="story-part__title" lang="vi">Người đi xa</h2>
       </header>
-      <div class="story-prose">
+      <div class="story-prose" lang="vi">
         <p>Tám giờ rưỡi tối, Sơn vẫn ngồi nguyên trong khoang xe tắt máy dưới tầng hầm chung cư, hai tay gác lên vô lăng nhìn trân trân vào bức tường bê tông ẩm mốc trước mũi xe.</p>
         <p>Trên ghế phụ, cuộn bản đồ quy hoạch khổ lớn in nét mực xanh đỏ nằm chỏng chơ bên cạnh cặp tài liệu da đen. Màn hình điện thoại vừa sáng lên dòng tin nhắn ngắn ngủn của Hạnh: <em>Anh về tới đâu rồi? Con Linh ăn cơm trước rồi đấy.</em> Sơn thở hắt ra, mở cửa bước xuống, tiếng giày da gõ vang côm cốp trong bãi đậu xe vắng ngắt.</p>
         <p>Ở tuổi bốn mươi lăm, giữ chân Phó Giám đốc phụ trách phát triển dự án cho một công ty địa ốc tầm trung chuyên làm đất ven biển, Sơn có đủ thứ mà thằng con trai mười chín tuổi ngày xưa ôm ba lô rời xóm Gành không dám nghĩ tới: căn hộ ba phòng ngủ bên Thủ Đức, chiếc SUV trả góp sắp xong, cổ phần thưởng hàng năm đủ đóng học phí trường tư cho con gái. Thế nhưng sau mỗi cuộc họp ban giám đốc, ngồi một mình trong thang máy xuống hầm, ông vẫn hay có cảm giác mình chỉ là thằng chạy việc thuê mặc áo sơ mi trắng, hễ dừng chân nửa bước thôi là đống hóa đơn hàng tháng sẽ kéo tuột ông về lại căn nhà ngói dột nát hồi nhỏ.</p>
@@ -197,9 +208,9 @@
     <article class="now-card story-part" id="part-4">
       <header class="story-part__head">
         <p class="story-part__kicker"><span data-i18n data-vi="Phần IV" data-en="Part IV">Phần IV</span></p>
-        <h2 class="story-part__title">Chuyến đi bất đắc dĩ</h2>
+        <h2 class="story-part__title" lang="vi">Chuyến đi bất đắc dĩ</h2>
       </header>
-      <div class="story-prose">
+      <div class="story-prose" lang="vi">
         <p>Linh mười sáu tuổi, vừa thi xong lớp mười với điểm văn sát nút trung bình, và trong nhóm chat ba đứa bạn thân ở Sài Gòn, nó gọi chuyến đi năm ngày này là "lệnh lưu đày".</p>
         <p>Suốt gần năm tiếng ngồi xe từ thành phố ra miền duyên hải, Linh cắm chặt hai bên tai nghe chống ồn, gục đầu bên cửa kính chẳng thèm đáp quá ba chữ mỗi lần Sơn hỏi khát nước hay đói bụng. Rời quốc lộ rẽ vào tỉnh lộ ven biển, mặt nhựa bắt đầu bong tróc loang lổ, hai bên đường toàn đìa tôm bỏ hoang nồng mùi bùn mặn quyện với mùi nước mắm ủ từ mấy nhà thùng lợp tôn gỉ sét. Qua khỏi con dốc cát lún tới xóm Gành, vạch sóng trên góc màn hình điện thoại tụt từ 5G xuống chữ <em>E</em> yếu ớt rồi chuyển thẳng thành hai chữ <em>Không có dịch vụ</em>.</p>
         <p>Linh tháo tai nghe, nhăn mặt nhìn ra ngoài cửa kính. Hai bên lối đi hẹp toàn mái tôn thấp lè tè chặn bao tải cát chống gió, mấy giàn tre phơi cá nục ruồi đặc quánh mùi tanh phả thẳng qua khe điều hòa. Cuối dải cát xám, sát mép sóng trắng xóa, một cây tháp tròn quét vôi trắng đã loang lổ rêu đen đứng trơ trọi giữa nắng trưa chói chang.</p>
@@ -219,9 +230,9 @@
     <article class="now-card story-part" id="part-5">
       <header class="story-part__head">
         <p class="story-part__kicker"><span data-i18n data-vi="Phần V" data-en="Part V">Phần V</span></p>
-        <h2 class="story-part__title">Đêm bên phòng đèn</h2>
+        <h2 class="story-part__title" lang="vi">Đêm bên phòng đèn</h2>
       </header>
-      <div class="story-prose">
+      <div class="story-prose" lang="vi">
         <p>Ba ngày tiếp theo trôi qua chậm như nước thủy triều rút buổi trưa.</p>
         <p>Sáu rưỡi sáng Sơn đã mặc áo sơ mi đóng thùng, xách cặp da lên xe chạy ra ủy ban xã hoặc chạy sang bên khu công trường vịnh làm việc với phòng địa chính, tối mịt mới trở về với hơi men bia tiếp khách còn vương trên cổ áo. Linh bị bỏ lại giữa một xóm chài nhỏ xíu không quán trà sữa, không rạp chiếu phim, không sóng mạng. Hết buổi đầu ngồi bó gối trong buồng nhìn trần nhà, sang ngày thứ hai nó đâm ra chán quá hóa liều, xỏ đôi dép nhựa đi lang thang ra tận bãi đá lở dưới chân tháp.</p>
         <p>Ban đầu nó chẳng nói chuyện với ông nội nhiều. Ông Tư cũng không phải mẫu người già hay dỗ dành cháu gái bằng mấy câu chuyện cổ tích. Ông làm gì cứ lầm lũi làm nấy. Trưa nắng gắt, ông kéo đống lưới cước ba màn rách bươm ra dưới tán cây tra già cạnh hiên nhà, lấy đôi chân kẹp một đầu lưới rồi thoăn thoắt luồn chiếc thoi gỗ qua từng mắt lưới rách. Linh ngồi xổm bên cạnh nghịch mấy con ốc mượn hồn bò trên cát hồi lâu, chán quá bèn hỏi trống không:</p>
@@ -249,9 +260,9 @@
     <article class="now-card story-part" id="part-6">
       <header class="story-part__head">
         <p class="story-part__kicker"><span data-i18n data-vi="Phần VI" data-en="Part VI">Phần VI</span></p>
-        <h2 class="story-part__title">Vết rạn</h2>
+        <h2 class="story-part__title" lang="vi">Vết rạn</h2>
       </header>
-      <div class="story-prose">
+      <div class="story-prose" lang="vi">
         <p>Sáng hôm sau trời đứng gió sớm, mới bảy giờ mà nắng đã rát mặt, hơi muối từ bãi đá bốc lên hầm hập như hơi nồi cám. Sơn dậy sớm mặc sơ mi xắn tay, ra lu nước mưa sau chái rửa mặt chuẩn bị chạy xe ra xã họp gấp. Lúc đi ngang cửa buồng trong, ông gọi với vào bảo Linh chạy ra mở cốp ghế sau chiếc SUV lấy giùm ông cuộn dây sạc máy tính để quên tối qua.</p>
         <p>Linh ngái ngủ kéo cửa xe, thò tay vào chiếc cặp da đen đặt chỏng chơ giữa băng ghế. Túi dây sạc mắc vào góc chiếc bìa nhựa trong suốt đựng cuộn bản vẽ khổ lớn, kéo tuột cả tập giấy trượt thẳng xuống sàn nỉ.</p>
         <p>Nó cúi xuống nhặt lên định nhét lại vào cặp thì mắt chợt khựng lại ở dòng chữ in đậm nơi góc phải tờ giấy đầu tiên: <em>MẶT BẰNG TỔNG THỂ GIAI ĐOẠN 2 — PHÂN KHU BIỆT THỰ MŨI ĐÁ DỰNG.</em> Linh trải rộng tờ giấy lên nắp ca-pô nóng ran giữa nắng gắt. Trên nền bản đồ địa hình kẻ nét xanh sắc lẹm, chỗ mỏm đá bazan nhô ra cửa lạch có khoanh một vòng tròn nhỏ ghi chữ <em>Tháp đèn cũ (Hiện trạng)</em>, đè chồng lên ngay bên trên là một khối gạch chéo mực đỏ chói cùng hàng chữ đóng khung: <em>Hạng mục tháo dỡ &amp; san nền — Mốc bàn giao 15/10.</em> Kẹp ngay bên dưới tờ bản vẽ là bản in phối cảnh bóng loáng vẽ mấy căn biệt thự vách kính có hồ bơi tràn viền nhô thẳng ra mép vực đá, ngay đúng chỗ cái tháp trắng nhà ông nội đang đứng. Trên tờ giấy nhớ màu vàng dán mép bản vẽ còn nguyên nét bút bi vuông vức quen thuộc của ba nó: <em>Chốt mức hỗ trợ di dời hộ ông Nguyễn Văn Tư trước 30/9.</em></p>
@@ -275,9 +286,9 @@
     <article class="now-card story-part" id="part-7">
       <header class="story-part__head">
         <p class="story-part__kicker"><span data-i18n data-vi="Phần VII" data-en="Part VII">Phần VII</span></p>
-        <h2 class="story-part__title">Cha và con</h2>
+        <h2 class="story-part__title" lang="vi">Cha và con</h2>
       </header>
-      <div class="story-prose">
+      <div class="story-prose" lang="vi">
         <p>Tối hôm đó trời oi đến ngộp thở. Gió ngoài khơi bỗng lặng bặt từ xẩm tối, từng đàn thiêu thân cánh mỏng bay rào rào chui qua khe cửa bu vào quanh bóng đèn tuýp cũ treo giữa nhà. Mồ hôi rịn ra ướt đẫm cổ áo, dính bết lưng áo thun của Linh.</p>
         <p>Trên bàn gỗ mít đặt giữa gian ngoài, đĩa cá nục chiên giòn và tô rau muống luộc gần như còn nguyên vẹn. Linh gảy vài hạt cơm cho có lệ rồi đặt đũa đứng dậy định dọn mâm xuống bếp cho khuất mắt, nhưng ông Tư gõ nhẹ đầu đũa xuống mép gỗ:</p>
         <p>"Ngồi lại đi con. Có gì nói hết tối nay luôn, mai mốt khỏi phải né mặt nhau."</p>
@@ -302,9 +313,9 @@
     <article class="now-card story-part" id="part-8">
       <header class="story-part__head">
         <p class="story-part__kicker"><span data-i18n data-vi="Phần VIII" data-en="Part VIII">Phần VIII</span></p>
-        <h2 class="story-part__title">Cơn bão số Chín</h2>
+        <h2 class="story-part__title" lang="vi">Cơn bão số Chín</h2>
       </header>
-      <div class="story-prose">
+      <div class="story-prose" lang="vi">
         <p>Chiều hôm sau, chiếc loa truyền thanh xã gắn trên cột điện đầu ngõ rè rè phát bản tin khẩn: áp thấp nhiệt đới ngoài Biển Đông đã tăng cấp thành bão số Chín, đổi hướng đi thẳng vào đất liền ngay trong đêm với sức gió giật trên cấp mười hai.</p>
         <p>Cả xóm Gành nháo nhác chạy bão. Đàn ông cởi trần kéo từng chiếc thúng chai, chiếc ghe máy nhỏ lên tít sâu trong rặng phi lao, dùng dây thừng to bằng cổ tay chằng ngang vào gốc cây; đàn bà con nít xúc cát vào bao tải dứa vác lên đè mép mái tôn. Sơn cởi phăng chiếc sơ mi công sở, mặc tạm cái áo thun sờn vai của ông Tư, xắn ống quần tây lội cát phụ mấy nhà gần bến gánh bao cát cho tới lúc hai bả vai phồng rộp đỏ ửng.</p>
         <p>Tới xẩm tối, chân trời phía đông đen đặc như mực tàu đổ xuống mặt nước. Gió chướng thổi thốc từng cơn rợn gáy, cuốn cát biển quất rát rạt vào bắp chân. Đột nhiên cánh cửa gỗ sau hè bật tung đánh <em>rầm</em>. Ông Sáu chạy xộc vào nhà, chiếc áo mưa cánh dơi rách bươm quấn quanh người, nước nhỏ tong tỏng xuống nền xi măng, mặt cắt không còn hột máu:</p>
@@ -339,9 +350,9 @@
     <article class="now-card story-part" id="part-9">
       <header class="story-part__head">
         <p class="story-part__kicker"><span data-i18n data-vi="Phần IX" data-en="Part IX">Phần IX</span></p>
-        <h2 class="story-part__title">Sau cơn bão</h2>
+        <h2 class="story-part__title" lang="vi">Sau cơn bão</h2>
       </header>
-      <div class="story-prose">
+      <div class="story-prose" lang="vi">
         <p>Sáng ra, bầu trời trên xóm Gành xám xịt như màu tro bếp, mặt biển vẫn còn cuộn những con sóng bạc đầu đục ngầu phù sa. Dọc lối đi cát lún la liệt cành phi lao gãy nát, mấy mảng tôn bay mắc kẹt trên ngọn dừa, rong biển và rác nhựa đánh dạt lên thành đống cao ngang đầu gối sát mép rào đá.</p>
         <p>Gần chín giờ sáng, thằng Tý với tay anh ruột lội bùn đi bộ từ bến lên. Cánh tay trái Tý quấn một dải băng gạc còn thấm vệt đỏ mờ, ống quần xắn tận đùi dính đầy dầu máy đen kịt. Nó xách theo một chiếc xô nhựa đựng nồi cháo trắng nấu gừng nóng hổi với hai con cá mú đen nặng chịch gói vội trong tàu lá chuối rách. Chẳng có bài diễn văn cảm ơn nào cả; Tý chỉ bước tới nắm chặt lấy cổ tay đầy dầu mỡ của ông Tư lắc mạnh hai cái, rồi quay sang nhìn hai bàn tay quấn băng gạc trắng của Sơn gật đầu thật sâu:</p>
         <p>"Đêm qua thiếu cái đèn của chú với anh Sơn ghì trục trên kia, tụi em bỏ xác ngoài Bãi Rạn Cưa rồi. Mấy anh em dưới bến dọn ghe xong trưa nay kéo nhau lên đóng lại giúp chú cái khung kính vỡ trên tháp."</p>
@@ -371,7 +382,7 @@
   <aside class="story-next" aria-label="Đọc tiếp" data-aria-vi="Đọc tiếp" data-aria-en="Read next">
     <p class="story-next__label" data-i18n data-vi="Đọc tiếp truyện ngắn khác" data-en="Read another short story">Đọc tiếp truyện ngắn khác</p>
     <a class="split-row__link" href="../tat-ca-chung-ta-deu-dang-tien-ve-phia-cai-chet-tat-yeu/">
-      <div class="split-row glass-focus">
+      <div class="split-row">
         <div class="split-row__body">
           <h3 class="split-row__title" data-i18n data-vi="Tất cả chúng ta đều đang tiến về phía cái chết tất yếu" data-en="We Are All Moving Toward Inevitable Death">Tất cả chúng ta đều đang tiến về phía cái chết tất yếu</h3>
           <p class="split-row__blurb" data-i18n data-vi="Mười lăm lát cắt phận người từ một hành lang toa tàu đêm ở Việt Nam đến khắp các ngả đường thế giới." data-en="Fifteen human portraits stretching from a quiet night-train corridor in Vietnam across the world.">Mười lăm lát cắt phận người từ một hành lang toa tàu đêm ở Việt Nam đến khắp các ngả đường thế giới.</p>
@@ -411,65 +422,6 @@
 
 </main>
 
-<div class="mast">
-  <div class="mast-dock" id="settingsMenu">
-    <a href="#" id="backLink" class="back-link-icon" data-fallback="../../" aria-label="Quay lại" data-aria-vi="Quay lại" data-aria-en="Go back">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
-    </a>
-    <div class="mast-pill mast-pill--sub">
-      <p class="mast-line">
-        <a href="../../" data-i18n data-vi="← Về Trang Chủ ruii9326" data-en="← Back to ruii9326 Home">← Về Trang Chủ ruii9326</a>
-      </p>
-      <p class="mast-name" data-i18n data-vi="Truyện ngắn" data-en="Short Story">Truyện ngắn</p>
-      <span class="mast-sep" aria-hidden="true"></span>
-      <button class="menu-toggle" type="button" id="settingsMenuToggle" aria-haspopup="true" aria-expanded="false" aria-controls="settingsPopover" aria-label="Cài đặt" data-aria-vi="Cài đặt" data-aria-en="Settings">
-        <span class="menu-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
-      </button>
-    </div>
-    <div class="settings-popover" id="settingsPopover" role="menu">
-      <div class="settings-group">
-        <p class="settings-group-label" data-i18n data-vi="Ngôn ngữ" data-en="Language">Ngôn ngữ</p>
-        <div class="language-switcher" id="languageSwitcher" role="group" aria-label="Ngôn ngữ / Language">
-          <button class="lang-btn active" type="button" data-lang="vi" aria-pressed="true">VI</button>
-          <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
-        </div>
-      </div>
-      <div class="settings-divider" role="separator"></div>
-      <div class="settings-group">
-        <p class="settings-group-label" data-i18n data-vi="Giao diện" data-en="Theme">Giao diện</p>
-        <div class="theme-switcher" id="themeSwitcher" role="group" aria-label="Giao diện sáng / tối" data-aria-vi="Giao diện sáng / tối" data-aria-en="Light / dark theme">
-          <button class="theme-btn active" type="button" data-theme-choice="light" aria-pressed="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-            <span data-i18n data-vi="Sáng" data-en="Light">Sáng</span>
-          </button>
-          <button class="theme-btn" type="button" data-theme-choice="dark" aria-pressed="false">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
-            <span data-i18n data-vi="Tối" data-en="Dark">Tối</span>
-          </button>
-        </div>
-      </div>
-      <div class="settings-divider glass-opt" role="separator"></div>
-      <div class="settings-group glass-opt">
-        <p class="settings-group-label" data-i18n data-vi="Hiệu ứng kính" data-en="Glass effect">Hiệu ứng kính</p>
-        <div class="glass-switcher classic" id="glassSwitcher" role="group" aria-label="Hiệu ứng kính" data-aria-vi="Hiệu ứng kính" data-aria-en="Glass effect">
-          <span class="lg-thumb" aria-hidden="true"></span>
-          <button class="glass-btn" type="button" data-glass-choice="liquid" aria-pressed="false">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5s6 6.2 6 10.5a6 6 0 0 1-12 0C6 8.7 12 2.5 12 2.5Z"/></svg>
-            <span data-i18n data-vi="Liquid" data-en="Liquid">Liquid</span>
-          </button>
-          <button class="glass-btn active" type="button" data-glass-choice="classic" aria-pressed="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/></svg>
-            <span data-i18n data-vi="Cổ điển" data-en="Classic">Cổ điển</span>
-          </button>
-        </div>
-      </div>
-    </div>
-    <button class="to-top" id="toTop" type="button" aria-label="Về mục lục" data-aria-vi="Về mục lục" data-aria-en="Back to contents">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
-    </button>
-  </div>
-</div>
-
 <script>
   window.RUII9326_PAGE = {
     titleVi: 'ruii9326 - Ngọn hải đăng cuối cùng',
@@ -480,6 +432,6 @@
     audioBase: '../../'
   };
 </script>
-<script src="../../script/site.js?v=20261201-4"></script>
+<script src="../../script/site.js?v=20261205-8"></script>
 </body>
 </html>
