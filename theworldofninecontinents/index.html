@@ -174,62 +174,58 @@ h1 {
 
 /* ================= TIỀN TRUYỆN NỔI BẬT & LIÊN KẾT BIÊN NIÊN SỬ ================= */
 #ecumenia, #redivia, #era-voyages { scroll-margin-top: var(--nav-offset); }
+.prequel-wrap {
+  max-width: 820px;
+  margin: 0 auto var(--space-xl);
+  padding: 0 var(--page-gutter);
+}
 .prequel-feature {
-  max-width: 780px;
-  margin: var(--space-xl) auto 0;
-  padding: clamp(1.35rem, 3vw, 1.85rem);
-  text-align: left;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-md) var(--space-xl);
+  padding: clamp(1.3rem, 2.8vw, 1.75rem) clamp(1.35rem, 3.2vw, 2rem);
   background-color: var(--glass-fill-strong);
 }
 .prequel-feature:hover,
 .prequel-feature.is-pressed {
   transform: none;
   background-color: var(--glass-fill-strong);
-  box-shadow: var(--focus-shadow), var(--focus-inner);
-  --rim-o: 1;
+  box-shadow: var(--glass-shadow), var(--glass-inner);
+  --rim-o: 0.9;
 }
-.prequel-feature__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-sm) var(--space-md);
-  margin-bottom: var(--space-sm);
+.prequel-feature__body {
+  min-width: 0;
 }
 .prequel-feature__title {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(1.45rem, 2.4vw + 0.65rem, 1.95rem);
+  font-size: clamp(1.38rem, 2.2vw + 0.6rem, 1.82rem);
   line-height: 1.15;
-  margin: 0;
+  margin: 0 0 0.3rem;
   color: var(--color-ink);
   text-wrap: balance;
 }
 .prequel-feature__meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-xs);
-  margin: 0 0 var(--space-md);
-}
-.prequel-feature__foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-sm) var(--space-md);
-  padding-top: var(--space-sm);
-  border-top: 1px solid var(--glass-rim-lo);
-}
-.prequel-feature__note {
-  margin: 0;
-  font-size: var(--text-sm);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-md);
   color: var(--color-ink-soft);
+  margin: 0 0 var(--space-xs);
+}
+.prequel-feature__desc {
+  font-size: var(--text-sm);
+  line-height: 1.62;
+  color: var(--color-ink-soft);
+  margin: 0;
+  max-width: 56ch;
 }
 .prequel-cta {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.45rem;
-  padding: 0.62rem 1.25rem;
+  padding: 0.68rem 1.35rem;
   border-radius: var(--radius-pill);
   background: linear-gradient(135deg, #A8532A, #C99A3E);
   color: #FFF9EE;
@@ -237,6 +233,7 @@ h1 {
   font-weight: 700;
   letter-spacing: 0.03em;
   text-decoration: none;
+  white-space: nowrap;
   box-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.45), 0 8px 20px -8px oklch(45% 0.12 45 / 0.5);
   transition: transform var(--dur-spring) var(--spring), filter var(--dur-short) ease;
 }
@@ -246,13 +243,22 @@ h1 {
 }
 .prequel-cta:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 .prequel-cta svg { width: 16px; height: 16px; flex: none; transition: transform var(--dur-spring) var(--spring); }
+@media (max-width: 44rem) {
+  .prequel-feature {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+  .prequel-cta {
+    justify-self: start;
+  }
+}
 
 .tl-chronicle-link {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
   margin-top: var(--space-sm);
-  padding: 0.5rem 0.9rem;
+  padding: 0.48rem 0.88rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--color-accent-gold-border);
   background: var(--glass-fill-lite);
@@ -305,33 +311,26 @@ h1 {
     <p class="hero-copy reveal" style="--i:4" data-i18n data-vi="Toàn bộ quy luật ma pháp, bản đồ địa chính trị và biên niên sử đã hoàn tất. Hiện tác phẩm đang trong giai đoạn hoàn thiện dàn nhân vật trước khi những chương truyện đầu tiên chính thức lên sóng." data-en="The laws of magic, geopolitical maps, and historical chronicles are complete. The ensemble cast is now being finalized before the first chapters are published.">Toàn bộ quy luật ma pháp, bản đồ địa chính trị và biên niên sử đã hoàn tất. Hiện tác phẩm đang trong giai đoạn hoàn thiện dàn nhân vật trước khi những chương truyện đầu tiên chính thức lên sóng.</p>
     <div class="strip reveal" style="--i:5" role="list" aria-label="Trạng thái" data-aria-vi="Trạng thái" data-aria-en="Status">
       <span class="mini-pill" role="listitem"><span class="dot dot--done" aria-hidden="true"></span><span data-i18n data-vi="Thế giới: Đã Hoàn Tất Nền Móng" data-en="World: Foundation Complete">Thế giới: Đã Hoàn Tất Nền Móng</span></span>
-      <span class="mini-pill" role="listitem"><span class="dot dot--done" aria-hidden="true"></span><span data-i18n data-vi="Tiền truyện: Đã Phát Hành (18 Chương)" data-en="Prequel: Released (18 Chapters)">Tiền truyện: Đã Phát Hành (18 Chương)</span></span>
+      <span class="mini-pill" role="listitem"><span class="dot dot--done" aria-hidden="true"></span><span data-i18n data-vi="Tiền truyện: Đã Phát Hành" data-en="Prequel: Released">Tiền truyện: Đã Phát Hành</span></span>
       <span class="mini-pill" role="listitem"><span class="dot dot--active" aria-hidden="true"></span><span data-i18n data-vi="Nhân vật: Đang Hoàn Thiện" data-en="Cast: In Progress">Nhân vật: Đang Hoàn Thiện</span></span>
       <span class="mini-pill" role="listitem"><span class="dot dot--seed" aria-hidden="true"></span><span data-i18n data-vi="Chính văn: Chưa Đăng Tải" data-en="Chapters: Not Yet Posted">Chính văn: Chưa Đăng Tải</span></span>
     </div>
-
-    <article class="prequel-feature now-card glass-focus reveal" style="--i:6" aria-labelledby="prequelTitle">
-      <div class="prequel-feature__head">
-        <div>
-          <p class="card-kicker" data-i18n data-vi="Tiền truyện đã phát hành · Tác phẩm đầu tiên" data-en="Released Prequel · Inaugural Work">Tiền truyện đã phát hành · Tác phẩm đầu tiên</p>
-          <h2 class="prequel-feature__title" id="prequelTitle" data-i18n data-vi="Hành Trình Của Lyra: Dấu Chân Nơi Thời Gian Dừng Lại" data-en="The Journey of Lyra: Footsteps Where Time Stood Still">Hành Trình Của Lyra: Dấu Chân Nơi Thời Gian Dừng Lại</h2>
-        </div>
-      </div>
-      <div class="prequel-feature__meta">
-        <span class="mini-pill"><span class="dot dot--done" aria-hidden="true"></span><span data-i18n data-vi="18 Chương · Hoàn Chỉnh" data-en="18 Chapters · Complete">18 Chương · Hoàn Chỉnh</span></span>
-        <span class="mini-pill" data-i18n data-vi="Thời Đại Hải Trình" data-en="Age of Great Voyages">Thời Đại Hải Trình</span>
-        <span class="mini-pill" data-i18n data-vi="Vương quốc Clairmont · Ecumenia" data-en="Kingdom of Clairmont · Ecumenia">Vương quốc Clairmont · Ecumenia</span>
-      </div>
-      <p class="card-text" data-i18n data-vi="Theo chân cô gái mồ côi Lyra và chú cún nhỏ Pippi rời ngôi làng Oakhaven bên bìa rừng Rễ Bạc để lần theo dấu vết cổ vật Redivia bị phong ấn — câu chuyện mở màn về quy luật hoàn trả của Mana Tụ, Mana Tán và những dấu chân còn lưu lại giữa dòng chảy thời gian." data-en="Follow orphan girl Lyra and her little dog Pippi as they leave Oakhaven village by the Silver-Root woods to trace a sealed Redivia relic — an opening tale of Condensed and Dispersed Mana, reciprocity, and footsteps preserved where time stood still.">Theo chân cô gái mồ côi Lyra và chú cún nhỏ Pippi rời ngôi làng Oakhaven bên bìa rừng Rễ Bạc để lần theo dấu vết cổ vật Redivia bị phong ấn — câu chuyện mở màn về quy luật hoàn trả của Mana Tụ, Mana Tán và những dấu chân còn lưu lại giữa dòng chảy thời gian.</p>
-      <div class="prequel-feature__foot">
-        <p class="prequel-feature__note" data-i18n data-vi="Trình đọc tiểu thuyết trực tiếp · Lưu tiến độ tự động" data-en="Built-in novel reader · Auto-saves reading progress">Trình đọc tiểu thuyết trực tiếp · Lưu tiến độ tự động</p>
-        <a class="prequel-cta" href="./stories/lyra/">
-          <span data-i18n data-vi="Đọc ngay" data-en="Read now">Đọc ngay</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-      </div>
-    </article>
   </section>
+
+  <div class="prequel-wrap reveal" style="--i:6">
+    <article class="prequel-feature now-card" aria-labelledby="prequelTitle">
+      <div class="prequel-feature__body">
+        <p class="card-kicker" data-i18n data-vi="Tiền truyện đã phát hành" data-en="Released Prequel">Tiền truyện đã phát hành</p>
+        <h2 class="prequel-feature__title" id="prequelTitle" data-i18n data-vi="Hành Trình Của Lyra: Dấu Chân Nơi Thời Gian Dừng Lại" data-en="The Journey of Lyra: Footsteps Where Time Stood Still">Hành Trình Của Lyra: Dấu Chân Nơi Thời Gian Dừng Lại</h2>
+        <p class="prequel-feature__meta" data-i18n data-vi="18 chương · Thời Đại Hải Trình · Vương quốc Clairmont, đại lục Ecumenia" data-en="18 chapters · Age of Great Voyages · Kingdom of Clairmont, Ecumenia">18 chương · Thời Đại Hải Trình · Vương quốc Clairmont, đại lục Ecumenia</p>
+        <p class="prequel-feature__desc" data-i18n data-vi="Theo chân cô gái mồ côi Lyra và chú cún nhỏ Pippi rời làng Oakhaven bên bìa rừng Rễ Bạc để lần theo dấu vết một cổ vật Redivia bị phong ấn." data-en="Follow orphan girl Lyra and her dog Pippi from Oakhaven village by the Silver-Root woods as they trace a sealed Redivia relic.">Theo chân cô gái mồ côi Lyra và chú cún nhỏ Pippi rời làng Oakhaven bên bìa rừng Rễ Bạc để lần theo dấu vết một cổ vật Redivia bị phong ấn.</p>
+      </div>
+      <a class="prequel-cta" href="./stories/lyra/">
+        <span data-i18n data-vi="Đọc ngay" data-en="Read now">Đọc ngay</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </article>
+  </div>
 
   <nav class="toc" id="toc" aria-label="Mục lục" data-aria-vi="Mục lục" data-aria-en="Contents">
     <div class="toc-card glass-focus">

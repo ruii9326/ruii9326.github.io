@@ -17,6 +17,7 @@
   var root = document.documentElement;
   var progressBar = document.getElementById('readingProgressBar');
   var topbarBadge = document.getElementById('topbarChapterBadge');
+  var chapterPosLabel = document.getElementById('chapterPosLabel');
   var tocToggleBtn = document.getElementById('tocToggleBtn');
   var tocCloseBtn = document.getElementById('tocCloseBtn');
   var tocDrawer = document.getElementById('tocDrawer');
@@ -25,6 +26,9 @@
   var drawerCountLabel = document.getElementById('drawerCountLabel');
   var drawerTitleEl = document.getElementById('drawerTitle');
 
+  var displayMenuWrap = document.getElementById('displayMenuWrap');
+  var displayToggleBtn = document.getElementById('displayToggleBtn');
+  var displayPopover = document.getElementById('displayPopover');
   var fontDecBtn = document.getElementById('fontDecBtn');
   var fontIncBtn = document.getElementById('fontIncBtn');
   var fontSizeVal = document.getElementById('fontSizeVal');
@@ -248,7 +252,21 @@
     if (!preludeCard || !preludeToggleBtn || !preludeToggleText) return;
     preludeCard.classList.toggle('is-collapsed', !expanded);
     preludeToggleBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-    preludeToggleText.textContent = expanded ? 'Thu gọn' : 'Bối cảnh Lore';
+    preludeToggleText.textContent = expanded ? 'Thu gọn phần mở đầu' : 'Xem bối cảnh Lore';
+  }
+
+  /* ================= HỘP TÙY CHỈNH HIỂN THỊ ================= */
+  function closeDisplayPopover() {
+    if (!displayPopover || !displayToggleBtn || displayPopover.hidden) return;
+    displayPopover.hidden = true;
+    displayToggleBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  function toggleDisplayPopover() {
+    if (!displayPopover || !displayToggleBtn) return;
+    var nextOpen = displayPopover.hidden;
+    displayPopover.hidden = !nextOpen;
+    displayToggleBtn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
   }
 
   /* ================= NGĂN KÉO MỤC LỤC ================= */
@@ -348,6 +366,7 @@
     chapterHeading.textContent = ch.title;
     chapterContent.innerHTML = renderBlocksToHtml(ch.blocks);
     topbarBadge.textContent = (safeIdx + 1) + '/' + total;
+    if (chapterPosLabel) chapterPosLabel.textContent = ch.label + ' / ' + total;
 
     prevButtons.forEach(function (btn) {
       btn.disabled = safeIdx === 0;
@@ -501,17 +520,32 @@
 
   if (tocToggleBtn) {
     tocToggleBtn.addEventListener('click', function () {
+      closeDisplayPopover();
       if (isDrawerOpen()) closeDrawer();
       else openDrawer();
     });
   }
 
+  if (displayToggleBtn) {
+    displayToggleBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      toggleDisplayPopover();
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    if (displayMenuWrap && !displayMenuWrap.contains(e.target)) {
+      closeDisplayPopover();
+    }
+  });
+
   if (tocCloseBtn) tocCloseBtn.addEventListener('click', closeDrawer);
   if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeDrawer);
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && isDrawerOpen()) {
-      closeDrawer();
+    if (e.key === 'Escape') {
+      if (isDrawerOpen()) closeDrawer();
+      else closeDisplayPopover();
     }
   });
 

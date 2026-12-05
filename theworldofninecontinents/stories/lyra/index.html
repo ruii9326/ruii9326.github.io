@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../../../tokens.css?v=20261130">
-<link rel="stylesheet" href="./reader.css?v=1">
+<link rel="stylesheet" href="./reader.css?v=2">
 </head>
 <body>
 
@@ -44,38 +44,53 @@
 
 <header class="reader-topbar" id="readerTopbar">
   <div class="reader-topbar__inner">
-    <div class="reader-topbar__left">
-      <a class="reader-btn reader-btn--ghost" href="../../index.html" aria-label="Về trang chủ Lore">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
-        <span class="reader-btn__label">Trang chủ Lore</span>
-      </a>
-      <button class="reader-btn reader-btn--toc" type="button" id="tocToggleBtn" aria-expanded="false" aria-controls="tocDrawer">
+    <a class="topbar-home" href="../../index.html" aria-label="Về trang chủ The World of Nine Continents">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      <span class="topbar-home__full">The World of Nine Continents</span>
+      <span class="topbar-home__short">Lore</span>
+    </a>
+
+    <div class="reader-topbar__actions">
+      <button class="reader-btn" type="button" id="tocToggleBtn" aria-expanded="false" aria-controls="tocDrawer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-        <span class="reader-btn__label">Mục lục</span>
+        <span>Mục lục</span>
         <span class="reader-toc-badge" id="topbarChapterBadge">1/18</span>
       </button>
-    </div>
 
-    <div class="reader-topbar__right" aria-label="Tùy chỉnh hiển thị đọc truyện">
-      <div class="font-control" role="group" aria-label="Cỡ chữ">
-        <button class="reader-icon-btn" type="button" id="fontDecBtn" aria-label="Giảm cỡ chữ" title="Giảm cỡ chữ">A−</button>
-        <span class="font-control__val" id="fontSizeVal" aria-live="polite">18px</span>
-        <button class="reader-icon-btn" type="button" id="fontIncBtn" aria-label="Tăng cỡ chữ" title="Tăng cỡ chữ">A+</button>
-      </div>
+      <div class="display-menu-wrap" id="displayMenuWrap">
+        <button class="reader-btn" type="button" id="displayToggleBtn" aria-expanded="false" aria-controls="displayPopover" aria-label="Tùy chỉnh hiển thị">
+          <span class="aa-glyph" aria-hidden="true">Aa</span>
+          <span class="display-btn__label">Hiển thị</span>
+        </button>
 
-      <div class="theme-control" role="group" aria-label="Chế độ nền đọc truyện">
-        <button class="theme-chip" type="button" data-theme-opt="light" aria-pressed="true" title="Nền Sáng">
-          <span class="theme-chip__swatch theme-chip__swatch--light" aria-hidden="true"></span>
-          <span class="theme-chip__text">Sáng</span>
-        </button>
-        <button class="theme-chip" type="button" data-theme-opt="sepia" aria-pressed="false" title="Nền Giấy ngà Sepia">
-          <span class="theme-chip__swatch theme-chip__swatch--sepia" aria-hidden="true"></span>
-          <span class="theme-chip__text">Sepia</span>
-        </button>
-        <button class="theme-chip" type="button" data-theme-opt="dark" aria-pressed="false" title="Nền Tối">
-          <span class="theme-chip__swatch theme-chip__swatch--dark" aria-hidden="true"></span>
-          <span class="theme-chip__text">Tối</span>
-        </button>
+        <div class="display-popover" id="displayPopover" role="dialog" aria-label="Tùy chỉnh nền và cỡ chữ" hidden>
+          <div class="display-popover__group">
+            <p class="display-popover__label">Chế độ nền</p>
+            <div class="theme-control" role="group" aria-label="Chế độ nền đọc truyện">
+              <button class="theme-chip" type="button" data-theme-opt="light" aria-pressed="true">
+                <span class="theme-chip__swatch theme-chip__swatch--light" aria-hidden="true"></span>
+                <span>Sáng</span>
+              </button>
+              <button class="theme-chip" type="button" data-theme-opt="sepia" aria-pressed="false">
+                <span class="theme-chip__swatch theme-chip__swatch--sepia" aria-hidden="true"></span>
+                <span>Sepia</span>
+              </button>
+              <button class="theme-chip" type="button" data-theme-opt="dark" aria-pressed="false">
+                <span class="theme-chip__swatch theme-chip__swatch--dark" aria-hidden="true"></span>
+                <span>Tối</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="display-popover__group">
+            <p class="display-popover__label">Cỡ chữ</p>
+            <div class="font-control" role="group" aria-label="Cỡ chữ">
+              <button class="reader-icon-btn" type="button" id="fontDecBtn" aria-label="Giảm cỡ chữ">A−</button>
+              <span class="font-control__val" id="fontSizeVal" aria-live="polite">18px</span>
+              <button class="reader-icon-btn" type="button" id="fontIncBtn" aria-label="Tăng cỡ chữ">A+</button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -85,7 +100,7 @@
 <aside class="toc-drawer" id="tocDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
   <div class="toc-drawer__head">
     <div>
-      <p class="toc-drawer__eyebrow">Tiền truyện · Thời Đại Hải Trình</p>
+      <p class="toc-drawer__eyebrow">The World of Nine Continents · Tiền truyện</p>
       <h2 class="toc-drawer__title" id="drawerTitle">Hành Trình Của Lyra</h2>
     </div>
     <button class="reader-icon-btn" type="button" id="tocCloseBtn" aria-label="Đóng mục lục">
@@ -94,7 +109,7 @@
   </div>
 
   <div class="toc-drawer__lore">
-    <p class="toc-drawer__section-label">Bối cảnh liên kết Lore</p>
+    <p class="toc-drawer__section-label">Liên kết Lore trên trang chủ</p>
     <div class="lore-tags lore-tags--compact">
       <a class="lore-tag" href="../../index.html#era-voyages">Thời Đại Hải Trình</a>
       <a class="lore-tag" href="../../index.html#ecumenia">Đại lục Ecumenia</a>
@@ -105,7 +120,7 @@
   </div>
 
   <div class="toc-drawer__list-wrap">
-    <p class="toc-drawer__section-label" id="drawerCountLabel">Danh sách chương (18 chương)</p>
+    <p class="toc-drawer__section-label" id="drawerCountLabel">18 chương</p>
     <ol class="drawer-chapters" id="drawerChapterList"></ol>
   </div>
 </aside>
@@ -113,40 +128,30 @@
 <main class="reader-main" id="main">
   <!-- Trang bìa / Khung bối cảnh mở đầu -->
   <section class="story-prelude" id="storyPrelude" aria-labelledby="storyBookTitle">
-    <div class="prelude-card" id="preludeCard">
-      <div class="prelude-card__top">
-        <div>
-          <p class="prelude-eyebrow">Tiền truyện · Tác phẩm đầu tiên của Thế Giới Chín Đại Lục</p>
-          <h1 class="prelude-title" id="storyBookTitle">Hành Trình Của Lyra: Dấu Chân Nơi Thời Gian Dừng Lại</h1>
-        </div>
-        <button class="prelude-toggle" type="button" id="preludeToggleBtn" aria-expanded="true" aria-controls="preludeBody">
-          <span id="preludeToggleText">Thu gọn</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
-        </button>
-      </div>
+    <div class="prelude-frame" id="preludeCard">
+      <p class="prelude-eyebrow">Tiền truyện · The World of Nine Continents</p>
+      <h1 class="prelude-title" id="storyBookTitle">Hành Trình Của Lyra: Dấu Chân Nơi Thời Gian Dừng Lại</h1>
+      <p class="prelude-subtitle">18 chương · Thời Đại Hải Trình · Vương quốc Clairmont, đại lục Ecumenia</p>
 
       <div class="prelude-body" id="preludeBody">
         <p class="prelude-summary">
-          Giữa những năm rực rỡ của <strong>Thời Đại Hải Trình</strong>, tại ngôi làng Oakhaven nằm sát bìa rừng Rễ Bạc ở biên giới phía đông vương quốc <strong>Clairmont</strong> trên đại lục <strong>Ecumenia</strong>, cô gái mồ côi Lyra cùng chú cún nhỏ Pippi vô tình chạm phải dấu vết của một cổ vật <strong>Redivia</strong> bị phong ấn. Từ chuyến đi tìm câu trả lời về sự cân bằng giữa <strong>Mana Tụ và Mana Tán</strong>, hai người bạn nhỏ bước vào hành trình vượt biển cùng người Đại Chiêm, đối mặt với thành phố dừng lại Vesperin và cái giá dịu dàng của sự hoàn trả.
+          Tại ngôi làng Oakhaven bên bìa rừng Rễ Bạc thuộc biên giới phía đông vương quốc Clairmont, cô gái mồ côi Lyra và chú cún nhỏ Pippi vô tình chạm phải dấu vết của một cổ vật Redivia bị phong ấn — mở đầu chuyến hành trình vượt biển cùng người Đại Chiêm đi tìm câu trả lời cho quy luật hoàn trả giữa Mana Tụ và Mana Tán.
         </p>
 
-        <div class="prelude-meta">
-          <span class="prelude-pill">18 chương · Hoàn chỉnh</span>
-          <span class="prelude-pill">Thời Đại Hải Trình (TL −700 đến −120)</span>
-          <span class="prelude-pill">Tác giả: ruii9326</span>
-        </div>
-
-        <div class="prelude-lore">
-          <p class="prelude-lore__label">Từ khóa bối cảnh (liên kết về trang chủ Lore):</p>
-          <div class="lore-tags" aria-label="Từ khóa bối cảnh Lore">
-            <a class="lore-tag" href="../../index.html#era-voyages">Thời Đại Hải Trình</a>
-            <a class="lore-tag" href="../../index.html#ecumenia">Đại lục Ecumenia</a>
-            <a class="lore-tag" href="../../index.html#ecumenia">Vương quốc Clairmont</a>
-            <a class="lore-tag" href="../../index.html#redivia">Trường phái Redivia</a>
-            <a class="lore-tag" href="../../index.html#magic">Mana Tụ và Mana Tán</a>
-          </div>
-        </div>
+        <nav class="lore-links-row" aria-label="Từ khóa bối cảnh Lore">
+          <span class="lore-links-row__label">Bối cảnh Lore:</span>
+          <a class="lore-tag" href="../../index.html#era-voyages">Thời Đại Hải Trình</a>
+          <a class="lore-tag" href="../../index.html#ecumenia">Đại lục Ecumenia</a>
+          <a class="lore-tag" href="../../index.html#ecumenia">Vương quốc Clairmont</a>
+          <a class="lore-tag" href="../../index.html#redivia">Trường phái Redivia</a>
+          <a class="lore-tag" href="../../index.html#magic">Mana Tụ và Mana Tán</a>
+        </nav>
       </div>
+
+      <button class="prelude-toggle" type="button" id="preludeToggleBtn" aria-expanded="true" aria-controls="preludeBody">
+        <span id="preludeToggleText">Thu gọn phần mở đầu</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+      </button>
     </div>
   </section>
 
@@ -162,12 +167,12 @@
   <!-- Khung đọc chương -->
   <article class="chapter-shell" id="chapterShell" hidden aria-labelledby="chapterHeading">
     <nav class="chapter-nav chapter-nav--top" aria-label="Điều hướng đầu chương">
-      <button class="reader-btn" type="button" data-action="prev">
+      <button class="chapter-nav__link" type="button" data-action="prev">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
         <span>Chương trước</span>
       </button>
-      <a class="reader-btn reader-btn--ghost" href="../../index.html">Về trang chủ Lore</a>
-      <button class="reader-btn reader-btn--primary" type="button" data-action="next">
+      <span class="chapter-nav__pos" id="chapterPosLabel">Chương 1 / 18</span>
+      <button class="chapter-nav__link" type="button" data-action="next">
         <span>Chương sau</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
       </button>
@@ -210,6 +215,6 @@
     defaultTitle: 'Hành Trình Của Lyra: Dấu Chân Nơi Thời Gian Dừng Lại'
   };
 </script>
-<script src="./reader.js?v=1"></script>
+<script src="./reader.js?v=2"></script>
 </body>
 </html>
