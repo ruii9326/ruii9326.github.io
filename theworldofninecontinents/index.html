@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<script src="../script/appearance.js?v=20261205-10"></script>
+<script src="../script/appearance.js?v=20261206-10"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ruii9326 - The World of Nine Continents</title>
 <meta name="description" content="The World of Nine Continents - tiểu thuyết giả tưởng dài kỳ của ruii9326: chín đại lục, bảy chủng tộc, mười bảy vương quốc cùng quy luật tuần hoàn của mana Tụ và mana Tán.">
@@ -19,10 +19,11 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../style/fonts.css?v=20261205-4">
-<link rel="stylesheet" href="../tokens.css?v=20261205-10">
-<link rel="stylesheet" href="../style/site.css?v=20261205-12">
-<link rel="stylesheet" href="../style/world.css?v=20261205-11">
+<link rel="stylesheet" href="../style/fonts.css?v=20261206-4">
+<link rel="stylesheet" href="../tokens.css?v=20261206-10">
+<link rel="stylesheet" href="../style/site.css?v=20261206-12">
+<link rel="stylesheet" href="../style/world.css?v=20261206-11">
+<link rel="stylesheet" href="../style/ornament.css?v=20261206-1">
 </head>
 <body class="page-world">
 
@@ -31,15 +32,18 @@
 <header class="mast">
   <div class="mast-dock" id="settingsMenu">
     <div class="mast-pill mast-pill--sub">
-      <p class="mast-line">
-        <a href="../" data-i18n data-vi="Trang chủ" data-en="Home">Trang chủ</a>
-      </p>
-      <p class="mast-name">The World of Nine Continents</p>
-      <div class="mast-tools" id="mastTools">
+      <div class="mast-lead">
         <button class="mast-contents" type="button" id="tocToggleBtn" aria-expanded="false" aria-controls="tocDrawer">
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M3 5h14M3 10h11M3 15h8"/></svg>
           <span data-i18n data-vi="Mục lục" data-en="Contents">Mục lục</span>
         </button>
+        <a class="mast-back" id="mastBack" href="../" data-default="home" aria-label="Quay lại Trang chủ ruii9326" data-aria-vi="Quay lại Trang chủ ruii9326" data-aria-en="Back to ruii9326 home">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>
+          <span class="mast-back__label" data-back-label data-i18n data-vi="Trang chủ" data-en="Home">Trang chủ</span>
+        </a>
+      </div>
+      <p class="mast-name">The World of Nine Continents</p>
+      <div class="mast-tools" id="mastTools">
         <button class="menu-toggle" type="button" id="settingsMenuToggle" aria-expanded="false" aria-controls="settingsPopover">
           <span class="type-mark" aria-hidden="true">Aa</span><span data-i18n data-vi="Hiển thị" data-en="Display">Hiển thị</span>
         </button>
@@ -512,6 +516,7 @@
     audioBase: '../'
   };
 </script>
-<script src="../script/site.js?v=20261205-11"></script>
+<script src="../script/backnav.js?v=20261206-1"></script>
+<script src="../script/site.js?v=20261206-11"></script>
 </body>
 </html>
