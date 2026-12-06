@@ -5,7 +5,8 @@
 
 :root {
   --reader-width: 690px;
-  --topbar-h: 54px;
+  --topbar-h: 3.55rem;
+  --page-gutter: clamp(1.2rem, 5vw, 4rem);
 }
 
 *, *::before, *::after {
@@ -60,10 +61,10 @@ button { font-family: inherit; }
 
 .reader-topbar__inner {
   position: relative;
-  max-width: min(100%, 61.5rem);
+  width: min(100% - var(--page-gutter) * 2, 61.5rem);
   height: var(--topbar-h);
   margin: 0 auto;
-  padding: 0 1.25rem;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -89,7 +90,7 @@ button { font-family: inherit; }
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
-    max-width: calc(100% - 26rem);
+    max-width: calc(100% - 30rem);
     overflow: hidden;
     text-overflow: ellipsis;
     text-align: center;
@@ -126,6 +127,28 @@ button { font-family: inherit; }
 }
 
 .topbar-home__short { display: none; }
+
+/* Cụm bên trái: Mục lục khoá cứng ở mép trái, nút quay lại nằm ngay sau. */
+.topbar-lead {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.topbar-home {
+  max-width: 11rem;
+  margin-inline-start: 0.3rem;
+  padding-inline: 0.55rem 0.35rem;
+}
+.topbar-home__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.topbar-home:hover svg { transform: translateX(-2px); }
+@media (prefers-reduced-motion: reduce) { .topbar-home:hover svg { transform: none; } }
 
 .reader-topbar__actions {
   display: flex;
@@ -846,9 +869,7 @@ button { font-family: inherit; }
 }
 
 @media (max-width: 40rem) {
-  .reader-topbar__inner { padding: 0 0.85rem; }
-  .topbar-home__full { display: none; }
-  .topbar-home__short { display: inline; }
+  .topbar-home { max-width: 8.6rem; font-size: 1.04rem; }
   .display-btn__label { display: none; }
   #tocToggleBtn { min-width: 6.4rem; }
   #displayToggleBtn { min-width: 2.55rem; padding-inline: 0.45rem; }
