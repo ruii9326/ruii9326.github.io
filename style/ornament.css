@@ -206,22 +206,6 @@ main { overflow-x: clip; }
 .toc-drawer > * { position: relative; z-index: 1; }
 .toc-drawer > .toc-drawer__head { z-index: 2; }
 
-/* vòng la bàn mờ ở đáy ngăn */
-.toc-drawer::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 50%;
-  inset-block-end: -9rem;
-  width: 30rem;
-  aspect-ratio: 1;
-  transform: translateX(-50%);
-  background: var(--orn-rings) center / contain no-repeat;
-  opacity: calc(var(--orn-ring-opacity) * .85);
-  -webkit-mask-image: radial-gradient(circle, #000 26%, transparent 68%);
-  mask-image: radial-gradient(circle, #000 26%, transparent 68%);
-  pointer-events: none;
-  z-index: 0;
-}
 /* khung vàng mảnh bao quanh, bốn góc đậm hơn */
 .toc-drawer::after {
   --orn-g: linear-gradient(var(--orn-corner), var(--orn-corner));
@@ -316,3 +300,22 @@ main { overflow-x: clip; }
   transform: rotate(45deg);
 }
 .lore-tag { gap: .32rem; }
+
+/* câu slogan / thành ngữ ở cuối ngăn mục lục */
+.toc-drawer__motto {
+  flex: none;
+  margin: 0;
+  padding: 0 1.8rem 1.9rem;
+  color: var(--color-ink-soft);
+  font: italic 600 1.18rem/1.38 var(--font-display);
+  text-align: center;
+  text-wrap: balance;
+}
+.toc-drawer__motto::before {
+  content: "";
+  display: block;
+  height: 26px;
+  margin: 0 -1.8rem .75rem;
+  background: var(--orn-rule);
+}
+@media (max-height: 40rem) { .toc-drawer__motto { display: none; } }
