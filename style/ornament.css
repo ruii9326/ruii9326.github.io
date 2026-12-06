@@ -1,0 +1,179 @@
+/* ornament.css - lớp trang trí cho toàn bộ trang.
+ * Gồm: thanh trên (đường kẻ đôi + huy hiệu la bàn), nền giấy có hạt và quầng sáng,
+ * vòng la bàn mờ sau phần đầu trang, khung bảng kiểu bìa sách.
+ * Muốn quay lại giao diện phẳng: xoá dòng <link> trỏ tới file này trong các trang.
+ */
+
+:root {
+  --orn-gold: var(--color-accent-gold);
+  --orn-line: color-mix(in srgb, var(--color-accent-gold) 62%, var(--color-rule));
+  --orn-glow: rgb(255 208 128 / .34);
+  --orn-corner: color-mix(in srgb, var(--color-accent-gold) 78%, transparent);
+  --orn-plate-shadow: 0 1px 0 rgb(255 255 255 / .75) inset, 0 16px 28px -22px rgb(94 56 12 / .5);
+  --orn-soft-shadow: 0 12px 22px -20px rgb(94 56 12 / .42);
+  --orn-ring-opacity: .55;
+
+  --orn-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1l2.97 8.03L23 12l-8.03 2.97L12 23l-2.97-8.03L1 12l8.03-2.97z' fill='%23c98116'/%3E%3C/svg%3E");
+  --orn-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' x='0' y='0' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.6 0 0 0 .68  0 .6 0 0 .66  0 0 .6 0 .62  0 0 0 0 .22'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  --orn-rings: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' fill='none' stroke='%23c98116' stroke-width='1'%3E%3Ccircle cx='200' cy='200' r='72' opacity='.6'/%3E%3Ccircle cx='200' cy='200' r='112' opacity='.45' stroke-dasharray='2 7'/%3E%3Ccircle cx='200' cy='200' r='152' opacity='.38'/%3E%3Ccircle cx='200' cy='200' r='192' opacity='.24' stroke-dasharray='1 5'/%3E%3Cpath d='M200 4v40M200 356v40M4 200h40M356 200h40' opacity='.55'/%3E%3Cpath d='M62 62l22 22M338 62l-22 22M62 338l22-22M338 338l-22-22' opacity='.32'/%3E%3C/svg%3E");
+}
+
+:root:is([data-theme="sepia"], [data-reader-theme="sepia"]) {
+  --orn-glow: rgb(214 150 60 / .26);
+  --orn-plate-shadow: 0 1px 0 rgb(255 248 230 / .5) inset, 0 16px 28px -22px rgb(84 48 8 / .55);
+  --orn-soft-shadow: 0 12px 22px -20px rgb(84 48 8 / .5);
+  --orn-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' x='0' y='0' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.6 0 0 0 .645  0 .6 0 0 .586  0 0 .6 0 .473  0 0 0 0 .22'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+:root:is([data-theme="dark"], [data-reader-theme="dark"]) {
+  --orn-gold: var(--color-accent-gold);
+  --orn-line: color-mix(in srgb, var(--color-accent-gold) 55%, var(--color-rule));
+  --orn-glow: rgb(243 156 52 / .11);
+  --orn-corner: color-mix(in srgb, var(--color-accent-gold) 62%, transparent);
+  --orn-plate-shadow: 0 1px 0 rgb(255 232 196 / .045) inset, 0 18px 30px -22px rgb(0 0 0 / .75);
+  --orn-soft-shadow: 0 12px 22px -18px rgb(0 0 0 / .7);
+  --orn-ring-opacity: .4;
+  --orn-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1l2.97 8.03L23 12l-8.03 2.97L12 23l-2.97-8.03L1 12l8.03-2.97z' fill='%23e09124'/%3E%3C/svg%3E");
+  --orn-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' x='0' y='0' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.9 0 0 0 0  0 .75 0 0 0  0 0 .5 0 0  0 0 0 0 .03'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ================= NỀN GIẤY ================= */
+body {
+  background-image:
+    radial-gradient(62rem 26rem at 50% -7rem, var(--orn-glow), transparent 72%),
+    var(--orn-grain);
+  background-repeat: no-repeat, repeat;
+}
+main { overflow-x: clip; }
+
+/* ================= THANH TRÊN ================= */
+.mast,
+.reader-topbar {
+  background-image:
+    linear-gradient(to bottom, color-mix(in srgb, var(--paper-raised) 60%, transparent), transparent 70%),
+    var(--orn-grain);
+}
+
+/* đường kẻ thứ hai, mờ dần về hai mép, nằm sát dưới đường viền */
+.mast::before,
+.reader-topbar::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -5px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--orn-line) 16%, var(--orn-line) 84%, transparent);
+  opacity: .75;
+  pointer-events: none;
+}
+
+/* huy hiệu la bàn nằm giữa hai đường kẻ */
+.mast::after,
+.reader-topbar::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-end: -9px;
+  width: 17px;
+  height: 17px;
+  margin-inline-start: -8.5px;
+  border-radius: 50%;
+  background-color: var(--color-paper);
+  background-image: var(--orn-star);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 11px 11px;
+  box-shadow: 0 0 0 1px var(--color-rule);
+  pointer-events: none;
+}
+
+/* ================= VÒNG LA BÀN SAU PHẦN ĐẦU TRANG ================= */
+.page-home .hero,
+.page-world .hero,
+.story-hero {
+  position: relative;
+  isolation: isolate;
+}
+.page-home .hero::before,
+.page-world .hero::before,
+.story-hero::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 50%;
+  width: min(36rem, 118vw);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: var(--orn-rings) center / contain no-repeat;
+  opacity: var(--orn-ring-opacity);
+  -webkit-mask-image: radial-gradient(circle, #000 26%, transparent 68%);
+  mask-image: radial-gradient(circle, #000 26%, transparent 68%);
+  pointer-events: none;
+  z-index: -1;
+}
+.page-home .hero::before { top: calc(clamp(2.8rem, 6.4vw, 5.3rem) + clamp(5.8rem, 10vw, 8.1rem) / 2); }
+.page-world .hero::before { top: calc(clamp(2.4rem, 6vw, 4.35rem) + 2.55rem); }
+.story-hero::before {
+  top: clamp(2.2rem, 5vw, 3.6rem);
+  width: min(30rem, 108vw);
+  opacity: calc(var(--orn-ring-opacity) * .8);
+}
+
+/* ================= TIÊU ĐỀ MỤC ================= */
+.section-head::after {
+  content: "";
+  display: block;
+  height: 11px;
+  margin-block-start: 1rem;
+  background:
+    var(--orn-star) left center / 10px 10px no-repeat,
+    linear-gradient(90deg, var(--orn-line), transparent) 18px center / 5.5rem 1px no-repeat;
+}
+
+/* ================= KHUNG BẢNG ================= */
+/* bảng lớn: bóng ấm + bốn góc vàng như tem bìa sách */
+.split-row,
+.stories-panel,
+.panel-grid .now-card,
+.card-grid .now-card {
+  --orn-g: linear-gradient(var(--orn-corner), var(--orn-corner));
+  box-shadow: var(--orn-plate-shadow);
+  background-image: var(--orn-g), var(--orn-g), var(--orn-g), var(--orn-g), var(--orn-g), var(--orn-g), var(--orn-g), var(--orn-g);
+  background-repeat: no-repeat;
+  background-size: 15px 1px, 1px 15px, 15px 1px, 1px 15px, 15px 1px, 1px 15px, 15px 1px, 1px 15px;
+  background-position:
+    left 8px top 8px, left 8px top 8px,
+    right 8px top 8px, right 8px top 8px,
+    left 8px bottom 8px, left 8px bottom 8px,
+    right 8px bottom 8px, right 8px bottom 8px;
+}
+/* bảng nhỏ: chỉ nâng nhẹ bằng bóng ấm */
+.pillar,
+.log-item,
+.story-item,
+.stat-tile,
+.timeline li,
+.contact-row {
+  box-shadow: var(--orn-soft-shadow);
+}
+.timeline li { position: relative; }
+
+/* ================= CHÂN TRANG ================= */
+.foot-letter {
+  position: relative;
+}
+.foot-letter::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: -8px;
+  width: 15px;
+  height: 15px;
+  margin-inline-start: -7.5px;
+  border-radius: 50%;
+  background-color: var(--color-paper);
+  background-image: var(--orn-star);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 9px 9px;
+  pointer-events: none;
+}
