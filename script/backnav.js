@@ -1,11 +1,14 @@
 /* Nút quay lại thông minh.
  * Hiện đúng tên trang mà người đọc vừa đến từ đó (trang chủ, Chín Đại Lục, Lyra, truyện ngắn...).
+ * Script nhớ "chuỗi trang đã đi qua" trong tab (sessionStorage). Quay lại một trang đã có trong chuỗi
+ * thì cắt bỏ các trang phía sau, nên không bao giờ bị lặp A <-> B.
  * Nếu không biết trang trước (mở thẳng link, trình duyệt ẩn referrer) thì quay về trang cha mặc định
  * khai báo trong thuộc tính data-default của nút #mastBack.
+ * Trang chủ cũng nạp script này (không có nút) để chuỗi luôn được đặt lại về trang chủ.
  */
 (function () {
   var btn = document.getElementById('mastBack');
-  if (!btn || !document.currentScript) return;
+  if (!document.currentScript) return;
 
   var root = document.documentElement;
   var base;
@@ -51,50 +54,44 @@
     return null;
   }
 
-  function read(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
-  function write(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
-  function drop(k) { try { sessionStorage.removeItem(k); } catch (e) {} }
+  var TRAIL = 'ruii9326-trail';
+  function readTrail() {
+    try {
+      var t = JSON.parse(sessionStorage.getItem(TRAIL) || '[]');
+      return Array.isArray(t) ? t.filter(function (k) { return PAGES[k]; }) : [];
+    } catch (e) { return []; }
+  }
+  function saveTrail(t) { try { sessionStorage.setItem(TRAIL, JSON.stringify(t)); } catch (e) {} }
 
   var current = keyFor(location);
-  var STORE = 'ruii9326-from:' + (current || location.pathname);
-  var FLAG = 'ruii9326-nav-back';
+  if (!current) return;
 
-  // Vừa bấm nút quay lại ở trang trước: không ghi đè nguồn gốc đã lưu, tránh vòng lặp A <-> B.
-  var flagTime = parseInt(read(FLAG) || '0', 10);
-  var viaBack = flagTime > 0 && Date.now() - flagTime < 8000;
-  drop(FLAG);
-
-  var navType = '';
+  var ref = null;
   try {
-    var entry = performance.getEntriesByType('navigation')[0];
-    navType = entry ? entry.type : '';
+    if (document.referrer) {
+      var r = new URL(document.referrer);
+      if (r.origin === location.origin) ref = keyFor(r);
+    }
   } catch (e) {}
 
-  var from = read(STORE);
+  var trail = readTrail();
+  var at = trail.indexOf(current);
 
-  if (!viaBack && navType !== 'reload' && navType !== 'back_forward') {
-    var ref = null;
-    try {
-      if (document.referrer) {
-        var r = new URL(document.referrer);
-        if (r.origin === location.origin) ref = keyFor(r);
-      }
-    } catch (e) {}
-
-    if (ref && ref !== current) {
-      from = ref;
-      write(STORE, ref);
-    } else if (navType === 'navigate') {
-      // Mở trực tiếp từ link ngoài, bookmark hoặc gõ địa chỉ: quên nguồn cũ.
-      from = null;
-      drop(STORE);
-    }
+  if (at >= 0) {
+    // Đã từng ghé trang này trong chuỗi: quay về đúng vị trí đó, bỏ các trang phía sau.
+    trail = trail.slice(0, at + 1);
+  } else if (ref && ref !== current) {
+    if (trail.length && trail[trail.length - 1] === ref) trail.push(current);
+    else trail = [ref, current];
+  } else {
+    trail = [current];
   }
+  saveTrail(trail);
 
-  if (!from || !PAGES[from] || from === current) {
-    from = btn.getAttribute('data-default');
-    if (!PAGES[from] || from === current) from = 'home';
-  }
+  if (!btn) return;
+
+  var from = trail.length > 1 ? trail[trail.length - 2] : btn.getAttribute('data-default');
+  if (!PAGES[from] || from === current) from = 'home';
 
   function render() {
     var lang = root.lang === 'en' ? 'en' : 'vi';
@@ -121,6 +118,4 @@
   if (window.MutationObserver) {
     new MutationObserver(render).observe(root, { attributes: true, attributeFilter: ['lang'] });
   }
-
-  btn.addEventListener('click', function () { write(FLAG, String(Date.now())); });
 })();
