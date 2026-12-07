@@ -510,6 +510,7 @@
       if (volSlider) {
         var pct = Math.round(targetVol * 100);
         volSlider.value = String(pct);
+        volSlider.style.setProperty('--vol-pct', pct + '%');
         if (volPct) volPct.textContent = pct + '%';
       }
 
@@ -776,7 +777,9 @@
         cancelFade();
         try { audio.volume = targetVol; } catch (e) {}
         try { localStorage.setItem(KEY_VOL, String(targetVol)); } catch (e) {}
-        if (volPct) volPct.textContent = Math.round(targetVol * 100) + '%';
+        var pct = Math.round(targetVol * 100);
+        volSlider.style.setProperty('--vol-pct', pct + '%');
+        if (volPct) volPct.textContent = pct + '%';
       });
     }
 
