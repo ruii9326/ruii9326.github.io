@@ -877,7 +877,7 @@ button { font-family: inherit; }
   #tocToggleBtn { min-width: 6.4rem; }
   #displayToggleBtn { min-width: 2.55rem; padding-inline: 0.45rem; }
 
-  .reader-main { padding: 1.45rem 0.75rem 2.5rem; }
+  .reader-main { padding: 1.45rem 1.05rem 2.5rem; }
 }
 
 @media (max-width: 32rem) {

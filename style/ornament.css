@@ -1,6 +1,8 @@
-/* ornament.css - lớp trang trí theo phong cách sách in và thủ bản cổ điển.
- * Gồm: nền giấy mịn có ánh sáng đọc nhẹ, thanh điều hướng giấy đục có đường viền đôi kiểu sách cổ,
- * vòng trắc tinh 9 cánh sau huy hiệu la bàn, hoa văn cuốn lá cổ điển và chữ cái đầu đóng khung.
+/* ornament.css - lớp trang trí theo phong cách sách in, bản đồ hàng hải và thủ bản cổ điển.
+ * Gồm: nền giấy mịn có ánh sáng đọc nhẹ và quầng viền giấy cổ, thanh điều hướng giấy đục có đường viền đôi,
+ * bản đồ sao và đường hàng hải phía sau phần mở đầu, vòng trắc tinh 9 cánh sau la bàn,
+ * khung trang sách cổ kèm họa tiết góc lá và trụ thiên văn ở hai lề màn hình rộng,
+ * hoa văn cuốn lá cổ điển, chữ cái đầu đóng khung và hộp nhạc/hiển thị đồng bộ.
  * Muốn quay lại giao diện phẳng: xoá dòng <link> trỏ tới file này trong các trang.
  */
 
@@ -8,7 +10,8 @@
   --orn-gold: var(--color-accent-gold);
   --orn-line: color-mix(in srgb, var(--color-accent-gold) 52%, var(--color-rule));
   --orn-hair: color-mix(in srgb, var(--color-rule) 85%, transparent);
-  --orn-glow: rgb(255 214 148 / .22);
+  --orn-glow: rgb(255 214 148 / .24);
+  --orn-vignette: rgb(146 102 44 / .09);
   --orn-card-shadow:
     0 1px 0 rgb(255 255 255 / .75) inset,
     0 8px 22px -16px rgb(74 44 12 / .18);
@@ -24,6 +27,24 @@
   /* Vòng trắc tinh 9 hướng khớp chính xác 9 đỉnh của huy hiệu Chín Đại Lục */
   --orn-astrolabe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240' fill='none' stroke='%23b87a18'%3E%3Ccircle cx='120' cy='120' r='106' stroke-width='.6' opacity='.42'/%3E%3Ccircle cx='120' cy='120' r='99' stroke-width='.5' opacity='.28'/%3E%3Ccircle cx='120' cy='120' r='85' stroke-width='.7' stroke-dasharray='1.2 4.8' opacity='.38'/%3E%3Cg stroke-width='.8' opacity='.56'%3E%3Cpath d='M120 21V11M183.6 44.2L190.1 36.5M217.5 102.8L227.3 101.1M205.7 169.5L214.4 174.5M153.9 213L157.3 222.4M86.1 213L82.7 222.4M34.3 169.5L25.6 174.5M22.5 102.8L12.7 101.1M56.4 44.2L49.9 36.5'/%3E%3C/g%3E%3Cg fill='%23b87a18' stroke='none' opacity='.55'%3E%3Ccircle cx='120' cy='7' r='1.3'/%3E%3Ccircle cx='192.6' cy='33.4' r='1.3'/%3E%3Ccircle cx='231.3' cy='100.4' r='1.3'/%3E%3Ccircle cx='217.9' cy='176.5' r='1.3'/%3E%3Ccircle cx='158.6' cy='226.2' r='1.3'/%3E%3Ccircle cx='81.4' cy='226.2' r='1.3'/%3E%3Ccircle cx='22.1' cy='176.5' r='1.3'/%3E%3Ccircle cx='8.7' cy='100.4' r='1.3'/%3E%3Ccircle cx='47.4' cy='33.4' r='1.3'/%3E%3C/g%3E%3C/svg%3E");
 
+  /* Hải đồ cổ và chòm sao trải rộng hai bên phần đầu trang (giữ trống vùng giữa cho chữ) */
+  --orn-chart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 460' fill='none' stroke='%23b87a18'%3E%3Cg opacity='.72'%3E%3Cpath d='M35 120Q225 65 405 155M25 270Q220 225 415 280M55 395Q230 355 395 320' stroke-width='.65' opacity='.42'/%3E%3Cpath d='M1165 120Q975 65 795 155M1175 270Q980 225 785 280M1145 395Q970 355 805 320' stroke-width='.65' opacity='.42'/%3E%3Cpath d='M90 60Q320 230 140 430M1110 60Q880 230 1060 430' stroke-width='.6' stroke-dasharray='2 5' opacity='.35'/%3E%3Ccircle cx='215' cy='230' r='44' stroke-width='.6' opacity='.42'/%3E%3Ccircle cx='215' cy='230' r='34' stroke-width='.55' stroke-dasharray='1.2 4' opacity='.38'/%3E%3Cpath d='M215 178V282M163 230H267M182 197L248 263M248 197L182 263' stroke-width='.55' opacity='.32'/%3E%3Cpath d='M215 202L220 225L243 230L220 235L215 258L210 235L187 230L210 225Z' stroke-width='.75' opacity='.62'/%3E%3Cpath d='M215 230L40 95M215 230L35 205M215 230L60 355M215 230L385 110M215 230L390 310' stroke-width='.45' opacity='.22'/%3E%3Ccircle cx='985' cy='230' r='44' stroke-width='.6' opacity='.42'/%3E%3Ccircle cx='985' cy='230' r='34' stroke-width='.55' stroke-dasharray='1.2 4' opacity='.38'/%3E%3Cpath d='M985 178V282M933 230H1037M952 197L1018 263M1018 197L952 263' stroke-width='.55' opacity='.32'/%3E%3Cpath d='M985 202L990 225L1013 230L990 235L985 258L980 235L957 230L980 225Z' stroke-width='.75' opacity='.62'/%3E%3Cpath d='M985 230L1160 95M985 230L1165 205M985 230L1140 355M985 230L815 110M985 230L810 310' stroke-width='.45' opacity='.22'/%3E%3Cpath d='M118 112A13 13 0 1 0 132 132A10 10 0 1 1 118 112Z' stroke-width='.8' opacity='.58'/%3E%3Ccircle cx='1068' cy='124' r='10' stroke-width='.75' opacity='.52'/%3E%3Cpath d='M1068 107V112M1068 136V141M1051 124H1056M1080 124H1085M1056 112L1060 116M1076 132L1080 136M1080 112L1076 116M1060 132L1056 136' stroke-width='.7' opacity='.48'/%3E%3Cpath d='M290 88L334 128L364 102M260 362L312 332L356 368' stroke-width='.55' stroke-dasharray='1.5 3.5' opacity='.42'/%3E%3Cpath d='M910 88L866 128L836 102M940 362L888 332L844 368' stroke-width='.55' stroke-dasharray='1.5 3.5' opacity='.42'/%3E%3Cg fill='%23b87a18' stroke='none' opacity='.58'%3E%3Ccircle cx='290' cy='88' r='1.6'/%3E%3Ccircle cx='334' cy='128' r='1.3'/%3E%3Ccircle cx='364' cy='102' r='1.5'/%3E%3Ccircle cx='260' cy='362' r='1.5'/%3E%3Ccircle cx='312' cy='332' r='1.6'/%3E%3Ccircle cx='356' cy='368' r='1.3'/%3E%3Ccircle cx='910' cy='88' r='1.6'/%3E%3Ccircle cx='866' cy='128' r='1.3'/%3E%3Ccircle cx='836' cy='102' r='1.5'/%3E%3Ccircle cx='940' cy='362' r='1.5'/%3E%3Ccircle cx='888' cy='332' r='1.6'/%3E%3Ccircle cx='844' cy='368' r='1.3'/%3E%3Ccircle cx='145' cy='310' r='1.2'/%3E%3Ccircle cx='1055' cy='310' r='1.2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+
+  /* Hải đồ gọn cho màn hình nhỏ và điện thoại (tập trung hai góc trên và lề hai bên, giữ thoáng chữ giữa) */
+  --orn-chart-mobile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 340' fill='none' stroke='%23b87a18'%3E%3Cg opacity='.68'%3E%3Cpath d='M12 58Q110 92 172 34M408 58Q310 92 248 34' stroke-width='.65' opacity='.46'/%3E%3Cpath d='M8 148Q82 114 128 164M412 148Q338 114 292 164' stroke-width='.6' stroke-dasharray='1.8 4.5' opacity='.38'/%3E%3Cpath d='M14 276Q88 238 134 282M406 276Q332 238 286 282' stroke-width='.6' opacity='.38'/%3E%3Cpath d='M42 54A11 11 0 1 0 54 71A8.5 8.5 0 1 1 42 54Z' stroke-width='.78' opacity='.62'/%3E%3Ccircle cx='376' cy='62' r='8.5' stroke-width='.72' opacity='.55'/%3E%3Cpath d='M376 47V51M376 73V77M361 62H365M387 62H391M365.5 51.5L368.5 54.5M383.5 69.5L386.5 72.5M386.5 51.5L383.5 54.5M368.5 69.5L365.5 72.5' stroke-width='.65' opacity='.5'/%3E%3Cpath d='M26 205L54 186L72 214M394 205L366 186L348 214' stroke-width='.55' stroke-dasharray='1.4 3.4' opacity='.46'/%3E%3Cg fill='%23b87a18' stroke='none' opacity='.6'%3E%3Ccircle cx='26' cy='205' r='1.4'/%3E%3Ccircle cx='54' cy='186' r='1.2'/%3E%3Ccircle cx='72' cy='214' r='1.3'/%3E%3Ccircle cx='394' cy='205' r='1.4'/%3E%3Ccircle cx='366' cy='186' r='1.2'/%3E%3Ccircle cx='348' cy='214' r='1.3'/%3E%3Ccircle cx='88' cy='102' r='1.1'/%3E%3Ccircle cx='332' cy='102' r='1.1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+
+  /* Họa tiết sao và đường chân trời mảnh cho phần đầu trang truyện ngắn */
+  --orn-story-sky: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 160' fill='none' stroke='%23b87a18'%3E%3Cg opacity='.56'%3E%3Cpath d='M24 128Q170 42 320 42Q470 42 616 128' stroke-width='.65' stroke-dasharray='2 5' opacity='.4'/%3E%3Cpath d='M60 144Q190 76 320 76Q450 76 580 144' stroke-width='.55' opacity='.28'/%3E%3Cpath d='M110 66L142 48L164 72M530 66L498 48L476 72' stroke-width='.55' stroke-dasharray='1.4 3.4' opacity='.42'/%3E%3Cg fill='%23b87a18' stroke='none' opacity='.58'%3E%3Ccircle cx='110' cy='66' r='1.4'/%3E%3Ccircle cx='142' cy='48' r='1.2'/%3E%3Ccircle cx='164' cy='72' r='1.3'/%3E%3Ccircle cx='530' cy='66' r='1.4'/%3E%3Ccircle cx='498' cy='48' r='1.2'/%3E%3Ccircle cx='476' cy='72' r='1.3'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+
+  /* Góc khung trang sách: góc vát trung cổ kèm cung trắc tinh và sao la bàn (khác biệt với nét lá uốn của thẻ) */
+  --orn-page-corner-tl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23b87a18' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 50V11L11 3H50' stroke-width='.9' opacity='.46'/%3E%3Cpath d='M7.5 40V13.5L13.5 7.5H40' stroke-width='.65' opacity='.26'/%3E%3Cpath d='M3 32A29 29 0 0 0 32 3' stroke-width='.72' opacity='.4'/%3E%3Cpath d='M3 25A22 22 0 0 0 25 3' stroke-width='.6' stroke-dasharray='1.2 3.8' opacity='.36'/%3E%3Cpath d='M23.5 23.5L26.3 26.3M29.8 14.1L32.6 15.2M14.1 29.8L15.2 32.6' stroke-width='.7' opacity='.44'/%3E%3Cpath d='M14.5 10.2L15.6 13.4L18.8 14.5L15.6 15.6L14.5 18.8L13.4 15.6L10.2 14.5L13.4 13.4Z' stroke-width='.75' opacity='.58'/%3E%3Ccircle cx='14.5' cy='14.5' r='1' fill='%23b87a18' fill-opacity='.62' stroke='none'/%3E%3C/svg%3E");
+  --orn-page-corner-tr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23b87a18' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M61 50V11L53 3H14' stroke-width='.9' opacity='.46'/%3E%3Cpath d='M56.5 40V13.5L50.5 7.5H24' stroke-width='.65' opacity='.26'/%3E%3Cpath d='M61 32A29 29 0 0 1 32 3' stroke-width='.72' opacity='.4'/%3E%3Cpath d='M61 25A22 22 0 0 1 39 3' stroke-width='.6' stroke-dasharray='1.2 3.8' opacity='.36'/%3E%3Cpath d='M40.5 23.5L37.7 26.3M34.2 14.1L31.4 15.2M49.9 29.8L48.8 32.6' stroke-width='.7' opacity='.44'/%3E%3Cpath d='M49.5 10.2L50.6 13.4L53.8 14.5L50.6 15.6L49.5 18.8L48.4 15.6L45.2 14.5L48.4 13.4Z' stroke-width='.75' opacity='.58'/%3E%3Ccircle cx='49.5' cy='14.5' r='1' fill='%23b87a18' fill-opacity='.62' stroke='none'/%3E%3C/svg%3E");
+  --orn-page-corner-bl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23b87a18' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 14V53L11 61H50' stroke-width='.9' opacity='.46'/%3E%3Cpath d='M7.5 24V50.5L13.5 56.5H40' stroke-width='.65' opacity='.26'/%3E%3Cpath d='M3 32A29 29 0 0 1 32 61' stroke-width='.72' opacity='.4'/%3E%3Cpath d='M3 39A22 22 0 0 1 25 61' stroke-width='.6' stroke-dasharray='1.2 3.8' opacity='.36'/%3E%3Cpath d='M23.5 40.5L26.3 37.7M29.8 49.9L32.6 48.8M14.1 34.2L15.2 31.4' stroke-width='.7' opacity='.44'/%3E%3Cpath d='M14.5 45.2L15.6 48.4L18.8 49.5L15.6 50.6L14.5 53.8L13.4 50.6L10.2 49.5L13.4 48.4Z' stroke-width='.75' opacity='.58'/%3E%3Ccircle cx='14.5' cy='49.5' r='1' fill='%23b87a18' fill-opacity='.62' stroke='none'/%3E%3C/svg%3E");
+  --orn-page-corner-br: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23b87a18' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M61 14V53L53 61H14' stroke-width='.9' opacity='.46'/%3E%3Cpath d='M56.5 24V50.5L50.5 56.5H24' stroke-width='.65' opacity='.26'/%3E%3Cpath d='M61 32A29 29 0 0 0 32 61' stroke-width='.72' opacity='.4'/%3E%3Cpath d='M61 39A22 22 0 0 0 39 61' stroke-width='.6' stroke-dasharray='1.2 3.8' opacity='.36'/%3E%3Cpath d='M40.5 40.5L37.7 37.7M34.2 49.9L31.4 48.8M49.9 34.2L48.8 31.4' stroke-width='.7' opacity='.44'/%3E%3Cpath d='M49.5 45.2L50.6 48.4L53.8 49.5L50.6 50.6L49.5 53.8L48.4 50.6L45.2 49.5L48.4 48.4Z' stroke-width='.75' opacity='.58'/%3E%3Ccircle cx='49.5' cy='49.5' r='1' fill='%23b87a18' fill-opacity='.62' stroke='none'/%3E%3C/svg%3E");
+
+  /* Trụ hoa văn thiên văn & dây lá ở hai lề rất rộng (màn hình Desktop lớn) */
+  --orn-flank: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 520' fill='none' stroke='%23b87a18' stroke-linecap='round'%3E%3Cpath d='M70 28V224M70 296V492' stroke-width='.7' stroke-dasharray='1.5 5' opacity='.28'/%3E%3Cpath d='M70 52C56 66 56 82 70 96C84 82 84 66 70 52Z' stroke-width='.75' opacity='.32'/%3E%3Cpath d='M70 424C56 438 56 454 70 468C84 454 84 438 70 424Z' stroke-width='.75' opacity='.32'/%3E%3Ccircle cx='70' cy='260' r='34' stroke-width='.65' opacity='.3'/%3E%3Ccircle cx='70' cy='260' r='26' stroke-width='.6' stroke-dasharray='1.2 4' opacity='.26'/%3E%3Cpath d='M70 232L74.5 255.5L98 260L74.5 264.5L70 288L65.5 264.5L42 260L65.5 255.5Z' stroke-width='.8' opacity='.42'/%3E%3Cpath d='M70 128C48 156 48 192 70 220M70 128C92 156 92 192 70 220' stroke-width='.55' opacity='.2'/%3E%3Cpath d='M70 300C48 328 48 364 70 392M70 300C92 328 92 364 70 392' stroke-width='.55' opacity='.2'/%3E%3Cg fill='%23b87a18' stroke='none' opacity='.42'%3E%3Ccircle cx='70' cy='24' r='1.4'/%3E%3Ccircle cx='70' cy='154' r='1.5'/%3E%3Ccircle cx='70' cy='260' r='1.6'/%3E%3Ccircle cx='70' cy='366' r='1.5'/%3E%3Ccircle cx='70' cy='496' r='1.4'/%3E%3C/g%3E%3C/svg%3E");
+
   /* Hoa văn chạm khắc kiểu sách cổ: nhành lá uốn lượn hai bên đóa hoa thị bốn cánh */
   --orn-fleuron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 20'%3E%3Cdefs%3E%3ClinearGradient id='f' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23b87a18' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23b87a18' stop-opacity='.58'/%3E%3C/linearGradient%3E%3Cg id='s'%3E%3Cpath d='M6 10H72' fill='none' stroke='url(%23f)' stroke-width='.9'/%3E%3Cpath d='M98 10C94.5 4.8 87.5 4.2 83.5 7.6C81 9.7 82.6 12.6 85.4 12.2C87.2 11.9 87.8 10.2 86.7 9.2' fill='none' stroke='%23b87a18' stroke-width='.9' stroke-opacity='.72' stroke-linecap='round'/%3E%3Cpath d='M92 10C88 14.2 81.5 14.8 76.5 12C74 10.6 72 10 68 10' fill='none' stroke='%23b87a18' stroke-width='.85' stroke-opacity='.58' stroke-linecap='round'/%3E%3Ccircle cx='72' cy='10' r='1.05' fill='%23b87a18' fill-opacity='.68'/%3E%3Ccircle cx='100' cy='10' r='1' fill='%23b87a18' fill-opacity='.75'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23s'/%3E%3Cuse href='%23s' transform='translate(220 0) scale(-1 1)'/%3E%3Cpath d='M110 2.6C111.5 6.8 113.2 8.5 117.4 10C113.2 11.5 111.5 13.2 110 17.4C108.5 13.2 106.8 11.5 102.6 10C106.8 8.5 108.5 6.8 110 2.6Z' fill='none' stroke='%23b87a18' stroke-width='1' stroke-opacity='.82'/%3E%3Ccircle cx='110' cy='10' r='1.15' fill='%23b87a18' fill-opacity='.85'/%3E%3C/svg%3E");
 
@@ -38,7 +59,8 @@
 }
 
 :root:is([data-theme="sepia"], [data-reader-theme="sepia"]) {
-  --orn-glow: rgb(218 158 72 / .18);
+  --orn-glow: rgb(228 172 86 / .2);
+  --orn-vignette: rgb(118 74 20 / .11);
   --orn-card-shadow:
     0 1px 0 rgb(255 246 226 / .48) inset,
     0 8px 22px -16px rgb(68 38 6 / .2);
@@ -55,7 +77,8 @@
 :root:is([data-theme="dark"], [data-reader-theme="dark"]) {
   --orn-line: color-mix(in srgb, var(--color-accent-gold) 48%, var(--color-rule));
   --orn-hair: color-mix(in srgb, var(--color-rule) 88%, transparent);
-  --orn-glow: rgb(243 156 52 / .075);
+  --orn-glow: rgb(243 156 52 / .085);
+  --orn-vignette: rgb(6 4 2 / .36);
   --orn-card-shadow:
     0 1px 0 rgb(255 232 196 / .045) inset,
     0 12px 26px -18px rgb(0 0 0 / .62);
@@ -68,6 +91,14 @@
   --orn-emblem-shadow: 0 12px 28px -8px rgb(0 0 0 / .68);
   --orn-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' x='0' y='0' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.9 0 0 0 0  0 .75 0 0 0  0 0 .5 0 0  0 0 0 0 .02'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
   --orn-astrolabe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240' fill='none' stroke='%23e09124'%3E%3Ccircle cx='120' cy='120' r='106' stroke-width='.6' opacity='.38'/%3E%3Ccircle cx='120' cy='120' r='99' stroke-width='.5' opacity='.25'/%3E%3Ccircle cx='120' cy='120' r='85' stroke-width='.7' stroke-dasharray='1.2 4.8' opacity='.34'/%3E%3Cg stroke-width='.8' opacity='.52'%3E%3Cpath d='M120 21V11M183.6 44.2L190.1 36.5M217.5 102.8L227.3 101.1M205.7 169.5L214.4 174.5M153.9 213L157.3 222.4M86.1 213L82.7 222.4M34.3 169.5L25.6 174.5M22.5 102.8L12.7 101.1M56.4 44.2L49.9 36.5'/%3E%3C/g%3E%3Cg fill='%23e09124' stroke='none' opacity='.52'%3E%3Ccircle cx='120' cy='7' r='1.3'/%3E%3Ccircle cx='192.6' cy='33.4' r='1.3'/%3E%3Ccircle cx='231.3' cy='100.4' r='1.3'/%3E%3Ccircle cx='217.9' cy='176.5' r='1.3'/%3E%3Ccircle cx='158.6' cy='226.2' r='1.3'/%3E%3Ccircle cx='81.4' cy='226.2' r='1.3'/%3E%3Ccircle cx='22.1' cy='176.5' r='1.3'/%3E%3Ccircle cx='8.7' cy='100.4' r='1.3'/%3E%3Ccircle cx='47.4' cy='33.4' r='1.3'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-chart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 460' fill='none' stroke='%23e09124'%3E%3Cg opacity='.65'%3E%3Cpath d='M35 120Q225 65 405 155M25 270Q220 225 415 280M55 395Q230 355 395 320' stroke-width='.65' opacity='.42'/%3E%3Cpath d='M1165 120Q975 65 795 155M1175 270Q980 225 785 280M1145 395Q970 355 805 320' stroke-width='.65' opacity='.42'/%3E%3Cpath d='M90 60Q320 230 140 430M1110 60Q880 230 1060 430' stroke-width='.6' stroke-dasharray='2 5' opacity='.35'/%3E%3Ccircle cx='215' cy='230' r='44' stroke-width='.6' opacity='.42'/%3E%3Ccircle cx='215' cy='230' r='34' stroke-width='.55' stroke-dasharray='1.2 4' opacity='.38'/%3E%3Cpath d='M215 178V282M163 230H267M182 197L248 263M248 197L182 263' stroke-width='.55' opacity='.32'/%3E%3Cpath d='M215 202L220 225L243 230L220 235L215 258L210 235L187 230L210 225Z' stroke-width='.75' opacity='.62'/%3E%3Cpath d='M215 230L40 95M215 230L35 205M215 230L60 355M215 230L385 110M215 230L390 310' stroke-width='.45' opacity='.22'/%3E%3Ccircle cx='985' cy='230' r='44' stroke-width='.6' opacity='.42'/%3E%3Ccircle cx='985' cy='230' r='34' stroke-width='.55' stroke-dasharray='1.2 4' opacity='.38'/%3E%3Cpath d='M985 178V282M933 230H1037M952 197L1018 263M1018 197L952 263' stroke-width='.55' opacity='.32'/%3E%3Cpath d='M985 202L990 225L1013 230L990 235L985 258L980 235L957 230L980 225Z' stroke-width='.75' opacity='.62'/%3E%3Cpath d='M985 230L1160 95M985 230L1165 205M985 230L1140 355M985 230L815 110M985 230L810 310' stroke-width='.45' opacity='.22'/%3E%3Cpath d='M118 112A13 13 0 1 0 132 132A10 10 0 1 1 118 112Z' stroke-width='.8' opacity='.58'/%3E%3Ccircle cx='1068' cy='124' r='10' stroke-width='.75' opacity='.52'/%3E%3Cpath d='M1068 107V112M1068 136V141M1051 124H1056M1080 124H1085M1056 112L1060 116M1076 132L1080 136M1080 112L1076 116M1060 132L1056 136' stroke-width='.7' opacity='.48'/%3E%3Cpath d='M290 88L334 128L364 102M260 362L312 332L356 368' stroke-width='.55' stroke-dasharray='1.5 3.5' opacity='.42'/%3E%3Cpath d='M910 88L866 128L836 102M940 362L888 332L844 368' stroke-width='.55' stroke-dasharray='1.5 3.5' opacity='.42'/%3E%3Cg fill='%23e09124' stroke='none' opacity='.58'%3E%3Ccircle cx='290' cy='88' r='1.6'/%3E%3Ccircle cx='334' cy='128' r='1.3'/%3E%3Ccircle cx='364' cy='102' r='1.5'/%3E%3Ccircle cx='260' cy='362' r='1.5'/%3E%3Ccircle cx='312' cy='332' r='1.6'/%3E%3Ccircle cx='356' cy='368' r='1.3'/%3E%3Ccircle cx='910' cy='88' r='1.6'/%3E%3Ccircle cx='866' cy='128' r='1.3'/%3E%3Ccircle cx='836' cy='102' r='1.5'/%3E%3Ccircle cx='940' cy='362' r='1.5'/%3E%3Ccircle cx='888' cy='332' r='1.6'/%3E%3Ccircle cx='844' cy='368' r='1.3'/%3E%3Ccircle cx='145' cy='310' r='1.2'/%3E%3Ccircle cx='1055' cy='310' r='1.2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --orn-chart-mobile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 340' fill='none' stroke='%23e09124'%3E%3Cg opacity='.62'%3E%3Cpath d='M12 58Q110 92 172 34M408 58Q310 92 248 34' stroke-width='.65' opacity='.46'/%3E%3Cpath d='M8 148Q82 114 128 164M412 148Q338 114 292 164' stroke-width='.6' stroke-dasharray='1.8 4.5' opacity='.38'/%3E%3Cpath d='M14 276Q88 238 134 282M406 276Q332 238 286 282' stroke-width='.6' opacity='.38'/%3E%3Cpath d='M42 54A11 11 0 1 0 54 71A8.5 8.5 0 1 1 42 54Z' stroke-width='.78' opacity='.62'/%3E%3Ccircle cx='376' cy='62' r='8.5' stroke-width='.72' opacity='.55'/%3E%3Cpath d='M376 47V51M376 73V77M361 62H365M387 62H391M365.5 51.5L368.5 54.5M383.5 69.5L386.5 72.5M386.5 51.5L383.5 54.5M368.5 69.5L365.5 72.5' stroke-width='.65' opacity='.5'/%3E%3Cpath d='M26 205L54 186L72 214M394 205L366 186L348 214' stroke-width='.55' stroke-dasharray='1.4 3.4' opacity='.46'/%3E%3Cg fill='%23e09124' stroke='none' opacity='.6'%3E%3Ccircle cx='26' cy='205' r='1.4'/%3E%3Ccircle cx='54' cy='186' r='1.2'/%3E%3Ccircle cx='72' cy='214' r='1.3'/%3E%3Ccircle cx='394' cy='205' r='1.4'/%3E%3Ccircle cx='366' cy='186' r='1.2'/%3E%3Ccircle cx='348' cy='214' r='1.3'/%3E%3Ccircle cx='88' cy='102' r='1.1'/%3E%3Ccircle cx='332' cy='102' r='1.1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --orn-story-sky: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 160' fill='none' stroke='%23e09124'%3E%3Cg opacity='.52'%3E%3Cpath d='M24 128Q170 42 320 42Q470 42 616 128' stroke-width='.65' stroke-dasharray='2 5' opacity='.4'/%3E%3Cpath d='M60 144Q190 76 320 76Q450 76 580 144' stroke-width='.55' opacity='.28'/%3E%3Cpath d='M110 66L142 48L164 72M530 66L498 48L476 72' stroke-width='.55' stroke-dasharray='1.4 3.4' opacity='.42'/%3E%3Cg fill='%23e09124' stroke='none' opacity='.56'%3E%3Ccircle cx='110' cy='66' r='1.4'/%3E%3Ccircle cx='142' cy='48' r='1.2'/%3E%3Ccircle cx='164' cy='72' r='1.3'/%3E%3Ccircle cx='530' cy='66' r='1.4'/%3E%3Ccircle cx='498' cy='48' r='1.2'/%3E%3Ccircle cx='476' cy='72' r='1.3'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --orn-page-corner-tl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23e09124' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 50V11L11 3H50' stroke-width='.9' opacity='.42'/%3E%3Cpath d='M7.5 40V13.5L13.5 7.5H40' stroke-width='.65' opacity='.24'/%3E%3Cpath d='M3 32A29 29 0 0 0 32 3' stroke-width='.72' opacity='.36'/%3E%3Cpath d='M3 25A22 22 0 0 0 25 3' stroke-width='.6' stroke-dasharray='1.2 3.8' opacity='.32'/%3E%3Cpath d='M23.5 23.5L26.3 26.3M29.8 14.1L32.6 15.2M14.1 29.8L15.2 32.6' stroke-width='.7' opacity='.4'/%3E%3Cpath d='M14.5 10.2L15.6 13.4L18.8 14.5L15.6 15.6L14.5 18.8L13.4 15.6L10.2 14.5L13.4 13.4Z' stroke-width='.75' opacity='.52'/%3E%3Ccircle cx='14.5' cy='14.5' r='1' fill='%23e09124' fill-opacity='.56' stroke='none'/%3E%3C/svg%3E");
+  --orn-page-corner-tr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23e09124' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M61 50V11L53 3H14' stroke-width='.9' opacity='.42'/%3E%3Cpath d='M56.5 40V13.5L50.5 7.5H24' stroke-width='.65' opacity='.24'/%3E%3Cpath d='M61 32A29 29 0 0 1 32 3' stroke-width='.72' opacity='.36'/%3E%3Cpath d='M61 25A22 22 0 0 1 39 3' stroke-width='.6' stroke-dasharray='1.2 3.8' opacity='.32'/%3E%3Cpath d='M40.5 23.5L37.7 26.3M34.2 14.1L31.4 15.2M49.9 29.8L48.8 32.6' stroke-width='.7' opacity='.4'/%3E%3Cpath d='M49.5 10.2L50.6 13.4L53.8 14.5L50.6 15.6L49.5 18.8L48.4 15.6L45.2 14.5L48.4 13.4Z' stroke-width='.75' opacity='.52'/%3E%3Ccircle cx='49.5' cy='14.5' r='1' fill='%23e09124' fill-opacity='.56' stroke='none'/%3E%3C/svg%3E");
+  --orn-page-corner-bl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23e09124' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 14V53L11 61H50' stroke-width='.9' opacity='.42'/%3E%3Cpath d='M7.5 24V50.5L13.5 56.5H40' stroke-width='.65' opacity='.24'/%3E%3Cpath d='M3 32A29 29 0 0 1 32 61' stroke-width='.72' opacity='.36'/%3E%3Cpath d='M3 39A22 22 0 0 1 25 61' stroke-width='.6' stroke-dasharray='1.2 3.8' opacity='.32'/%3E%3Cpath d='M23.5 40.5L26.3 37.7M29.8 49.9L32.6 48.8M14.1 34.2L15.2 31.4' stroke-width='.7' opacity='.4'/%3E%3Cpath d='M14.5 45.2L15.6 48.4L18.8 49.5L15.6 50.6L14.5 53.8L13.4 50.6L10.2 49.5L13.4 48.4Z' stroke-width='.75' opacity='.52'/%3E%3Ccircle cx='14.5' cy='49.5' r='1' fill='%23e09124' fill-opacity='.56' stroke='none'/%3E%3C/svg%3E");
+  --orn-page-corner-br: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23e09124' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M61 14V53L53 61H14' stroke-width='.9' opacity='.42'/%3E%3Cpath d='M56.5 24V50.5L50.5 56.5H24' stroke-width='.65' opacity='.24'/%3E%3Cpath d='M61 32A29 29 0 0 0 32 61' stroke-width='.72' opacity='.36'/%3E%3Cpath d='M61 39A22 22 0 0 0 39 61' stroke-width='.6' stroke-dasharray='1.2 3.8' opacity='.32'/%3E%3Cpath d='M40.5 40.5L37.7 37.7M34.2 49.9L31.4 48.8M49.9 34.2L48.8 31.4' stroke-width='.7' opacity='.4'/%3E%3Cpath d='M49.5 45.2L50.6 48.4L53.8 49.5L50.6 50.6L49.5 53.8L48.4 50.6L45.2 49.5L48.4 48.4Z' stroke-width='.75' opacity='.52'/%3E%3Ccircle cx='49.5' cy='49.5' r='1' fill='%23e09124' fill-opacity='.56' stroke='none'/%3E%3C/svg%3E");
+  --orn-flank: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 520' fill='none' stroke='%23e09124' stroke-linecap='round'%3E%3Cpath d='M70 28V224M70 296V492' stroke-width='.7' stroke-dasharray='1.5 5' opacity='.24'/%3E%3Cpath d='M70 52C56 66 56 82 70 96C84 82 84 66 70 52Z' stroke-width='.75' opacity='.28'/%3E%3Cpath d='M70 424C56 438 56 454 70 468C84 454 84 438 70 424Z' stroke-width='.75' opacity='.28'/%3E%3Ccircle cx='70' cy='260' r='34' stroke-width='.65' opacity='.26'/%3E%3Ccircle cx='70' cy='260' r='26' stroke-width='.6' stroke-dasharray='1.2 4' opacity='.22'/%3E%3Cpath d='M70 232L74.5 255.5L98 260L74.5 264.5L70 288L65.5 264.5L42 260L65.5 255.5Z' stroke-width='.8' opacity='.38'/%3E%3Cpath d='M70 128C48 156 48 192 70 220M70 128C92 156 92 192 70 220' stroke-width='.55' opacity='.18'/%3E%3Cpath d='M70 300C48 328 48 364 70 392M70 300C92 328 92 364 70 392' stroke-width='.55' opacity='.18'/%3E%3Cg fill='%23e09124' stroke='none' opacity='.38'%3E%3Ccircle cx='70' cy='24' r='1.4'/%3E%3Ccircle cx='70' cy='154' r='1.5'/%3E%3Ccircle cx='70' cy='260' r='1.6'/%3E%3Ccircle cx='70' cy='366' r='1.5'/%3E%3Ccircle cx='70' cy='496' r='1.4'/%3E%3C/g%3E%3C/svg%3E");
   --orn-fleuron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 20'%3E%3Cdefs%3E%3ClinearGradient id='f' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23e09124' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23e09124' stop-opacity='.55'/%3E%3C/linearGradient%3E%3Cg id='s'%3E%3Cpath d='M6 10H72' fill='none' stroke='url(%23f)' stroke-width='.9'/%3E%3Cpath d='M98 10C94.5 4.8 87.5 4.2 83.5 7.6C81 9.7 82.6 12.6 85.4 12.2C87.2 11.9 87.8 10.2 86.7 9.2' fill='none' stroke='%23e09124' stroke-width='.9' stroke-opacity='.72' stroke-linecap='round'/%3E%3Cpath d='M92 10C88 14.2 81.5 14.8 76.5 12C74 10.6 72 10 68 10' fill='none' stroke='%23e09124' stroke-width='.85' stroke-opacity='.58' stroke-linecap='round'/%3E%3Ccircle cx='72' cy='10' r='1.05' fill='%23e09124' fill-opacity='.68'/%3E%3Ccircle cx='100' cy='10' r='1' fill='%23e09124' fill-opacity='.75'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23s'/%3E%3Cuse href='%23s' transform='translate(220 0) scale(-1 1)'/%3E%3Cpath d='M110 2.6C111.5 6.8 113.2 8.5 117.4 10C113.2 11.5 111.5 13.2 110 17.4C108.5 13.2 106.8 11.5 102.6 10C106.8 8.5 108.5 6.8 110 2.6Z' fill='none' stroke='%23e09124' stroke-width='1' stroke-opacity='.82'/%3E%3Ccircle cx='110' cy='10' r='1.15' fill='%23e09124' fill-opacity='.85'/%3E%3C/svg%3E");
   --orn-section-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M9 1.6C10.5 6 12 7.5 16.4 9C12 10.5 10.5 12 9 16.4C7.5 12 6 10.5 1.6 9C6 7.5 7.5 6 9 1.6Z' fill='none' stroke='%23e09124' stroke-width='1.05' stroke-opacity='.72'/%3E%3Ccircle cx='9' cy='9' r='1.2' fill='%23e09124' fill-opacity='.78'/%3E%3C/svg%3E");
   --orn-c-tl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23e09124' stroke-linecap='round'%3E%3Cpath d='M2.5 14C2.5 7.2 7.2 2.5 14 2.5' stroke-width='.95' stroke-opacity='.52'/%3E%3Cpath d='M5 10.5C5.6 7.2 7.2 5.6 10.5 5' stroke-width='.8' stroke-opacity='.36'/%3E%3Ccircle cx='7.4' cy='7.4' r='1.05' fill='%23e09124' fill-opacity='.55' stroke='none'/%3E%3C/svg%3E");
@@ -76,14 +107,121 @@
   --orn-c-br: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23e09124' stroke-linecap='round'%3E%3Cpath d='M17.5 6C17.5 12.8 12.8 17.5 6 17.5' stroke-width='.95' stroke-opacity='.52'/%3E%3Cpath d='M15 9.5C14.4 12.8 12.8 14.4 9.5 15' stroke-width='.8' stroke-opacity='.36'/%3E%3Ccircle cx='12.6' cy='12.6' r='1.05' fill='%23e09124' fill-opacity='.55' stroke='none'/%3E%3C/svg%3E");
 }
 
-/* ================= NỀN GIẤY ================= */
+/* ================= NỀN GIẤY & QUẦNG VIỀN CỔ ================= */
 body {
   background-image:
-    radial-gradient(52rem 22rem at 50% -6rem, var(--orn-glow), transparent 72%),
+    radial-gradient(54rem 24rem at 50% -6rem, var(--orn-glow), transparent 72%),
+    radial-gradient(ellipse 88% 92% at 50% 44%, transparent 56%, var(--orn-vignette) 100%),
     var(--orn-grain);
-  background-repeat: no-repeat, repeat;
+  background-repeat: no-repeat, no-repeat, repeat;
+  background-attachment: scroll, fixed, scroll;
 }
-main { overflow-x: clip; }
+main {
+  position: relative;
+  z-index: 1;
+  overflow-x: clip;
+}
+
+/* Khung trang sách cổ áp dụng cho mọi kích cỡ màn hình (gọn cho mobile, rộng dần trên tablet/desktop) */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 3.9rem 5px 6px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+body::before {
+  --orn-frame-line: color-mix(in srgb, var(--orn-line) 20%, transparent);
+  background-image:
+    var(--orn-page-corner-tl),
+    linear-gradient(90deg, transparent 28px, var(--orn-frame-line) 46px, var(--orn-frame-line) calc(100% - 46px), transparent calc(100% - 28px)),
+    linear-gradient(90deg, transparent 28px, var(--orn-frame-line) 46px, var(--orn-frame-line) calc(100% - 46px), transparent calc(100% - 28px)),
+    linear-gradient(180deg, transparent 28px, var(--orn-frame-line) 46px, var(--orn-frame-line) calc(100% - 46px), transparent calc(100% - 28px)),
+    linear-gradient(180deg, transparent 28px, var(--orn-frame-line) 46px, var(--orn-frame-line) calc(100% - 46px), transparent calc(100% - 28px));
+  background-size: 36px 36px, 100% 1px, 100% 1px, 1px 100%, 1px 100%;
+  background-position: left top, center top 2px, center bottom 2px, left 2px center, right 2px center;
+  background-repeat: no-repeat;
+}
+
+body::after {
+  background-image:
+    var(--orn-page-corner-tr),
+    var(--orn-page-corner-bl),
+    var(--orn-page-corner-br);
+  background-size: 36px 36px;
+  background-position: right top, left bottom, right bottom;
+  background-repeat: no-repeat;
+  opacity: .85;
+}
+
+@media (min-width: 48rem) {
+  body::before,
+  body::after {
+    inset: 4.15rem .75rem .85rem;
+  }
+  body::before {
+    --orn-frame-line: color-mix(in srgb, var(--orn-line) 22%, transparent);
+    background-image:
+      var(--orn-page-corner-tl),
+      linear-gradient(90deg, transparent 36px, var(--orn-frame-line) 58px, var(--orn-frame-line) calc(100% - 58px), transparent calc(100% - 36px)),
+      linear-gradient(90deg, transparent 36px, var(--orn-frame-line) 58px, var(--orn-frame-line) calc(100% - 58px), transparent calc(100% - 36px)),
+      linear-gradient(180deg, transparent 36px, var(--orn-frame-line) 58px, var(--orn-frame-line) calc(100% - 58px), transparent calc(100% - 36px)),
+      linear-gradient(180deg, transparent 36px, var(--orn-frame-line) 58px, var(--orn-frame-line) calc(100% - 58px), transparent calc(100% - 36px));
+    background-size: 48px 48px, 100% 1px, 100% 1px, 1px 100%, 1px 100%;
+  }
+  body::after {
+    background-size: 48px 48px;
+    opacity: .92;
+  }
+}
+
+@media (min-width: 72rem) {
+  body::before,
+  body::after {
+    inset: 4.3rem clamp(1rem, 2.2vw, 2.2rem) 1.05rem;
+  }
+  body::before {
+    --orn-frame-line: color-mix(in srgb, var(--orn-line) 24%, transparent);
+    background-image:
+      var(--orn-page-corner-tl),
+      linear-gradient(90deg, transparent 48px, var(--orn-frame-line) 76px, var(--orn-frame-line) calc(100% - 76px), transparent calc(100% - 48px)),
+      linear-gradient(90deg, transparent 48px, var(--orn-frame-line) 76px, var(--orn-frame-line) calc(100% - 76px), transparent calc(100% - 48px)),
+      linear-gradient(180deg, transparent 48px, var(--orn-frame-line) 76px, var(--orn-frame-line) calc(100% - 76px), transparent calc(100% - 48px)),
+      linear-gradient(180deg, transparent 48px, var(--orn-frame-line) 76px, var(--orn-frame-line) calc(100% - 76px), transparent calc(100% - 48px));
+    background-size: 64px 64px, 100% 1px, 100% 1px, 1px 100%, 1px 100%;
+    background-position: left top, center top 3px, center bottom 3px, left 3px center, right 3px center;
+  }
+  body::after {
+    background-size: 64px 64px;
+    opacity: 1;
+  }
+}
+
+/* Khi màn hình đủ rộng (1376px+), thêm đôi trụ thiên văn mờ dịu ở hai lề trống bên ngoài cột nội dung */
+@media (min-width: 86rem) {
+  body::after {
+    background-image:
+      var(--orn-flank),
+      var(--orn-flank),
+      var(--orn-page-corner-tr),
+      var(--orn-page-corner-bl),
+      var(--orn-page-corner-br);
+    background-size:
+      min(9rem, 11vw) auto,
+      min(9rem, 11vw) auto,
+      64px 64px,
+      64px 64px,
+      64px 64px;
+    background-position:
+      left calc(25% - 14.5rem) center,
+      right calc(25% - 14.5rem) center,
+      right top,
+      left bottom,
+      right bottom;
+  }
+}
 
 /* ================= THANH ĐIỀU HƯỚNG TRÊN ================= */
 /* Mặt giấy đục sắc nét (không mờ blur) với đường chỉ đôi kiểu bìa sách cổ nằm gọn trong thanh. */
@@ -99,7 +237,7 @@ main { overflow-x: clip; }
   background-repeat: no-repeat, repeat;
 }
 
-/* ================= VÒNG TRẮC TINH SAU HUY HIỆU ================= */
+/* ================= VÒNG TRẮC TINH & BẢN ĐỒ HẢI ĐỒ ĐẦU TRANG ================= */
 .page-home .hero,
 .page-world .hero {
   position: relative;
@@ -125,6 +263,54 @@ main { overflow-x: clip; }
 .page-world .hero::before {
   width: min(11.6rem, 48vw);
   top: calc(clamp(2.4rem, 6vw, 4.35rem) + 2.55rem);
+}
+
+/* Hải đồ cổ và chòm sao: bản gọn cho mobile/tablet, bản trải rộng cho màn hình lớn */
+.page-home .hero::after,
+.page-world .hero::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 50%;
+  top: 46%;
+  width: min(29rem, 96vw);
+  height: min(23rem, 94%);
+  transform: translate(-50%, -50%);
+  background: var(--orn-chart-mobile) center / contain no-repeat;
+  -webkit-mask-image: radial-gradient(ellipse 56% 52% at 50% 50%, #000 58%, transparent 98%);
+  mask-image: radial-gradient(ellipse 56% 52% at 50% 50%, #000 58%, transparent 98%);
+  pointer-events: none;
+  z-index: -2;
+}
+
+.story-hero {
+  position: relative;
+  isolation: isolate;
+}
+.story-hero::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 50%;
+  top: .25rem;
+  width: min(40rem, 94vw);
+  height: 10rem;
+  transform: translateX(-50%);
+  background: var(--orn-story-sky) center top / contain no-repeat;
+  -webkit-mask-image: radial-gradient(ellipse 55% 65% at 50% 45%, #000 55%, transparent 98%);
+  mask-image: radial-gradient(ellipse 55% 65% at 50% 45%, #000 55%, transparent 98%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+@media (min-width: 58rem) {
+  .page-home .hero::after,
+  .page-world .hero::after {
+    top: 50%;
+    width: min(74rem, 94vw);
+    height: min(29rem, 96%);
+    background: var(--orn-chart) center / contain no-repeat;
+    -webkit-mask-image: radial-gradient(ellipse 52% 48% at 50% 50%, #000 56%, transparent 98%);
+    mask-image: radial-gradient(ellipse 52% 48% at 50% 50%, #000 56%, transparent 98%);
+  }
 }
 
 .emblem img,
@@ -164,7 +350,6 @@ main { overflow-x: clip; }
 }
 
 /* ================= KHUNG THẺ SÁCH CỔ ================= */
-/* Khung viền đôi tinh tế theo đường cong góc thẻ; các thẻ chính trang chủ thêm góc lá uốn nhẹ. */
 .page-home .split-row,
 .stories-panel,
 .panel-grid .now-card,
