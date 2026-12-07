@@ -150,14 +150,11 @@
 
 .about__identity { margin: .48rem 0 0; color: var(--color-ink-soft); font-size: .88rem; }
 .about__quote {
-  max-width: 34ch;
-  margin: 1.25rem 0;
-  padding: .95rem 1.2rem;
-  border-radius: 0 .85rem .85rem 0;
-  border-inline-start: 3px solid var(--color-accent);
-  background: var(--amber-soft-bg);
-  color: var(--color-accent);
-  font: italic 600 clamp(1.42rem, 3.2vw, 1.85rem)/1.32 var(--font-display);
+  margin: 1.25rem 0 1.35rem;
+  padding: .25rem 0 .25rem 1.15rem;
+  border-inline-start: 2px solid var(--color-accent-gold-border);
+  color: var(--color-ink-soft);
+  font: italic 600 clamp(1.32rem, 2.8vw, 1.65rem)/1.36 var(--font-display);
 }
 .about__para { margin: 0; }
 .about__pillars, .log-list, .contact-find__list { list-style: none; margin: 1.05rem 0 0; padding: 0; }

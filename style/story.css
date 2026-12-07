@@ -74,10 +74,10 @@
 .story-part__head::after {
   content: "";
   display: block;
-  width: 4.5rem;
+  width: 6.5rem;
   height: 1px;
-  margin: .9rem auto 0;
-  background: var(--color-accent-gold-border);
+  margin: .95rem auto 0;
+  background: linear-gradient(90deg, transparent, var(--color-accent-gold-border), transparent);
 }
 .story-part__kicker { margin-block-end: .35rem; }
 .story-part__title { font-size: clamp(2.2rem, 4.5vw, 3.35rem); }
@@ -102,7 +102,13 @@
   font-style: italic;
 }
 .story-prose blockquote p { margin: 0; }
-.story-prose hr { width: 5rem; margin: 2rem auto; border: 0; border-block-start: 1px solid var(--color-rule); }
+.story-prose hr {
+  width: 6.5rem;
+  height: 1px;
+  margin: 2rem auto;
+  border: 0;
+  background: linear-gradient(90deg, transparent, var(--color-rule), transparent);
+}
 .story-end {
   padding-block-start: 1.5rem;
   color: var(--color-accent);
