@@ -30,6 +30,16 @@
       vi: 'Lyra', en: 'Lyra',
       fullVi: 'Hành Trình Của Lyra', fullEn: 'The Journey of Lyra'
     },
+    silicon: {
+      path: 'truyen-ngan/ky-nguyen-silicon/',
+      vi: 'Kỷ Nguyên Silicon', en: 'The Silicon Age',
+      fullVi: 'Kỷ Nguyên Silicon', fullEn: 'The Silicon Age'
+    },
+    islands: {
+      path: 'truyen-ngan/nhung-hon-dao-bang-muc-in/',
+      vi: 'Hòn đảo mực in', en: 'Islands of Ink',
+      fullVi: 'Những hòn đảo bằng mực in', fullEn: 'Islands Made of Ink'
+    },
     death: {
       path: 'truyen-ngan/tat-ca-chung-ta-deu-dang-tien-ve-phia-cai-chet-tat-yeu/',
       vi: 'Cái chết tất yếu', en: 'Inevitable Death',

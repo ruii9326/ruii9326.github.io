@@ -16,7 +16,7 @@
 <meta property="og:description" content="Tiền truyện 18 chương thuộc Thời Đại Hải Trình trên đại lục Ecumenia - The World of Nine Continents.">
 <link rel="stylesheet" href="../../../style/fonts.css?v=20261206-4">
 <link rel="stylesheet" href="../../../tokens.css?v=20261206-10">
-<link rel="stylesheet" href="./reader.css?v=20261208-2">
+<link rel="stylesheet" href="../../../style/reader.css?v=20261208-3">
 <link rel="stylesheet" href="../../../style/ornament.css?v=20261208-1">
 </head>
 <body>
@@ -41,7 +41,7 @@
 
     <p class="topbar-title">Hành Trình Của Lyra</p>
 
-    <div class="reader-topbar__actions">
+    <div class="reader-topbar__actions" id="mastTools">
 
       <div class="display-menu-wrap" id="displayMenuWrap">
         <button class="reader-btn reader-btn--ghost" type="button" id="displayToggleBtn" aria-expanded="false" aria-controls="displayPopover" aria-label="Tùy chỉnh hiển thị">
@@ -202,11 +202,25 @@
   window.STORY_CONFIG = {
     storyId: 'lyra',
     mdUrl: './lyra.md?v=20261205-13',
+    offlineUrl: './lyra-offline.js?v=20261205-13',
     homeUrl: '../../index.html',
-    defaultTitle: 'Hành Trình Của Lyra: Dấu Chân Nơi Thời Gian Dừng Lại'
+    defaultTitle: 'Hành Trình Của Lyra: Dấu Chân Nơi Thời Gian Dừng Lại',
+    unitLabelVi: 'Chương',
+    unitLabelEn: 'Chapter',
+    hashPrefix: 'chuong',
+    splitOnRule: false,
+    preludeCollapseVi: 'Thu gọn phần mở đầu',
+    preludeExpandVi: 'Xem bối cảnh Lore',
+    colophonVi: 'Đặt bút ngày <time datetime="2026-05-07">07 tháng 5, 2026</time> - Hoàn thành ngày <time datetime="2026-11-26">26 tháng 11, 2026</time>'
+  };
+  window.RUII9326_PAGE = {
+    musicGroup: 'nine-continents',
+    audioBase: '../../../',
+    readerManaged: true
   };
 </script>
-<script src="../../../script/backnav.js?v=20261206-2"></script>
-<script src="./reader.js?v=20261208-2"></script>
+<script src="../../../script/backnav.js?v=20261208-1"></script>
+<script src="../../../script/site.js?v=20261208-2"></script>
+<script src="../../../script/reader.js?v=20261208-3"></script>
 </body>
 </html>

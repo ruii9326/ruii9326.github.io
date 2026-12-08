@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<script src="../../script/appearance.js?v=20261208-1" data-reader></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ruii9326 - Kỷ Nguyên Silicon</title>
+<meta name="description" content="Truyện ngắn Kỷ Nguyên Silicon của ruii9326.">
+<link rel="canonical" href="https://ruii9326.github.io/truyen-ngan/ky-nguyen-silicon/">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ruii9326">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="ruii9326 - Kỷ Nguyên Silicon">
+<meta property="og:description" content="Truyện ngắn Kỷ Nguyên Silicon của ruii9326.">
+<meta property="og:url" content="https://ruii9326.github.io/truyen-ngan/ky-nguyen-silicon/">
+<meta property="og:image" content="https://ruii9326.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../style/fonts.css?v=20261206-4">
+<link rel="stylesheet" href="../../tokens.css?v=20261206-10">
+<link rel="stylesheet" href="../../style/reader.css?v=20261208-3">
+<link rel="stylesheet" href="../../style/ornament.css?v=20261208-1">
+</head>
+<body>
+
+<div class="reading-progress" aria-hidden="true">
+  <span class="reading-progress__bar" id="readingProgressBar"></span>
+</div>
+
+<header class="reader-topbar" id="readerTopbar">
+  <div class="reader-topbar__inner">
+    <div class="topbar-lead">
+      <button class="reader-btn reader-btn--ghost" type="button" id="tocToggleBtn" aria-expanded="false" aria-controls="tocDrawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <span data-i18n data-vi="Mục lục" data-en="Contents">Mục lục</span>
+        <span class="reader-toc-badge" id="topbarChapterBadge">1/6</span>
+      </button>
+      <a class="topbar-home" id="mastBack" href="../../#truyenngan" data-default="home" aria-label="Quay lại Trang chủ ruii9326" data-aria-vi="Quay lại Trang chủ ruii9326" data-aria-en="Back to ruii9326 home">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>
+        <span class="topbar-home__label" data-back-label data-i18n data-vi="Trang chủ" data-en="Home">Trang chủ</span>
+      </a>
+    </div>
+
+    <p class="topbar-title" data-i18n data-vi="Kỷ Nguyên Silicon" data-en="The Silicon Age">Kỷ Nguyên Silicon</p>
+
+    <div class="reader-topbar__actions" id="mastTools">
+      <div class="display-menu-wrap" id="displayMenuWrap">
+        <button class="reader-btn reader-btn--ghost" type="button" id="displayToggleBtn" aria-expanded="false" aria-controls="displayPopover" aria-label="Tùy chỉnh hiển thị" data-aria-vi="Tùy chỉnh hiển thị" data-aria-en="Display options">
+          <span class="aa-glyph" aria-hidden="true">Aa</span>
+          <span class="display-btn__label" data-i18n data-vi="Hiển thị" data-en="Display">Hiển thị</span>
+        </button>
+
+        <div class="display-popover" id="displayPopover" role="dialog" aria-label="Tùy chỉnh nền, cỡ chữ và ngôn ngữ" data-aria-vi="Tùy chỉnh nền, cỡ chữ và ngôn ngữ" data-aria-en="Appearance and language" hidden>
+          <div class="display-popover__group">
+            <p class="display-popover__label" data-i18n data-vi="Chế độ nền" data-en="Page color">Chế độ nền</p>
+            <div class="theme-control" role="group" aria-label="Chế độ nền đọc truyện" data-aria-vi="Chế độ nền đọc truyện" data-aria-en="Reading theme">
+              <button class="theme-chip" type="button" data-theme-opt="light" aria-pressed="true">
+                <span class="theme-chip__swatch theme-chip__swatch--light" aria-hidden="true"></span>
+                <span data-i18n data-vi="Sáng" data-en="Light">Sáng</span>
+              </button>
+              <button class="theme-chip" type="button" data-theme-opt="sepia" aria-pressed="false">
+                <span class="theme-chip__swatch theme-chip__swatch--sepia" aria-hidden="true"></span>
+                <span data-i18n data-vi="Sepia" data-en="Sepia">Sepia</span>
+              </button>
+              <button class="theme-chip" type="button" data-theme-opt="dark" aria-pressed="false">
+                <span class="theme-chip__swatch theme-chip__swatch--dark" aria-hidden="true"></span>
+                <span data-i18n data-vi="Tối" data-en="Dark">Tối</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="display-popover__group">
+            <p class="display-popover__label" data-i18n data-vi="Cỡ chữ" data-en="Text size">Cỡ chữ</p>
+            <div class="font-control" role="group" aria-label="Cỡ chữ" data-aria-vi="Cỡ chữ" data-aria-en="Text size">
+              <button class="reader-icon-btn" type="button" id="fontDecBtn" aria-label="Giảm cỡ chữ" data-aria-vi="Giảm cỡ chữ" data-aria-en="Decrease text size">A−</button>
+              <span class="font-control__val" id="fontSizeVal" aria-live="polite" aria-atomic="true">18px</span>
+              <button class="reader-icon-btn" type="button" id="fontIncBtn" aria-label="Tăng cỡ chữ" data-aria-vi="Tăng cỡ chữ" data-aria-en="Increase text size">A+</button>
+            </div>
+          </div>
+
+          <div class="display-popover__group">
+            <p class="display-popover__label" data-i18n data-vi="Ngôn ngữ" data-en="Language">Ngôn ngữ</p>
+            <div class="language-switcher" id="languageSwitcher" role="group" aria-label="Ngôn ngữ / Language">
+              <button class="lang-btn active" type="button" data-lang="vi" aria-pressed="true">VI</button>
+              <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<aside class="toc-drawer" id="tocDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div class="toc-drawer__head">
+    <div>
+      <p class="toc-drawer__eyebrow" data-i18n data-vi="Truyện ngắn · ruii9326" data-en="Short Story · ruii9326">Truyện ngắn · ruii9326</p>
+      <h2 class="toc-drawer__title" id="drawerTitle" data-i18n data-vi="Kỷ Nguyên Silicon" data-en="The Silicon Age">Kỷ Nguyên Silicon</h2>
+    </div>
+    <button class="reader-icon-btn" type="button" id="tocCloseBtn" aria-label="Đóng mục lục" data-aria-vi="Đóng mục lục" data-aria-en="Close contents">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <div class="toc-drawer__lore">
+    <p class="toc-drawer__section-label" data-i18n data-vi="Những cột mốc trong Kỷ Nguyên Silicon" data-en="Milestones in The Silicon Age">Những cột mốc trong Kỷ Nguyên Silicon</p>
+    <div class="lore-tags lore-tags--compact">
+      <a class="lore-tag" href="#part-1" data-i18n data-vi="Khởi nguồn 1956 - 2021" data-en="Origins 1956 - 2021">Khởi nguồn 1956 - 2021</a>
+      <a class="lore-tag" href="#part-2" data-i18n data-vi="Thung lũng Silicon" data-en="Silicon Valley">Thung lũng Silicon</a>
+      <a class="lore-tag" href="#part-3" data-i18n data-vi="Chuỗi bán dẫn" data-en="Semiconductors">Chuỗi bán dẫn</a>
+      <a class="lore-tag" href="#part-5" data-i18n data-vi="Kỷ nguyên 2026" data-en="The 2026 Era">Kỷ nguyên 2026</a>
+    </div>
+  </div>
+
+  <div class="toc-drawer__list-wrap">
+    <p class="toc-drawer__section-label" id="drawerCountLabel">6 phần</p>
+    <ol class="drawer-chapters" id="drawerChapterList"></ol>
+    <div class="lore-tags--compact">
+      <a class="lore-tag" href="../../#truyenngan" data-i18n data-vi="Tất cả truyện ngắn" data-en="All Short Stories">Tất cả truyện ngắn</a>
+      <a class="lore-tag" href="../nhung-hon-dao-bang-muc-in/" data-i18n data-vi="Đọc Những hòn đảo bằng mực in" data-en="Read Islands Made of Ink">Đọc Những hòn đảo bằng mực in</a>
+    </div>
+  </div>
+  <p class="toc-drawer__motto" data-i18n data-vi="Gom nhặt từng ánh lửa mong manh của kiếp người dọc theo chiều dài đêm tối." data-en="Gathering the fragile embers of human lives along the length of the dark.">Gom nhặt từng ánh lửa mong manh của kiếp người dọc theo chiều dài đêm tối.</p>
+</aside>
+
+<main class="reader-main" id="main">
+  <section class="story-prelude" id="storyPrelude" aria-labelledby="storyBookTitle">
+    <div class="prelude-frame" id="preludeCard">
+      <p class="prelude-eyebrow" data-i18n data-vi="Truyện ngắn · ruii9326" data-en="Short Story · ruii9326">Truyện ngắn · ruii9326</p>
+      <h1 class="prelude-title" id="storyBookTitle" data-i18n data-vi="Kỷ Nguyên Silicon" data-en="The Silicon Age">Kỷ Nguyên Silicon</h1>
+      <p class="prelude-subtitle" data-i18n data-vi="6 phần · Hoàn chỉnh" data-en="6 parts · Complete">6 phần · Hoàn chỉnh</p>
+      <p class="prelude-dates" data-i18n data-vi="Hoàn thành ngày &lt;time datetime=&quot;2026-12-07&quot;&gt;07 tháng 12, 2026&lt;/time&gt;" data-en="Completed on &lt;time datetime=&quot;2026-12-07&quot;&gt;December 7, 2026&lt;/time&gt;">Hoàn thành ngày <time datetime="2026-12-07">07 tháng 12, 2026</time></p>
+      <p class="story-lang-note" data-i18n data-vi="" data-en="This short story is presented in its original Vietnamese prose."></p>
+
+      <div class="prelude-body" id="preludeBody">
+        <p class="prelude-summary" data-i18n data-vi="Khởi phát từ một khung chat trắng trơn, cuộc chạy đua trí tuệ nhân tạo trong bốn năm đã cuốn phăng hàng nghìn tỷ đô la và làm rung chuyển an ninh năng lượng toàn cầu. Từ những phiến silicon ở Đài Loan đến các lò phản ứng hạt nhân, nhân loại đứng trước câu hỏi lớn nhất của thế kỷ: liệu ta còn cầm lái tương lai, hay đang trao chiếc chìa khóa cho một dạng trí tuệ mới." data-en="Sparked by a blank chat window, the AI race has swept across trillions of dollars in four years and shaken global energy security. From silicon wafers in Taiwan to nuclear reactors, humanity faces the century's defining question: whether we still steer our future, or are handing the keys to a new intelligence.">Khởi phát từ một khung chat trắng trơn, cuộc chạy đua trí tuệ nhân tạo trong bốn năm đã cuốn phăng hàng nghìn tỷ đô la và làm rung chuyển an ninh năng lượng toàn cầu. Từ những phiến silicon ở Đài Loan đến các lò phản ứng hạt nhân, nhân loại đứng trước câu hỏi lớn nhất của thế kỷ: liệu ta còn cầm lái tương lai, hay đang trao chiếc chìa khóa cho một dạng trí tuệ mới.</p>
+
+        <nav class="lore-links-row" aria-label="Điểm nhấn trong truyện" data-aria-vi="Điểm nhấn trong truyện" data-aria-en="Highlights in the story">
+          <span class="lore-links-row__label" data-i18n data-vi="Những cột mốc trong Kỷ Nguyên Silicon:" data-en="Milestones in The Silicon Age:">Những cột mốc trong Kỷ Nguyên Silicon:</span>
+          <a class="lore-tag" href="#part-1" data-i18n data-vi="Khởi nguồn 1956 - 2021" data-en="Origins 1956 - 2021">Khởi nguồn 1956 - 2021</a>
+          <a class="lore-tag" href="#part-2" data-i18n data-vi="Thung lũng Silicon" data-en="Silicon Valley">Thung lũng Silicon</a>
+          <a class="lore-tag" href="#part-3" data-i18n data-vi="Chuỗi bán dẫn" data-en="Semiconductors">Chuỗi bán dẫn</a>
+          <a class="lore-tag" href="#part-5" data-i18n data-vi="Kỷ nguyên 2026" data-en="The 2026 Era">Kỷ nguyên 2026</a>
+        </nav>
+      </div>
+
+      <button class="prelude-toggle" type="button" id="preludeToggleBtn" aria-expanded="true" aria-controls="preludeBody">
+        <span id="preludeToggleText">Thu gọn phần mở đầu</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="reader-status" id="readerStatus" aria-live="polite">
+    <div class="status-card">
+      <p class="status-card__title" id="statusTitle">Đang lật mở bản thảo…</p>
+      <p class="status-card__desc" id="statusDesc">Đang gom góp nội dung từ <code>ky-nguyen-silicon.md</code>.</p>
+      <button class="reader-btn reader-btn--primary" type="button" id="retryBtn" hidden data-i18n data-vi="Thử tải lại" data-en="Try again">Thử tải lại</button>
+    </div>
+  </section>
+
+  <article class="chapter-shell" id="chapterShell" hidden aria-labelledby="chapterHeading">
+    <nav class="chapter-nav chapter-nav--top" aria-label="Điều hướng đầu phần" data-aria-vi="Điều hướng đầu phần" data-aria-en="Part navigation">
+      <button class="chapter-nav__link" type="button" data-action="prev">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        <span>Phần trước</span>
+      </button>
+      <button class="chapter-nav__link" type="button" data-action="next">
+        <span>Phần sau</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </nav>
+
+    <header class="chapter-head">
+      <p class="chapter-head__kicker" id="chapterKicker">Phần I</p>
+      <h2 class="chapter-head__title" id="chapterHeading">Phần I</h2>
+      <div class="chapter-fleuron" aria-hidden="true">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M9 1.6C10.5 6 12 7.5 16.4 9C12 10.5 10.5 12 9 16.4C7.5 12 6 10.5 1.6 9C6 7.5 7.5 6 9 1.6Z"/><circle cx="9" cy="9" r="1.25" fill="currentColor" stroke="none"/></svg>
+      </div>
+    </header>
+
+    <div class="reader-prose" id="chapterContent" lang="vi"></div>
+
+    <div class="chapter-end-mark" aria-hidden="true">
+      <span></span><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M9 1.6C10.5 6 12 7.5 16.4 9C12 10.5 10.5 12 9 16.4C7.5 12 6 10.5 1.6 9C6 7.5 7.5 6 9 1.6Z"/><circle cx="9" cy="9" r="1.25" fill="currentColor" stroke="none"/></svg><span></span>
+    </div>
+
+    <nav class="chapter-nav chapter-nav--bottom" aria-label="Điều hướng cuối phần" data-aria-vi="Điều hướng cuối phần" data-aria-en="Bottom part navigation">
+      <button class="reader-btn" type="button" data-action="prev">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        <span>Phần trước</span>
+      </button>
+      <a class="reader-btn reader-btn--ghost" href="../../#truyenngan" data-i18n data-vi="Về danh sách truyện" data-en="All Short Stories">Về danh sách truyện</a>
+      <button class="reader-btn reader-btn--primary" type="button" data-action="next">
+        <span>Phần sau</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </nav>
+  </article>
+
+  <aside class="story-next" aria-label="Đọc tiếp" data-aria-vi="Đọc tiếp" data-aria-en="Read next">
+    <p class="story-next__label" data-i18n data-vi="Đọc tiếp truyện ngắn khác" data-en="Read another short story">Đọc tiếp truyện ngắn khác</p>
+    <a class="split-row__link" href="../nhung-hon-dao-bang-muc-in/">
+      <div class="split-row">
+        <div class="split-row__body">
+          <h3 class="split-row__title" data-i18n data-vi="Những hòn đảo bằng mực in" data-en="Islands Made of Ink">Những hòn đảo bằng mực in</h3>
+          <p class="split-row__blurb" data-i18n data-vi="Suốt nhiều thế kỷ, nhân loại đã miệt mài vẽ lên những tấm hải đồ các vùng đất chưa từng tồn tại, để rồi ngay cả khi vệ tinh xóa sạch bóng ma ấy, chúng vẫn trôi dạt mãi trong đại dương ký ức." data-en="For centuries, humanity charted lands that never existed, and even after satellites banished those phantoms from paper, they drift on through the ocean of human memory.">Suốt nhiều thế kỷ, nhân loại đã miệt mài vẽ lên những tấm hải đồ các vùng đất chưa từng tồn tại, để rồi ngay cả khi vệ tinh xóa sạch bóng ma ấy, chúng vẫn trôi dạt mãi trong đại dương ký ức.</p>
+          <span class="split-row__foot">
+            <span class="split-row__cta">
+              <span data-i18n data-vi="Đọc truyện này" data-en="Read this story">Đọc truyện này</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+            <time class="work-date" datetime="2026-12-04" data-i18n data-vi="04.12.2026" data-en="Dec 4, 2026">04.12.2026</time>
+          </span>
+        </div>
+      </div>
+    </a>
+  </aside>
+</main>
+
+<footer class="reader-footer">
+  <p class="reader-footer__note" data-i18n data-vi="Cảm ơn bạn đã dành một khoảng lặng của đời mình để đi cùng câu chuyện đến tận trang cuối." data-en="Thank you for sparing a quiet moment of your life to walk with this story to its final page.">Cảm ơn bạn đã dành một khoảng lặng của đời mình để đi cùng câu chuyện đến tận trang cuối.</p>
+  <p class="reader-footer__copy" data-i18n data-vi="© 2026 Nguyễn Duy Anh (ruii9326). Bản quyền tác phẩm và âm nhạc thuộc về tác giả." data-en="© 2026 Nguyen Duy Anh (ruii9326). All literary works and music copyright belong to the author.">© 2026 Nguyễn Duy Anh (ruii9326). Bản quyền tác phẩm và âm nhạc thuộc về tác giả.</p>
+</footer>
+
+<script>
+  window.STORY_CONFIG = {
+    storyId: 'ky-nguyen-silicon',
+    mdUrl: './ky-nguyen-silicon.md?v=20261208-1',
+    offlineUrl: './ky-nguyen-silicon-offline.js?v=20261208-1',
+    homeUrl: '../../#truyenngan',
+    defaultTitle: 'Kỷ Nguyên Silicon',
+    defaultTitleEn: 'The Silicon Age',
+    unitLabelVi: 'Phần',
+    unitLabelEn: 'Part',
+    hashPrefix: 'phan',
+    splitOnRule: true,
+    appendEndMark: true,
+    tocTitlesVi: ['Từ Dartmouth đến ngòi nổ Transformer', 'Cơn địa chấn ChatGPT và Thung lũng Silicon', 'Mạch máu bán dẫn và những phiến silicon', 'Bàn cờ địa chính trị toàn cầu', 'Kỷ nguyên Tác nhân và cơn khát năng lượng', 'Báo động an ninh tồn vong'],
+    tocTitlesEn: ['From Dartmouth to the Transformer Spark', 'The ChatGPT Shock and Silicon Valley', 'The Semiconductor Lifeline', 'The Global Geopolitical Chessboard', 'The Age of Agents and Energy Thirst', 'At the Threshold of Existential Security'],
+    colophonVi: 'Hoàn thành ngày <time datetime="2026-12-07">07 tháng 12 năm 2026</time>',
+    colophonEn: 'Completed on <time datetime="2026-12-07">December 7, 2026</time>'
+  };
+  window.RUII9326_PAGE = {
+    titleVi: 'ruii9326 - Kỷ Nguyên Silicon',
+    titleEn: 'ruii9326 - The Silicon Age',
+    descVi: 'Truyện ngắn Kỷ Nguyên Silicon của ruii9326.',
+    descEn: 'Short story The Silicon Age by ruii9326.',
+    musicGroup: 'stories',
+    audioBase: '../../',
+    readerManaged: true
+  };
+</script>
+<script src="../../script/backnav.js?v=20261208-1"></script>
+<script src="../../script/site.js?v=20261208-2"></script>
+<script src="../../script/reader.js?v=20261208-3"></script>
+</body>
+</html>

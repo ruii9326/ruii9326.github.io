@@ -136,7 +136,7 @@
         '</span>' +
         '<span class="music-fab__label" data-i18n data-vi="Nhạc" data-en="Music">Nhạc</span>' +
       '</button>';
-    tools.insertBefore(dock, tools.querySelector('.menu-toggle'));
+    tools.insertBefore(dock, tools.querySelector('.menu-toggle, #displayMenuWrap'));
   })();
 
   // ===== LANGUAGE SWITCHER =====
@@ -493,12 +493,14 @@
     function openMusic() {
       if (typeof closeSettingsMenu === 'function') closeSettingsMenu();
       if (window.RUII9326 && typeof window.RUII9326.closeTocDrawer === 'function') window.RUII9326.closeTocDrawer();
+      if (window.RUII9326 && typeof window.RUII9326.closeDisplayPopover === 'function') window.RUII9326.closeDisplayPopover();
       isMusicOpen = true;
       dock.classList.add('open');
       fab.setAttribute('aria-expanded', 'true');
       updateProgress();
     }
     closeMusicMenu = closeMusic;
+    window.RUII9326.closeMusicMenu = closeMusic;
 
     function syncUI() {
       var lang = langNow();
@@ -876,7 +878,7 @@
     var backdrop = document.getElementById('drawerBackdrop');
     var closeBtn = document.getElementById('tocCloseBtn');
     var triggers = Array.prototype.slice.call(document.querySelectorAll('#tocToggleBtn, [data-toc-open]'));
-    if (!drawer || !backdrop) return;
+    if (page.readerManaged || !drawer || !backdrop) return;
 
     var lastTrigger = null;
     var isOpen = false;

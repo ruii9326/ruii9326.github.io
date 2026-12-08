@@ -4,6 +4,7 @@
   var cfg = window.STORY_CONFIG || {
     storyId: 'lyra',
     mdUrl: './lyra.md',
+    offlineUrl: './lyra-offline.js',
     homeUrl: '../../index.html',
     defaultTitle: 'Hành Trình Của Lyra: Dấu Chân Nơi Thời Gian Dừng Lại'
   };
@@ -49,8 +50,33 @@
     chapters: [],
     currentIdx: 0,
     theme: 'light',
-    preludeExpandedByUser: null
+    preludeExpandedByUser: null,
+    loadError: false
   };
+
+  window.RUII9326 = window.RUII9326 || {};
+
+  function langNow() {
+    return root.lang === 'en' ? 'en' : 'vi';
+  }
+
+  function unitInfo(lang) {
+    var isPart = cfg.unitLabelVi === 'Phần' || cfg.hashPrefix === 'phan';
+    if (lang === 'en') {
+      return {
+        label: cfg.unitLabelEn || (isPart ? 'Part' : 'Chapter'),
+        plural: cfg.unitPluralEn || (isPart ? 'parts' : 'chapters'),
+        prev: cfg.prevLabelEn || (isPart ? 'Previous part' : 'Previous chapter'),
+        next: cfg.nextLabelEn || (isPart ? 'Next part' : 'Next chapter')
+      };
+    }
+    return {
+      label: cfg.unitLabelVi || (isPart ? 'Phần' : 'Chương'),
+      plural: cfg.unitPluralVi || (isPart ? 'phần' : 'chương'),
+      prev: cfg.prevLabelVi || (isPart ? 'Phần trước' : 'Chương trước'),
+      next: cfg.nextLabelVi || (isPart ? 'Phần sau' : 'Chương sau')
+    };
+  }
 
   /* ================= BỘ PHÂN TÍCH MARKDOWN NHẸ ================= */
   function escapeHtml(str) {
@@ -64,11 +90,8 @@
 
   function formatInline(rawText) {
     var safe = escapeHtml(rawText);
-    // Bold + Italic ***text***
     safe = safe.replace(/\*\*\*([^*]+?)\*\*\*/g, '<strong><em>$1</em></strong>');
-    // Bold **text**
     safe = safe.replace(/\*\*([^*]+?)\*\*/g, '<strong>$1</strong>');
-    // Italic *text*
     safe = safe.replace(/(^|[^\*])\*([^*\n]+?)\*(?!\*)/g, '$1<em>$2</em>');
     return safe;
   }
@@ -79,38 +102,57 @@
     var bookTitle = cfg.defaultTitle;
     var chapters = [];
     var currentChapter = null;
+    var unitVi = cfg.unitLabelVi || 'Chương';
+
+    function startChapter(label, title) {
+      currentChapter = {
+        index: chapters.length,
+        label: label || (unitVi + ' ' + (chapters.length + 1)),
+        title: title || '',
+        blocks: []
+      };
+      chapters.push(currentChapter);
+      return currentChapter;
+    }
 
     lines.forEach(function (rawLine) {
       var trimmed = rawLine.trim();
 
-      if (!currentChapter && /^#\s+/.test(trimmed) && !/^##/.test(trimmed)) {
+      if (!chapters.length && !currentChapter && /^#\s+/.test(trimmed) && !/^##/.test(trimmed)) {
         bookTitle = trimmed.replace(/^#\s+/, '').trim();
         return;
       }
 
       if (/^##\s+/.test(trimmed)) {
         var headingText = trimmed.replace(/^##\s+/, '').trim();
-        var match = headingText.match(/^(Chương\s+\d+)\s*:\s*(.+)$/i);
-        currentChapter = {
-          index: chapters.length,
-          rawHeading: headingText,
-          label: match ? match[1] : 'Chương ' + (chapters.length + 1),
-          title: match ? match[2].trim() : headingText,
-          blocks: []
-        };
-        chapters.push(currentChapter);
+        var match = headingText.match(/^(Chương\s+\d+|Phần\s+[IVXLC\d]+)\s*:\s*(.+)$/i);
+        startChapter(
+          match ? match[1] : (unitVi + ' ' + (chapters.length + 1)),
+          match ? match[2].trim() : headingText
+        );
         return;
       }
-
-      if (!currentChapter) return;
 
       if (trimmed === '') {
         return;
       }
 
       if (/^(-{3,}|\*{3,})$/.test(trimmed)) {
-        currentChapter.blocks.push({ type: 'hr' });
+        if (cfg.splitOnRule) {
+          if (currentChapter && currentChapter.blocks.length) {
+            currentChapter = null;
+          }
+          return;
+        }
+        if (currentChapter) {
+          currentChapter.blocks.push({ type: 'hr' });
+        }
         return;
+      }
+
+      if (!currentChapter) {
+        if (!cfg.splitOnRule) return;
+        startChapter(unitVi + ' ' + (chapters.length + 1), '');
       }
 
       if (/^>\s?/.test(trimmed)) {
@@ -164,9 +206,13 @@
     return Math.max(1, Math.round(words / 220));
   }
 
-  function renderBlocksToHtml(blocks, isLastChapter) {
+  function renderBlocksToHtml(blocks, isLastChapter, lang) {
     var dropcapApplied = false;
-    return blocks
+    var hasEndMark = false;
+    var colophon = lang === 'en' ? (cfg.colophonEn || cfg.colophonVi || '') : (cfg.colophonVi || '');
+    var endText = lang === 'en' ? '- The End -' : '- Hết -';
+
+    var html = blocks
       .map(function (block) {
         if (block.type === 'hr') {
           return '<hr>';
@@ -179,11 +225,12 @@
           return '<blockquote><p>' + inner + '</p></blockquote>';
         }
         if (/^\*HẾT\*$/i.test(block.text)) {
-          var endHtml = '<p class="story-the-end">- Hết -</p>';
-          if (isLastChapter) {
-            endHtml += '<p class="story-colophon">Đặt bút ngày <time datetime="2026-05-07">07 tháng 5, 2026</time> - Hoàn thành ngày <time datetime="2026-11-26">26 tháng 11, 2026</time></p>';
+          hasEndMark = true;
+          var endBlock = '<p class="story-the-end">' + endText + '</p>';
+          if (isLastChapter && colophon) {
+            endBlock += '\n<p class="story-colophon">' + colophon + '</p>';
           }
-          return endHtml;
+          return endBlock;
         }
         var cls = '';
         if (!dropcapApplied) {
@@ -195,6 +242,14 @@
         return '<p' + cls + '>' + formatInline(block.text) + '</p>';
       })
       .join('\n');
+
+    if (isLastChapter && !hasEndMark && (cfg.appendEndMark || colophon)) {
+      html += '\n<p class="story-the-end">' + endText + '</p>';
+      if (colophon) {
+        html += '\n<p class="story-colophon">' + colophon + '</p>';
+      }
+    }
+    return html;
   }
 
   /* ================= LƯU TRỮ LOCALSTORAGE ================= */
@@ -282,9 +337,18 @@
   /* ================= KHUNG BỐI CẢNH MỞ ĐẦU ================= */
   function setPreludeExpanded(expanded) {
     if (!preludeCard || !preludeToggleBtn || !preludeToggleText) return;
+    var lang = langNow();
     preludeCard.classList.toggle('is-collapsed', !expanded);
     preludeToggleBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-    preludeToggleText.textContent = expanded ? 'Thu gọn phần mở đầu' : 'Xem bối cảnh Lore';
+    if (lang === 'en') {
+      preludeToggleText.textContent = expanded
+        ? (cfg.preludeCollapseEn || 'Hide introduction')
+        : (cfg.preludeExpandEn || 'Show introduction');
+    } else {
+      preludeToggleText.textContent = expanded
+        ? (cfg.preludeCollapseVi || 'Thu gọn phần mở đầu')
+        : (cfg.preludeExpandVi || 'Xem phần mở đầu');
+    }
     refreshProgressMetrics();
     updateProgressBar();
   }
@@ -295,26 +359,34 @@
     displayPopover.hidden = true;
     displayToggleBtn.setAttribute('aria-expanded', 'false');
   }
+  window.RUII9326.closeDisplayPopover = closeDisplayPopover;
 
   function toggleDisplayPopover() {
     if (!displayPopover || !displayToggleBtn) return;
     var nextOpen = displayPopover.hidden;
+    if (nextOpen) {
+      if (typeof window.RUII9326.closeMusicMenu === 'function') window.RUII9326.closeMusicMenu();
+      closeDrawer();
+    }
     displayPopover.hidden = !nextOpen;
     displayToggleBtn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
   }
 
   /* ================= NGĂN KÉO MỤC LỤC ================= */
   function isDrawerOpen() {
-    return tocDrawer.getAttribute('aria-hidden') === 'false';
+    return tocDrawer && tocDrawer.getAttribute('aria-hidden') === 'false';
   }
 
   function openDrawer() {
+    if (!tocDrawer || !drawerBackdrop) return;
+    closeDisplayPopover();
+    if (typeof window.RUII9326.closeMusicMenu === 'function') window.RUII9326.closeMusicMenu();
     drawerBackdrop.hidden = false;
     tocDrawer.setAttribute('aria-hidden', 'false');
-    tocToggleBtn.setAttribute('aria-expanded', 'true');
+    if (tocToggleBtn) tocToggleBtn.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
 
-    var activeItem = drawerChapterList.querySelector('.drawer-chapter-btn.is-active');
+    var activeItem = drawerChapterList && drawerChapterList.querySelector('.drawer-chapter-btn.is-active');
     if (activeItem) activeItem.scrollIntoView({ block: 'nearest' });
     if (tocCloseBtn) tocCloseBtn.focus();
   }
@@ -323,14 +395,46 @@
     if (!isDrawerOpen()) return;
     drawerBackdrop.hidden = true;
     tocDrawer.setAttribute('aria-hidden', 'true');
-    tocToggleBtn.setAttribute('aria-expanded', 'false');
+    if (tocToggleBtn) tocToggleBtn.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
-    tocToggleBtn.focus();
+    if (tocToggleBtn) tocToggleBtn.focus();
+  }
+  window.RUII9326.closeTocDrawer = closeDrawer;
+
+  function drawerItemTitle(ch, idx, lang) {
+    if (lang === 'en') {
+      if (cfg.tocTitlesEn && cfg.tocTitlesEn[idx]) return cfg.tocTitlesEn[idx];
+      if (ch.title) return ch.title;
+      return unitInfo('en').label + ' ' + toRoman(idx + 1);
+    }
+    if (cfg.tocTitlesVi && cfg.tocTitlesVi[idx]) return cfg.tocTitlesVi[idx];
+    if (ch.title) return ch.title;
+    return unitInfo('vi').label + ' ' + toRoman(idx + 1);
+  }
+
+  function updateDrawerLabels(lang) {
+    if (!drawerChapterList) return;
+    var u = unitInfo(lang);
+    var btns = drawerChapterList.querySelectorAll('.drawer-chapter-btn[data-chapter-idx]');
+    btns.forEach(function (btn) {
+      var idx = parseInt(btn.getAttribute('data-chapter-idx'), 10);
+      var ch = state.chapters[idx];
+      if (!ch) return;
+      var nameEl = btn.querySelector('.drawer-chapter-btn__name');
+      if (nameEl) nameEl.textContent = drawerItemTitle(ch, idx, lang);
+    });
+    if (drawerCountLabel) {
+      drawerCountLabel.textContent = lang === 'en'
+        ? (state.chapters.length + ' ' + u.plural)
+        : ('Danh sách (' + state.chapters.length + ' ' + u.plural + ')');
+    }
   }
 
   function buildDrawerList() {
+    if (!drawerChapterList) return;
     drawerChapterList.innerHTML = '';
     var frag = document.createDocumentFragment();
+    var lang = langNow();
 
     state.chapters.forEach(function (ch, idx) {
       var li = document.createElement('li');
@@ -341,11 +445,11 @@
 
       var numSpan = document.createElement('span');
       numSpan.className = 'drawer-chapter-btn__num';
-      numSpan.textContent = String(idx + 1) + '.';
+      numSpan.textContent = toRoman(idx + 1) + '.';
 
       var nameSpan = document.createElement('span');
       nameSpan.className = 'drawer-chapter-btn__name';
-      nameSpan.textContent = ch.title;
+      nameSpan.textContent = drawerItemTitle(ch, idx, lang);
 
       btn.appendChild(numSpan);
       btn.appendChild(nameSpan);
@@ -355,9 +459,7 @@
     });
 
     drawerChapterList.appendChild(frag);
-    if (drawerCountLabel) {
-      drawerCountLabel.textContent = 'Danh sách chương (' + state.chapters.length + ' chương)';
-    }
+    updateDrawerLabels(lang);
   }
 
   if (drawerChapterList) {
@@ -371,7 +473,21 @@
     });
   }
 
+  document.addEventListener('click', function (e) {
+    var tag = e.target.closest && e.target.closest('.toc-drawer a.lore-tag[href^="#"], .story-prelude a.lore-tag[href^="#"]');
+    if (!tag) return;
+    var m = (tag.getAttribute('href') || '').match(/^#(?:chuong|phan|part)-(\d+)$/i);
+    if (!m || !state.chapters.length) return;
+    var targetIdx = parseInt(m[1], 10) - 1;
+    if (targetIdx >= 0 && targetIdx < state.chapters.length) {
+      e.preventDefault();
+      goToChapter(targetIdx, { scrollToTop: true });
+      closeDrawer();
+    }
+  });
+
   function syncDrawerActive() {
+    if (!drawerChapterList) return;
     var items = drawerChapterList.querySelectorAll('.drawer-chapter-btn');
     items.forEach(function (btn, idx) {
       var active = idx === state.currentIdx;
@@ -381,21 +497,59 @@
     });
   }
 
-  /* ================= HIỂN THỊ CHƯƠNG ================= */
+  /* ================= HIỂN THỊ CHƯƠNG / PHẦN ================= */
+  function updateNavButtonsText(lang) {
+    var u = unitInfo(lang);
+    prevButtons.forEach(function (btn) {
+      var label = btn.querySelector('span');
+      if (label) label.textContent = u.prev;
+    });
+    nextButtons.forEach(function (btn) {
+      var label = btn.querySelector('span');
+      if (label) label.textContent = u.next;
+    });
+  }
+
+  function renderCurrentChapterHeaderAndBody(lang) {
+    var safeIdx = state.currentIdx;
+    var ch = state.chapters[safeIdx];
+    if (!ch) return;
+    var total = state.chapters.length;
+    var readMins = estimateMinutes(ch.blocks);
+    var u = unitInfo(lang);
+    var roman = toRoman(safeIdx + 1);
+
+    if (ch.title) {
+      chapterKicker.textContent = lang === 'en'
+        ? (u.label + ' ' + roman + ' · ' + (safeIdx + 1) + ' / ' + total + ' · ~' + readMins + ' min read')
+        : (u.label + ' ' + roman + ' · ' + (safeIdx + 1) + ' / ' + total + ' · ~' + readMins + ' phút đọc');
+      chapterHeading.textContent = ch.title;
+    } else {
+      chapterKicker.textContent = lang === 'en'
+        ? ((safeIdx + 1) + ' / ' + total + ' · ~' + readMins + ' min read')
+        : ((safeIdx + 1) + ' / ' + total + ' · ~' + readMins + ' phút đọc');
+      chapterHeading.textContent = u.label + ' ' + roman;
+    }
+
+    chapterContent.innerHTML = renderBlocksToHtml(ch.blocks, safeIdx === total - 1, lang);
+    updateNavButtonsText(lang);
+
+    var bookLabel = lang === 'en' ? (cfg.defaultTitleEn || cfg.defaultTitle) : cfg.defaultTitle;
+    var partHeading = ch.title ? (u.label + ' ' + roman + ': ' + ch.title) : (u.label + ' ' + roman);
+    document.title = partHeading + ' - ' + bookLabel;
+  }
+
   function goToChapter(idx, opts) {
     opts = opts || {};
     if (!state.chapters.length) return;
     var safeIdx = Math.max(0, Math.min(state.chapters.length - 1, idx));
     state.currentIdx = safeIdx;
 
-    var ch = state.chapters[safeIdx];
     var total = state.chapters.length;
-    var readMins = estimateMinutes(ch.blocks);
+    var lang = langNow();
 
-    chapterKicker.textContent = 'Chương ' + toRoman(safeIdx + 1) + ' · ' + (safeIdx + 1) + ' / ' + total + ' · ~' + readMins + ' phút đọc';
-    chapterHeading.textContent = ch.title;
-    chapterContent.innerHTML = renderBlocksToHtml(ch.blocks, safeIdx === total - 1);
-    topbarBadge.textContent = (safeIdx + 1) + '/' + total;
+    renderCurrentChapterHeaderAndBody(lang);
+    if (topbarBadge) topbarBadge.textContent = (safeIdx + 1) + '/' + total;
 
     prevButtons.forEach(function (btn) {
       btn.disabled = safeIdx === 0;
@@ -408,11 +562,11 @@
       setPreludeExpanded(safeIdx === 0);
     }
 
-    document.title = ch.label + ': ' + ch.title + ' - ' + cfg.defaultTitle;
     syncDrawerActive();
 
+    var hashPrefix = cfg.hashPrefix || 'chuong';
     try {
-      history.replaceState(null, '', '#chuong-' + (safeIdx + 1));
+      history.replaceState(null, '', '#' + hashPrefix + '-' + (safeIdx + 1));
     } catch (e) {}
 
     chapterShell.hidden = false;
@@ -427,7 +581,7 @@
         updateProgressBar();
       });
     } else if (opts.scrollToTop) {
-      var topY = safeIdx === 0 && !preludeCard.classList.contains('is-collapsed')
+      var topY = safeIdx === 0 && preludeCard && !preludeCard.classList.contains('is-collapsed')
         ? 0
         : Math.max(0, chapterShell.offsetTop - 68);
       window.scrollTo({ top: topY });
@@ -443,7 +597,7 @@
   }
 
   function resolveInitialPosition(totalChapters) {
-    var hashMatch = (window.location.hash || '').match(/^#chuong-(\d+)$/i);
+    var hashMatch = (window.location.hash || '').match(/^#(?:chuong|phan|part)-(\d+)$/i);
     if (hashMatch) {
       var fromHash = parseInt(hashMatch[1], 10) - 1;
       if (!isNaN(fromHash) && fromHash >= 0 && fromHash < totalChapters) {
@@ -467,26 +621,35 @@
 
   /* ================= TẢI MARKDOWN ================= */
   function showLoadError(message) {
+    state.loadError = true;
     readerStatus.hidden = false;
     chapterShell.hidden = true;
-    statusTitle.textContent = 'Không thể tải nội dung truyện';
+    statusTitle.textContent = langNow() === 'en' ? 'Unable to load story' : 'Không thể tải nội dung truyện';
     statusDesc.textContent = message;
     retryBtn.hidden = false;
   }
 
+  function formatBookTitle(raw) {
+    if (raw === raw.toUpperCase() && raw !== raw.toLowerCase()) {
+      return cfg.defaultTitle;
+    }
+    return raw;
+  }
+
   function applyLoadedMarkdown(text) {
+    state.loadError = false;
     var parsed = parseMarkdownStory(text);
     if (!parsed.chapters.length) {
-      throw new Error('Không tìm thấy tiêu đề chương (## Chương ...) trong tệp Markdown.');
+      throw new Error('Không tìm thấy nội dung trong tệp Markdown.');
     }
 
     state.bookTitle = parsed.bookTitle;
     state.chapters = parsed.chapters;
 
-    if (storyBookTitle && parsed.bookTitle) {
+    if (storyBookTitle && parsed.bookTitle && !storyBookTitle.hasAttribute('data-i18n')) {
       storyBookTitle.textContent = formatBookTitle(parsed.bookTitle);
     }
-    if (drawerTitleEl && parsed.bookTitle) {
+    if (drawerTitleEl && parsed.bookTitle && !drawerTitleEl.hasAttribute('data-i18n')) {
       drawerTitleEl.textContent = formatBookTitle(parsed.bookTitle).split(':')[0];
     }
 
@@ -499,21 +662,26 @@
     });
   }
 
+  function readOfflineString() {
+    if (typeof window.__STORY_MD__ === 'string' && window.__STORY_MD__.length) return window.__STORY_MD__;
+    if (typeof window.__LYRA_MD__ === 'string' && window.__LYRA_MD__.length) return window.__LYRA_MD__;
+    return '';
+  }
+
   function loadOfflineFallback() {
     return new Promise(function (resolve, reject) {
-      if (typeof window.__LYRA_MD__ === 'string' && window.__LYRA_MD__.length) {
-        resolve(window.__LYRA_MD__);
+      var cached = readOfflineString();
+      if (cached) {
+        resolve(cached);
         return;
       }
       var s = document.createElement('script');
-      s.src = './lyra-offline.js?v=20261205-13';
+      s.src = cfg.offlineUrl || './lyra-offline.js?v=20261205-13';
       s.async = true;
       s.onload = function () {
-        if (typeof window.__LYRA_MD__ === 'string' && window.__LYRA_MD__.length) {
-          resolve(window.__LYRA_MD__);
-        } else {
-          reject(new Error('Bản dự phòng cục bộ không hợp lệ.'));
-        }
+        var loaded = readOfflineString();
+        if (loaded) resolve(loaded);
+        else reject(new Error('Bản dự phòng cục bộ không hợp lệ.'));
       };
       s.onerror = function () {
         reject(new Error('Không thể tải tệp dự phòng cục bộ.'));
@@ -523,10 +691,15 @@
   }
 
   function loadStory() {
+    state.loadError = false;
     readerStatus.hidden = false;
     chapterShell.hidden = true;
-    statusTitle.textContent = 'Đang lật mở bản thảo…';
-    statusDesc.innerHTML = 'Đang gom góp 18 chương truyện từ <code>' + escapeHtml(cfg.mdUrl) + '</code>.';
+    var lang = langNow();
+    var u = unitInfo(lang);
+    statusTitle.textContent = lang === 'en' ? 'Opening manuscript…' : 'Đang lật mở bản thảo…';
+    statusDesc.innerHTML = lang === 'en'
+      ? ('Loading text from <code>' + escapeHtml(cfg.mdUrl) + '</code>.')
+      : ('Đang gom góp nội dung từ <code>' + escapeHtml(cfg.mdUrl) + '</code> (' + u.plural + ').');
     retryBtn.hidden = true;
 
     fetch(cfg.mdUrl)
@@ -540,21 +713,29 @@
           return loadOfflineFallback()
             .then(applyLoadedMarkdown)
             .catch(function () {
-              showLoadError('Trình duyệt chặn tải file cục bộ qua giao thức file://. Hãy mở trang qua GitHub Pages hoặc một máy chủ HTTP cục bộ.');
+              showLoadError(langNow() === 'en'
+                ? 'The browser blocked loading the local Markdown file over file://. Open the page via GitHub Pages or a local HTTP server.'
+                : 'Trình duyệt chặn tải file cục bộ qua giao thức file://. Hãy mở trang qua GitHub Pages hoặc một máy chủ HTTP cục bộ.');
             });
         }
-        var msg = 'Đã xảy ra lỗi khi đọc tệp Markdown (' + (err && err.message ? err.message : 'không xác định') + ').';
+        var msg = langNow() === 'en'
+          ? ('Error reading Markdown file (' + (err && err.message ? err.message : 'unknown') + ').')
+          : ('Đã xảy ra lỗi khi đọc tệp Markdown (' + (err && err.message ? err.message : 'không xác định') + ').');
         showLoadError(msg);
       });
   }
 
-  function formatBookTitle(raw) {
-    // Nếu tiêu đề markdown viết IN HOA toàn bộ thì giữ nguyên tiêu đề hiển thị trang nhã từ HTML
-    if (raw === raw.toUpperCase() && raw !== raw.toLowerCase()) {
-      return cfg.defaultTitle;
-    }
-    return raw;
-  }
+  /* ================= ĐỒNG BỘ CHUYỂN NGỮ ================= */
+  window.RUII9326_PAGE = window.RUII9326_PAGE || {};
+  var prevOnLangChange = window.RUII9326_PAGE.onLanguageChange;
+  window.RUII9326_PAGE.onLanguageChange = function (lang) {
+    if (typeof prevOnLangChange === 'function') prevOnLangChange(lang);
+    if (!state.chapters.length) return;
+    updateDrawerLabels(lang);
+    renderCurrentChapterHeaderAndBody(lang);
+    var expanded = preludeCard ? !preludeCard.classList.contains('is-collapsed') : true;
+    setPreludeExpanded(expanded);
+  };
 
   /* ================= GẮN SỰ KIỆN ================= */
   themeButtons.forEach(function (btn) {
@@ -673,7 +854,7 @@
     });
   }
   window.addEventListener('hashchange', function () {
-    var m = (window.location.hash || '').match(/^#chuong-(\d+)$/i);
+    var m = (window.location.hash || '').match(/^#(?:chuong|phan|part)-(\d+)$/i);
     if (!m || !state.chapters.length) return;
     var targetIdx = parseInt(m[1], 10) - 1;
     if (targetIdx >= 0 && targetIdx < state.chapters.length && targetIdx !== state.currentIdx) {
