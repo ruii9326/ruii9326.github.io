@@ -39,8 +39,8 @@
   function resolveMusicGroupKey() {
     if (page.musicGroup && MUSIC_GROUPS[page.musicGroup]) return page.musicGroup;
     var p = (window.location.pathname || '').toLowerCase();
+    if (p.indexOf('/truyen-ngan/') !== -1 || p.indexOf('/stories/') !== -1) return 'stories';
     if (p.indexOf('/theworldofninecontinents') !== -1) return 'nine-continents';
-    if (p.indexOf('/truyen-ngan/') !== -1) return 'stories';
     return 'home';
   }
 
@@ -56,6 +56,8 @@
 
   var musicGroupKey = resolveMusicGroupKey();
   var musicGroup = MUSIC_GROUPS[musicGroupKey] || MUSIC_GROUPS.home;
+  var musicLabelVi = page.musicLabelVi || musicGroup.labelVi;
+  var musicLabelEn = page.musicLabelEn || musicGroup.labelEn;
   var audioBase = resolveAudioBase();
 
   // Gắn trình phát nhạc vào thanh công cụ trước khi áp dụng ngôn ngữ.
@@ -70,7 +72,7 @@
         '<div class="music-popover__head">' +
           '<div>' +
             '<p class="music-popover__eyebrow" data-i18n data-vi="Nhạc nền" data-en="Soundtrack">Nhạc nền</p>' +
-            '<p class="music-popover__section" id="musicSectionLabel" data-i18n data-vi="' + musicGroup.labelVi + '" data-en="' + musicGroup.labelEn + '">' + musicGroup.labelVi + '</p>' +
+            '<p class="music-popover__section" id="musicSectionLabel" data-i18n data-vi="' + musicLabelVi + '" data-en="' + musicLabelEn + '">' + musicLabelVi + '</p>' +
           '</div>' +
           '<span class="music-badge" id="musicBadge">' +
             '<span class="music-badge__dot" aria-hidden="true"></span>' +
@@ -452,9 +454,9 @@
       try {
         if (typeof window.MediaMetadata === 'function' && lastMediaTrackId !== track.id) {
           lastMediaTrackId = track.id;
-          var albumTitle = musicGroupKey === 'nine-continents'
+          var albumTitle = page.musicAlbum || (musicGroupKey === 'nine-continents'
             ? 'The World of Nine Continents'
-            : (musicGroupKey === 'stories' ? 'ruii9326 - Truyện ngắn' : 'ruii9326');
+            : (musicGroupKey === 'stories' ? 'ruii9326 - Truyện ngắn' : 'ruii9326'));
           navigator.mediaSession.metadata = new window.MediaMetadata({
             title: track.title,
             artist: track.author || 'ruii9326',
