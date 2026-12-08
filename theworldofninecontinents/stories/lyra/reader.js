@@ -164,7 +164,7 @@
     return Math.max(1, Math.round(words / 220));
   }
 
-  function renderBlocksToHtml(blocks) {
+  function renderBlocksToHtml(blocks, isLastChapter) {
     var dropcapApplied = false;
     return blocks
       .map(function (block) {
@@ -179,7 +179,11 @@
           return '<blockquote><p>' + inner + '</p></blockquote>';
         }
         if (/^\*HẾT\*$/i.test(block.text)) {
-          return '<p class="story-the-end">- Hết -</p>';
+          var endHtml = '<p class="story-the-end">- Hết -</p>';
+          if (isLastChapter) {
+            endHtml += '<p class="story-colophon">Đặt bút ngày <time datetime="2026-05-07">07 tháng 5, 2026</time> - Hoàn thành ngày <time datetime="2026-11-26">26 tháng 11, 2026</time></p>';
+          }
+          return endHtml;
         }
         var cls = '';
         if (!dropcapApplied) {
@@ -390,7 +394,7 @@
 
     chapterKicker.textContent = 'Chương ' + toRoman(safeIdx + 1) + ' · ' + (safeIdx + 1) + ' / ' + total + ' · ~' + readMins + ' phút đọc';
     chapterHeading.textContent = ch.title;
-    chapterContent.innerHTML = renderBlocksToHtml(ch.blocks);
+    chapterContent.innerHTML = renderBlocksToHtml(ch.blocks, safeIdx === total - 1);
     topbarBadge.textContent = (safeIdx + 1) + '/' + total;
 
     prevButtons.forEach(function (btn) {
@@ -521,8 +525,8 @@
   function loadStory() {
     readerStatus.hidden = false;
     chapterShell.hidden = true;
-    statusTitle.textContent = 'Đang mở bản thảo…';
-    statusDesc.innerHTML = 'Đang tải nội dung 18 chương từ <code>' + escapeHtml(cfg.mdUrl) + '</code>.';
+    statusTitle.textContent = 'Đang lật mở bản thảo…';
+    statusDesc.innerHTML = 'Đang gom góp 18 chương truyện từ <code>' + escapeHtml(cfg.mdUrl) + '</code>.';
     retryBtn.hidden = true;
 
     fetch(cfg.mdUrl)

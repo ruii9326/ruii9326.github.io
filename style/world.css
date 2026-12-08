@@ -81,6 +81,12 @@
   color: var(--color-ink-soft);
   font: italic 600 1.12rem/1.35 var(--font-display);
 }
+.prequel-feature__dates {
+  margin: .3rem 0 0;
+  color: var(--color-ink-soft);
+  font: 500 .75rem/1.4 var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
 .prequel-feature .book-link { margin-block-start: .4rem; }
 
 .card-grid {
