@@ -24,7 +24,9 @@
 
   function apply(theme, save) {
     if (!themes.includes(theme)) return;
-    root.setAttribute(themeAttribute, theme);
+    if (root.getAttribute(themeAttribute) !== theme) {
+      root.setAttribute(themeAttribute, theme);
+    }
     if (!save) return;
     try { localStorage.setItem(themeKey, theme); } catch (error) {}
   }
@@ -43,9 +45,13 @@
     }
   }
 
+  var appliedFontSize = null;
   function setFontSize(size, save) {
     fontSize = clampFontSize(size);
-    root.style.setProperty('--reader-font-size', fontSize + 'px');
+    if (appliedFontSize !== fontSize) {
+      appliedFontSize = fontSize;
+      root.style.setProperty('--reader-font-size', fontSize + 'px');
+    }
     if (!save) return;
     try { localStorage.setItem(fontSizeKey, String(fontSize)); } catch (error) {}
   }
@@ -56,21 +62,23 @@
     var value = document.getElementById('fontSizeVal');
     if (!smaller || !larger || !value) return;
 
-    function update(size, save) {
+    function update(size, save, notify) {
+      var prev = appliedFontSize;
       setFontSize(size, save);
-      value.textContent = fontSize + 'px';
+      var label = fontSize + 'px';
+      if (value.textContent !== label) value.textContent = label;
       smaller.disabled = fontSize === minFontSize;
       larger.disabled = fontSize === maxFontSize;
-      if (onChange) onChange();
+      if (onChange && (notify || prev !== fontSize)) onChange();
     }
 
-    smaller.addEventListener('click', function () { update(fontSize - 1, true); });
-    larger.addEventListener('click', function () { update(fontSize + 1, true); });
-    window.addEventListener('pageshow', function () { update(storedFontSize() || fontSize); });
+    smaller.addEventListener('click', function () { update(fontSize - 1, true, true); });
+    larger.addEventListener('click', function () { update(fontSize + 1, true, true); });
+    window.addEventListener('pageshow', function () { update(storedFontSize() || fontSize, false, false); });
     window.addEventListener('storage', function (event) {
-      if (event.key === fontSizeKey || event.key === null) update(storedFontSize() || defaultFontSize);
+      if (event.key === fontSizeKey || event.key === null) update(storedFontSize() || defaultFontSize, false, false);
     });
-    update(fontSize);
+    update(fontSize, false, true);
   }
 
   window.ruii9326Appearance = { storedTheme: storedTheme, apply: apply, bindFontControls: bindFontControls };

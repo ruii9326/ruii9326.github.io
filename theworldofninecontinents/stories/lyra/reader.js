@@ -235,23 +235,44 @@
   function initDisplayPrefs() {
     var savedTheme = root.getAttribute('data-reader-theme') || 'light';
     applyTheme(savedTheme, false);
-    if (window.ruii9326Appearance) window.ruii9326Appearance.bindFontControls(updateProgressBar);
+    if (window.ruii9326Appearance) {
+      window.ruii9326Appearance.bindFontControls(function () {
+        refreshProgressMetrics();
+        updateProgressBar();
+      });
+    }
   }
 
   /* ================= THANH TIẾN ĐỘ ĐỌC ================= */
-  function computeScrollProgress() {
-    if (chapterShell.hidden) return 0;
+  var chapterStart = 0;
+  var chapterScrollable = 1;
+  var lastProgressScale = -1;
+
+  function refreshProgressMetrics() {
+    if (chapterShell.hidden) {
+      chapterStart = 0;
+      chapterScrollable = 1;
+      return;
+    }
     var rect = chapterShell.getBoundingClientRect();
     var docTop = window.pageYOffset || root.scrollTop || 0;
-    var start = rect.top + docTop - 70;
-    var total = Math.max(1, chapterShell.offsetHeight - window.innerHeight * 0.72);
-    var ratio = (docTop - start) / total;
+    chapterStart = rect.top + docTop - 70;
+    chapterScrollable = Math.max(1, chapterShell.offsetHeight - window.innerHeight * 0.72);
+  }
+
+  function computeScrollProgress() {
+    if (chapterShell.hidden) return 0;
+    var docTop = window.pageYOffset || root.scrollTop || 0;
+    var ratio = (docTop - chapterStart) / chapterScrollable;
     return Math.max(0, Math.min(1, ratio));
   }
 
   function updateProgressBar() {
-    var pct = Math.round(computeScrollProgress() * 1000) / 10;
-    if (progressBar) progressBar.style.width = pct + '%';
+    var ratio = computeScrollProgress();
+    var rounded = Math.round(ratio * 10000) / 10000;
+    if (rounded === lastProgressScale) return;
+    lastProgressScale = rounded;
+    if (progressBar) progressBar.style.transform = 'scaleX(' + rounded + ')';
   }
 
   /* ================= KHUNG BỐI CẢNH MỞ ĐẦU ================= */
@@ -260,6 +281,8 @@
     preludeCard.classList.toggle('is-collapsed', !expanded);
     preludeToggleBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
     preludeToggleText.textContent = expanded ? 'Thu gọn phần mở đầu' : 'Xem bối cảnh Lore';
+    refreshProgressMetrics();
+    updateProgressBar();
   }
 
   /* ================= HỘP TÙY CHỈNH HIỂN THỊ ================= */
@@ -322,10 +345,6 @@
 
       btn.appendChild(numSpan);
       btn.appendChild(nameSpan);
-      btn.addEventListener('click', function () {
-        goToChapter(idx, { scrollToTop: true });
-        closeDrawer();
-      });
 
       li.appendChild(btn);
       frag.appendChild(li);
@@ -335,6 +354,17 @@
     if (drawerCountLabel) {
       drawerCountLabel.textContent = 'Danh sách chương (' + state.chapters.length + ' chương)';
     }
+  }
+
+  if (drawerChapterList) {
+    drawerChapterList.addEventListener('click', function (e) {
+      var btn = e.target.closest && e.target.closest('.drawer-chapter-btn[data-chapter-idx]');
+      if (!btn) return;
+      var idx = parseInt(btn.getAttribute('data-chapter-idx'), 10);
+      if (isNaN(idx)) return;
+      goToChapter(idx, { scrollToTop: true });
+      closeDrawer();
+    });
   }
 
   function syncDrawerActive() {
@@ -383,14 +413,12 @@
 
     chapterShell.hidden = false;
     readerStatus.hidden = true;
+    refreshProgressMetrics();
 
     if (typeof opts.restoreRatio === 'number' && opts.restoreRatio > 0.02) {
       requestAnimationFrame(function () {
-        var rect = chapterShell.getBoundingClientRect();
-        var docTop = window.pageYOffset || root.scrollTop || 0;
-        var start = rect.top + docTop - 70;
-        var scrollable = Math.max(0, chapterShell.offsetHeight - window.innerHeight * 0.72);
-        var targetTop = Math.max(0, start + scrollable * opts.restoreRatio);
+        refreshProgressMetrics();
+        var targetTop = Math.max(0, chapterStart + chapterScrollable * opts.restoreRatio);
         try { window.scrollTo({ top: targetTop, behavior: 'instant' }); } catch (e) { window.scrollTo(0, targetTop); }
         updateProgressBar();
       });
@@ -399,6 +427,7 @@
         ? 0
         : Math.max(0, chapterShell.offsetTop - 68);
       window.scrollTo({ top: topY });
+      updateProgressBar();
       saveProgress(0);
     } else {
       updateProgressBar();
@@ -590,6 +619,7 @@
   }
 
   var scrollTick = false;
+  var resizeTick = false;
   var saveTimer = null;
   window.addEventListener(
     'scroll',
@@ -603,13 +633,41 @@
       }
       clearTimeout(saveTimer);
       saveTimer = setTimeout(function () {
+        saveTimer = null;
         if (state.chapters.length) saveProgress();
       }, 220);
     },
     { passive: true }
   );
 
-  window.addEventListener('resize', updateProgressBar);
+  window.addEventListener('resize', function () {
+    if (resizeTick) return;
+    resizeTick = true;
+    requestAnimationFrame(function () {
+      resizeTick = false;
+      refreshProgressMetrics();
+      updateProgressBar();
+    });
+  }, { passive: true });
+
+  function flushProgress() {
+    if (saveTimer !== null) {
+      clearTimeout(saveTimer);
+      saveTimer = null;
+      if (state.chapters.length) saveProgress();
+    }
+  }
+  window.addEventListener('pagehide', flushProgress);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') flushProgress();
+  });
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () {
+      refreshProgressMetrics();
+      updateProgressBar();
+    });
+  }
   window.addEventListener('hashchange', function () {
     var m = (window.location.hash || '').match(/^#chuong-(\d+)$/i);
     if (!m || !state.chapters.length) return;

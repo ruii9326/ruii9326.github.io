@@ -148,22 +148,33 @@
     var ariaEls = document.querySelectorAll('[data-aria-vi]');
     var images = document.querySelectorAll('[data-alt-vi]');
 
+    var description = document.querySelector('meta[name="description"]');
+
     function applyLanguage(lang, save) {
-      document.documentElement.lang = lang;
+      if (document.documentElement.lang !== lang) {
+        document.documentElement.lang = lang;
+      }
 
       translatable.forEach(function (el) {
         var value = el.getAttribute('data-' + lang);
-        if (value !== null) el.innerHTML = value;
+        if (value === null) return;
+        if (value.indexOf('<') === -1 && !el.firstElementChild) {
+          if (el.textContent !== value) el.textContent = value;
+        } else if (el.innerHTML !== value) {
+          el.innerHTML = value;
+        }
       });
 
       ariaEls.forEach(function (el) {
         var value = el.getAttribute('data-aria-' + lang);
-        if (value !== null) el.setAttribute('aria-label', value);
+        if (value !== null && el.getAttribute('aria-label') !== value) {
+          el.setAttribute('aria-label', value);
+        }
       });
 
       images.forEach(function (img) {
         var alt = img.getAttribute('data-alt-' + lang);
-        if (alt !== null) img.alt = alt;
+        if (alt !== null && img.alt !== alt) img.alt = alt;
       });
 
       buttons.forEach(function (button) {
@@ -173,12 +184,15 @@
       });
 
       if (page.titleVi && page.titleEn) {
-        document.title = lang === 'en' ? page.titleEn : page.titleVi;
+        var nextTitle = lang === 'en' ? page.titleEn : page.titleVi;
+        if (document.title !== nextTitle) document.title = nextTitle;
       }
 
-      var description = document.querySelector('meta[name="description"]');
       if (description && page.descVi && page.descEn) {
-        description.setAttribute('content', lang === 'en' ? page.descEn : page.descVi);
+        var nextDesc = lang === 'en' ? page.descEn : page.descVi;
+        if (description.getAttribute('content') !== nextDesc) {
+          description.setAttribute('content', nextDesc);
+        }
       }
 
       if (typeof page.onLanguageChange === 'function') {
@@ -346,6 +360,13 @@
     var fadeDoneCb = null;
     var opSeq = 0;
     var gestureBound = false;
+    var isMusicOpen = false;
+    var lastMediaTrackId = '';
+    var lastMediaState = '';
+    var lastTimeNow = '';
+    var lastTimeTotal = '';
+    var lastProgressPct = -1;
+    var lastProgressWidth = '';
 
     try {
       var savedEnabled = localStorage.getItem(KEY_ENABLED);
@@ -427,8 +448,10 @@
     function syncMediaSession(playing) {
       if (!('mediaSession' in navigator)) return;
       var track = musicGroup.tracks[currentIdx];
+      var nextState = playing ? 'playing' : 'paused';
       try {
-        if (typeof window.MediaMetadata === 'function') {
+        if (typeof window.MediaMetadata === 'function' && lastMediaTrackId !== track.id) {
+          lastMediaTrackId = track.id;
           var albumTitle = musicGroupKey === 'nine-continents'
             ? 'The World of Nine Continents'
             : (musicGroupKey === 'stories' ? 'ruii9326 - Truyện ngắn' : 'ruii9326');
@@ -442,7 +465,10 @@
             ]
           });
         }
-        navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
+        if (lastMediaState !== nextState) {
+          lastMediaState = nextState;
+          navigator.mediaSession.playbackState = nextState;
+        }
       } catch (e) {}
       syncMediaPosition();
     }
@@ -460,14 +486,17 @@
     }
 
     function closeMusic() {
+      isMusicOpen = false;
       dock.classList.remove('open');
       fab.setAttribute('aria-expanded', 'false');
     }
     function openMusic() {
       if (typeof closeSettingsMenu === 'function') closeSettingsMenu();
       if (window.RUII9326 && typeof window.RUII9326.closeTocDrawer === 'function') window.RUII9326.closeTocDrawer();
+      isMusicOpen = true;
       dock.classList.add('open');
       fab.setAttribute('aria-expanded', 'true');
+      updateProgress();
     }
     closeMusicMenu = closeMusic;
 
@@ -522,10 +551,26 @@
       var dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
       var cur = isFinite(audio.currentTime) ? audio.currentTime : 0;
       var pct = dur > 0 ? clamp((cur / dur) * 100, 0, 100) : 0;
-      if (progressFill) progressFill.style.width = pct + '%';
-      if (progressTrack) progressTrack.setAttribute('aria-valuenow', String(Math.round(pct)));
-      if (timeNow) timeNow.textContent = formatTime(cur);
-      if (timeTotal) timeTotal.textContent = dur > 0 ? formatTime(dur) : musicGroup.tracks[currentIdx].duration;
+      var widthStr = pct.toFixed(2) + '%';
+      var roundedPct = Math.round(pct);
+      var nowStr = formatTime(cur);
+      var totalStr = dur > 0 ? formatTime(dur) : musicGroup.tracks[currentIdx].duration;
+      if (progressFill && lastProgressWidth !== widthStr) {
+        lastProgressWidth = widthStr;
+        progressFill.style.width = widthStr;
+      }
+      if (progressTrack && lastProgressPct !== roundedPct) {
+        lastProgressPct = roundedPct;
+        progressTrack.setAttribute('aria-valuenow', String(roundedPct));
+      }
+      if (timeNow && lastTimeNow !== nowStr) {
+        lastTimeNow = nowStr;
+        timeNow.textContent = nowStr;
+      }
+      if (timeTotal && lastTimeTotal !== totalStr) {
+        lastTimeTotal = totalStr;
+        timeTotal.textContent = totalStr;
+      }
     }
 
     function detachGestureResume() {
@@ -649,8 +694,13 @@
 
     loadTrack(currentIdx, enabled, savedPosTime);
 
-    audio.addEventListener('loadedmetadata', function () { updateProgress(); syncMediaPosition(); });
-    audio.addEventListener('timeupdate', updateProgress);
+    audio.addEventListener('loadedmetadata', function () {
+      if (isMusicOpen) updateProgress();
+      syncMediaPosition();
+    });
+    audio.addEventListener('timeupdate', function () {
+      if (isMusicOpen) updateProgress();
+    });
     audio.addEventListener('play', syncUI);
     audio.addEventListener('playing', function () { loadError = false; syncUI(); });
     audio.addEventListener('canplay', function () { loadError = false; syncUI(); });
@@ -712,7 +762,10 @@
         }));
       } catch (e) {}
     }
-    window.addEventListener('pagehide', savePosition);
+    window.addEventListener('pagehide', function () {
+      cancelFade();
+      savePosition();
+    });
     document.addEventListener('visibilitychange', function () {
       if (document.visibilityState === 'hidden') {
         finishFadeNow();
@@ -827,7 +880,13 @@
 
     var lastTrigger = null;
     var isOpen = false;
-    var tocLinks = Array.prototype.slice.call(drawer.querySelectorAll('.drawer-chapter-btn[href^="#"]'));
+    var tocTargets = [];
+    Array.prototype.forEach.call(drawer.querySelectorAll('.drawer-chapter-btn[href^="#"]'), function (link) {
+      var id = (link.getAttribute('href') || '').slice(1);
+      var sec = id ? document.getElementById(id) : null;
+      if (sec) tocTargets.push({ link: link, sec: sec });
+    });
+    var updateTocActive = null;
 
     function syncTriggerStates(expanded) {
       triggers.forEach(function (btn) {
@@ -839,6 +898,7 @@
       if (typeof closeSettingsMenu === 'function') closeSettingsMenu();
       if (typeof closeMusicMenu === 'function') closeMusicMenu();
       lastTrigger = triggerEl || document.activeElement;
+      if (typeof updateTocActive === 'function') updateTocActive();
       backdrop.hidden = false;
       drawer.setAttribute('aria-hidden', 'false');
       isOpen = true;
@@ -883,38 +943,44 @@
       if (anchor) closeDrawer(false);
     });
 
-    if (tocLinks.length) {
+    if (tocTargets.length) {
       var activeLink = null;
       var spyTick = false;
 
-      function updateTocActive() {
+      updateTocActive = function () {
         spyTick = false;
-        var line = window.innerHeight * 0.36;
-        var current = tocLinks[0];
-        tocLinks.forEach(function (link) {
-          var id = (link.getAttribute('href') || '').slice(1);
-          var sec = id ? document.getElementById(id) : null;
-          if (sec && sec.getBoundingClientRect().top <= line) current = link;
-        });
-        if (window.innerHeight + (window.pageYOffset || root.scrollTop || 0) >= root.scrollHeight - 4) {
-          current = tocLinks[tocLinks.length - 1];
+        var winH = window.innerHeight;
+        var line = winH * 0.36;
+        var current = tocTargets[0].link;
+        for (var i = 0; i < tocTargets.length; i++) {
+          if (tocTargets[i].sec.getBoundingClientRect().top <= line) {
+            current = tocTargets[i].link;
+          } else {
+            break;
+          }
+        }
+        if (winH + (window.pageYOffset || root.scrollTop || 0) >= root.scrollHeight - 4) {
+          current = tocTargets[tocTargets.length - 1].link;
         }
         if (activeLink === current) return;
         activeLink = current;
-        tocLinks.forEach(function (link) {
-          var matched = link === activeLink;
-          link.classList.toggle('is-active', matched);
-          if (matched) link.setAttribute('aria-current', 'location');
-          else link.removeAttribute('aria-current');
-        });
+        for (var j = 0; j < tocTargets.length; j++) {
+          var l = tocTargets[j].link;
+          var matched = l === activeLink;
+          l.classList.toggle('is-active', matched);
+          if (matched) l.setAttribute('aria-current', 'location');
+          else l.removeAttribute('aria-current');
+        }
+      };
+
+      function scheduleTocSpy() {
+        if (!isOpen || spyTick) return;
+        spyTick = true;
+        requestAnimationFrame(updateTocActive);
       }
 
-      window.addEventListener('scroll', function () {
-        if (!spyTick) { spyTick = true; requestAnimationFrame(updateTocActive); }
-      }, { passive: true });
-      window.addEventListener('resize', updateTocActive);
-      window.addEventListener('load', updateTocActive);
-      updateTocActive();
+      window.addEventListener('scroll', scheduleTocSpy, { passive: true });
+      window.addEventListener('resize', scheduleTocSpy, { passive: true });
     }
   })();
 })();

@@ -190,14 +190,15 @@ p { overflow-wrap: break-word; }
   border: 1px solid var(--color-rule);
   border-radius: .9rem;
   background: var(--paper-raised);
-  visibility: hidden;
+  contain: layout style;
 }
 .settings-popover {
+  display: none;
   width: min(16rem, 100%);
   max-height: calc(100dvh - var(--nav-offset) - .5rem);
   overflow-y: auto;
 }
-.mast-dock.open .settings-popover, .music-dock.open .music-popover { visibility: visible; }
+.mast-dock.open .settings-popover { display: block; }
 .settings-group-label {
   margin: 0 0 .42rem;
   color: var(--color-ink-soft);
@@ -526,12 +527,13 @@ p { overflow-wrap: break-word; }
 
 
 .music-popover {
+  display: none;
   width: min(18.75rem, 100%);
   max-height: calc(100dvh - 6.25rem);
   overflow-y: auto;
-  display: grid;
   gap: .68rem;
 }
+.music-dock.open .music-popover { display: grid; }
 .music-popover__head {
   display: flex;
   align-items: flex-start;
