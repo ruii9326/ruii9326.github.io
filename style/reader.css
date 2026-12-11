@@ -69,10 +69,10 @@ button { font-family: inherit; }
   height: var(--topbar-h);
   margin: 0 auto;
   padding: 0;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.45rem;
 }
 
 .topbar-title {
@@ -88,6 +88,21 @@ button { font-family: inherit; }
 }
 
 @media (min-width: 58rem) {
+  .reader-topbar__inner:has(.topbar-title) {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .reader-topbar__inner:has(.topbar-title) .topbar-lead {
+    display: flex;
+  }
+
+  .reader-topbar__inner:has(.topbar-title) .topbar-home {
+    margin-inline-start: 0.3rem;
+    padding-inline: 0.55rem 0.35rem;
+  }
+
   .topbar-title {
     display: block;
     position: absolute;
@@ -132,18 +147,23 @@ button { font-family: inherit; }
 
 .topbar-home__short { display: none; }
 
-/* Cụm bên trái: Mục lục khoá cứng ở mép trái, nút quay lại nằm ngay sau. */
+/* Cụm bên trái: khi không có tiêu đề giữa thanh thì nút quay lại ra giữa; khi có tiêu đề thì nằm ngay sau Mục lục. */
 .topbar-lead {
-  display: flex;
+  display: contents;
   align-items: center;
   gap: 0.2rem;
   flex: 0 1 auto;
   min-width: 0;
 }
+#tocToggleBtn {
+  justify-self: start;
+}
 .topbar-home {
-  max-width: 11rem;
-  margin-inline-start: 0.3rem;
-  padding-inline: 0.55rem 0.35rem;
+  justify-self: center;
+  max-width: min(11rem, 100%);
+  overflow: hidden;
+  margin-inline-start: 0;
+  padding-inline: 0.45rem;
 }
 .topbar-home__label {
   min-width: 0;
@@ -155,6 +175,7 @@ button { font-family: inherit; }
 @media (prefers-reduced-motion: reduce) { .topbar-home:hover svg { transform: none; } }
 
 .reader-topbar__actions {
+  justify-self: end;
   display: flex;
   align-items: center;
   gap: 0.4rem;
@@ -1139,7 +1160,7 @@ button { font-family: inherit; }
 }
 
 @media (max-width: 40rem) {
-  .topbar-home { max-width: 8.6rem; font-size: 1.04rem; }
+  .topbar-home { max-width: min(8.6rem, 100%); font-size: 1.04rem; }
   .display-btn__label { display: none; }
   #tocToggleBtn { min-width: 6.4rem; }
   #displayToggleBtn { min-width: 2.55rem; padding-inline: 0.45rem; }
@@ -1148,6 +1169,12 @@ button { font-family: inherit; }
 }
 
 @media (max-width: 36rem) {
+  .reader-topbar__inner { gap: 0.3rem; }
+  #tocToggleBtn { min-width: 0; padding-inline: 0.48rem; gap: 0.25rem; }
+  .reader-toc-badge { min-width: auto; }
+  .topbar-home { gap: 0.28rem; padding-inline: 0.3rem; }
+  .reader-topbar__actions { gap: 0.25rem; }
+  #displayToggleBtn { min-width: 2.35rem; padding-inline: 0.35rem; }
   .music-fab { width: 2.35rem; min-width: 2.35rem; padding-inline: 0; }
   .music-fab__label { display: none; }
 }

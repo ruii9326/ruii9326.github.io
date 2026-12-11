@@ -168,7 +168,39 @@ p { overflow-wrap: break-word; }
 .page-home .mast-contents { justify-self: start; }
 .page-home .mast-tools { justify-self: end; }
 
+/* Khi không có tiêu đề ở giữa (màn hẹp), nút quay lại nằm ra giữa thanh trên. */
+.mast-pill--sub {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
+  gap: .4rem;
+}
+.mast-pill--sub .mast-lead { display: contents; }
+.mast-pill--sub .mast-contents { justify-self: start; }
+.mast-pill--sub .mast-back {
+  justify-self: center;
+  max-width: min(11rem, 100%);
+  overflow: hidden;
+  margin-inline-start: 0;
+  padding-inline: .6rem;
+}
+.mast-pill--sub .mast-back::before { display: none; }
+.mast-pill--sub .mast-tools {
+  justify-self: end;
+  margin-inline-start: 0;
+}
+
 @media (min-width: 58rem) {
+  .mast-pill--sub:has(.mast-name) {
+    display: flex;
+    gap: .5rem;
+  }
+  .mast-pill--sub:has(.mast-name) .mast-lead { display: flex; }
+  .mast-pill--sub:has(.mast-name) .mast-back {
+    margin-inline-start: .3rem;
+    padding-inline: .8rem .65rem;
+  }
+  .mast-pill--sub:has(.mast-name) .mast-back::before { display: block; }
+  .mast-pill--sub:has(.mast-name) .mast-tools { margin-inline-start: auto; }
   .mast-pill--sub .mast-name {
     position: absolute;
     left: 50%;
@@ -330,7 +362,8 @@ p { overflow-wrap: break-word; }
 @media (max-width: 30rem) {
   .menu-toggle { min-width: 2.2rem; padding-inline: .25rem; }
   .menu-toggle span:last-child { display: none; }
-  .mast-back { max-width: 8.6rem; padding-inline: .7rem .45rem; }
+  .mast-back { max-width: min(8.6rem, 100%); }
+  .mast-pill--sub .mast-back { padding-inline: .45rem; }
 }
 
 /* ================= SHARED SLIDE-OUT TOC DRAWER ================= */
